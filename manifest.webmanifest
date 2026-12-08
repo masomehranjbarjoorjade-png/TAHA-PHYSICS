@@ -2,7 +2,7 @@
   "id": "./",
   "name": "TAHA PHYSICS",
   "short_name": "Taha Physics",
-  "description": "آکادمی علمی فیزیک؛ درس‌نامه، فرمول‌سازی، فلش‌کارت و نمونه‌سؤال",
+  "description": "آکادمی فیزیک؛ درس‌نامه، فرمول‌ها، تمرین و آزمون",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
@@ -12,26 +12,19 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "any",
   "background_color": "#081321",
   "theme_color": "#081321",
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./icon-192.svg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icon-512.svg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     }
