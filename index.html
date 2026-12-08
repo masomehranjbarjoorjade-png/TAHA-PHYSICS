@@ -161,11 +161,13 @@ boot();
     </select>
     <div class="ps-switch"><span><b>فعال‌سازی فیلتر محتوای آموزشی</b><small style="display:block;color:#aab8ca;margin-top:5px">ذخیره انتخاب این گزینه در تنظیمات حساب</small></span><input id="psFilter" type="checkbox"></div>
     <hr>
-    <h3>✏️ تغییر نام کاربری همین حساب</h3>
-    <p>با تغییر نام، رمز عبور، امتیازها و پیشرفتت حفظ می‌شود. نام جدید نباید قبلاً ثبت شده باشد.</p>
-    <label for="psCurrentPassword">رمز عبور فعلی حساب</label><input id="psCurrentPassword" type="password" autocomplete="current-password" placeholder="رمز فعلی را وارد کن">
+    <h3>🎟️ بلیت تغییر نام کاربری</h3>
+    <p>با پاسخ درست به پنج پرسش کوتاه فیزیک، یک بلیت تغییر نام بگیر. سپس می‌توانی نام حسابت را عوض کنی؛ رمز و پیشرفتت حفظ می‌شود.</p>
+    <div class="ps-id">بلیت‌های موجود: <b id="psNameTickets">۰</b></div>
+    <div class="ps-row"><button class="btn gold" type="button" onclick="startPhysicsNameChallenge()">گرفتن بلیت تغییر نام</button></div>
+    <div id="psNameChallenge" class="ps-challenge" aria-live="polite"></div>
     <label for="psNewName">نام کاربری جدید</label><input id="psNewName" maxlength="18" autocomplete="username" placeholder="نام جدید (۳ تا ۱۸ نویسه)">
-    <div class="ps-row"><button class="btn gold" type="button" onclick="renamePhysicsAccount()">ذخیره نام جدید</button><button class="btn" type="button" onclick="savePhysicsSettings()">ذخیره تنظیمات</button></div>
+    <div class="ps-row"><button class="btn gold" type="button" onclick="usePhysicsNameTicket()">استفاده از بلیت و تغییر نام</button><button class="btn" type="button" onclick="savePhysicsSettings()">ذخیره تنظیمات</button></div>
     <div class="ps-msg" id="psSettingsMessage" aria-live="polite"></div>
     <hr><p class="notice">توجه: حساب‌های این نسخه در همین مرورگر و دستگاه ذخیره می‌شوند. برای همگام‌سازی آنلاین بین دستگاه‌ها، سرور و پایگاه داده لازم است.</p>
   </section>
@@ -181,8 +183,8 @@ boot();
     byId("psAccountId").textContent=state.playerId;
     byId("psTheme").value=localStorage.getItem("tahaPhysicsTheme")||"dark";
     byId("psFilter").checked=!!state.filter;
-    byId("psCurrentPassword").value="";
     byId("psNewName").value="";
+    refreshPhysicsNameTickets();
     byId("psSettingsMessage").textContent="";
     byId("physicsSettingsPage").classList.add("open");
     document.body.style.overflow="hidden";
@@ -201,6 +203,30 @@ boot();
     if(!id)return;
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(id).then(()=>toast("شناسه کپی شد.")).catch(()=>toast("شناسه: "+id));
     else toast("شناسه: "+id);
+  };
+  const physicsNameQuestions=[
+    {q:"یکای نیرو در SI چیست؟",a:["ژول","نیوتون","وات","پاسکال"],c:1},
+    {q:"سرعت متوسط از تقسیم کدام دو کمیت به‌دست می‌آید؟",a:["زمان بر مسافت","جرم بر حجم","مسافت بر زمان","نیرو بر جرم"],c:2},
+    {q:"یک متر چند سانتی‌متر است؟",a:["۱۰","۱۰۰","۱۰۰۰","۱۰۰۰۰"],c:1},
+    {q:"برای اندازه‌گیری جرم از چه وسیله‌ای استفاده می‌کنیم؟",a:["ترازو","خط‌کش","دماسنج","زمان‌سنج"],c:0},
+    {q:"یکای انرژی چیست؟",a:["نیوتون","متر","ژول","ثانیه"],c:2}
+  ];
+  let physicsNameQuestionIndex=0;
+  window.refreshPhysicsNameTickets=function(){const e=byId("psNameTickets");if(e)e.textContent=String(state.nameTickets||0)};
+  window.startPhysicsNameChallenge=function(){physicsNameQuestionIndex=0;renderPhysicsNameQuestion()};
+  function renderPhysicsNameQuestion(){const box=byId("psNameChallenge");if(!box)return;const q=physicsNameQuestions[physicsNameQuestionIndex];box.innerHTML="<p><b>پرسش "+(physicsNameQuestionIndex+1)+" از ۵:</b> "+q.q+"</p>"+q.a.map((v,i)=>"<button type=\"button\" class=\"btn ps-answer\" data-answer=\""+i+"\">"+v+"</button>").join("");box.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answerPhysicsNameQuestion(Number(b.dataset.answer)))}
+  function answerPhysicsNameQuestion(i){const box=byId("psNameChallenge");if(i!==physicsNameQuestions[physicsNameQuestionIndex].c){physicsNameQuestionIndex=0;box.textContent="پاسخ درست نبود؛ چالش از ابتدا شروع شد.";setTimeout(()=>{if(byId("physicsSettingsPage").classList.contains("open"))renderPhysicsNameQuestion()},800);return}physicsNameQuestionIndex++;if(physicsNameQuestionIndex===5){state.nameTickets=(state.nameTickets||0)+1;save();refreshPhysicsNameTickets();box.textContent="آفرین! یک بلیت تغییر نام دریافت کردی.";return}renderPhysicsNameQuestion()}
+  window.usePhysicsNameTicket=function(){
+    const msg=byId("psSettingsMessage"),next=byId("psNewName").value.trim().replace(/\\s+/g," ");
+    if((state.nameTickets||0)<1){msg.textContent="ابتدا چالش پنج‌سؤالی را کامل کن و بلیت بگیر.";return}
+    if(!/^[A-Za-z0-9_ \\u0600-\\u06FF]{3,18}$/.test(next)){msg.textContent="نام جدید باید ۳ تا ۱۸ نویسه باشد.";return}
+    if(next===profile){msg.textContent="این همان نام فعلی است.";return}
+    const db=accountDB(),old=profile,entry=db[old];
+    if(!entry||db[next]){msg.textContent=db[next]?"این نام قبلاً ثبت شده است.":"حساب فعلی پیدا نشد.";return}
+    state.nameTickets--;entry.state=state;db[next]=entry;delete db[old];
+    localStorage.setItem("tahaPhysicsAccounts",JSON.stringify(db));localStorage.setItem("tahaPhysicsActive",next);profile=next;
+    byId("userLabel").textContent=next;byId("psCurrentName").textContent=next;byId("psNewName").value="";
+    save();refreshPhysicsNameTickets();msg.textContent="نام کاربری تغییر کرد؛ رمز و پیشرفت قبلی حفظ شد.";toast("نام حساب تغییر کرد.");
   };
   window.renamePhysicsAccount=async function(){
     if(!profile)return;
@@ -222,7 +248,6 @@ boot();
     profile=next;
     byId("userLabel").textContent=next;
     byId("psCurrentName").textContent=next;
-    byId("psCurrentPassword").value="";
     byId("psNewName").value="";
     save();
     msg.textContent="نام کاربری با موفقیت تغییر کرد؛ رمز و پیشرفت قبلی حفظ شد.";
@@ -255,5 +280,22 @@ boot();
 body.light .hero,body.light .panel,body.light .card,body.light .rank,body.light #content,
 body.light .lesson,body.light .formula{background:linear-gradient(145deg,#1c1a16,#090909)!important;color:#fff8e8!important}
 body.light .hero p,body.light .panel p,body.light .card p,body.light .rank p,body.light #content p{color:#e8dfcc!important}
+</style>
+
+<style id="high-contrast-action-labels">
+/* Action labels remain readable on both light and dark themes */
+header .btn,.card .btn,#content .btn,.ps-row .btn{
+ background:linear-gradient(145deg,#28231a,#111)!important;
+ color:#fff!important;border:1px solid #e0b84f!important;
+ text-shadow:0 1px 1px #000;
+}
+.card .btn.gold,#content .btn.gold,.ps-row .btn.gold{
+ background:linear-gradient(145deg,#6e5018,#30220a)!important;
+ color:#fff!important;border:1px solid #f4d47b!important;
+}
+#physicsSettingsPage .ps-challenge{padding:10px;margin:10px 0;border:1px solid #a77c29;border-radius:12px;background:#111;color:#fff4d8}
+#physicsSettingsPage .ps-answer{margin:4px;min-width:100px}
+#physicsSettingsPage .ps-card h3,#physicsSettingsPage .ps-card label{color:#ffe09a!important}
+#physicsSettingsPage .ps-card p{color:#fff1d2!important}
 </style>
 </body></html>
