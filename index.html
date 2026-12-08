@@ -232,4 +232,28 @@ boot();
 })();
 </script>
 
+
+<style id="gold-black-content-theme">
+/* Gold and black learning surfaces stay readable in every page theme */
+:root{--surface-black:#101010;--surface-black-2:#1b1b1b;--surface-gold:#e5b94f;--surface-gold-soft:#f5d987}
+.hero,.panel,.card,.rank,#content,.lesson,.formula,.experiment,.quiz-card,.question-card,
+#physicsSettingsPage .ps-card{
+ background:linear-gradient(145deg,var(--surface-black-2),var(--surface-black))!important;
+ color:#fff8e8!important;border:1px solid #b98a2d!important;
+ box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,220,140,.08);
+}
+.hero h1,.hero h2,.panel h2,.card h3,.rank h3,.rank b,#content h2,#content h3,
+.lesson strong,.formula strong,footer,.brand{color:var(--surface-gold-soft)!important}
+.hero p,.panel p,.card p,.rank p,#content p,.lesson,.formula,.muted{color:#e8dfcc!important}
+.btn.gold,.rank button,.option{border-color:#d6aa46!important}
+.btn.gold{background:linear-gradient(135deg,#ffe39a,#c28a24)!important;color:#15110a!important}
+.card:hover,.rank:hover{border-color:#f5d987!important}
+.tag,.stat{background:#242017!important;border-color:#a47b2c!important;color:#ffe7a7!important}
+#physicsSettingsPage .ps-id,#physicsSettingsPage input,#physicsSettingsPage select{background:#080808!important;color:#fff8e8!important;border-color:#b98a2d!important}
+#physicsSettingsPage .ps-switch{border-color:#b98a2d!important;background:#18150e!important}
+#physicsSettingsPage label{color:#f5d987!important}
+body.light .hero,body.light .panel,body.light .card,body.light .rank,body.light #content,
+body.light .lesson,body.light .formula{background:linear-gradient(145deg,#1c1a16,#090909)!important;color:#fff8e8!important}
+body.light .hero p,body.light .panel p,body.light .card p,body.light .rank p,body.light #content p{color:#e8dfcc!important}
+</style>
 </body></html>
