@@ -1,0 +1,30 @@
+const CACHE_NAME="taha-physics-shell-v1";
+const APP_ROOT=new URL("./",self.registration.scope);
+const APP_INDEX=new URL("./index.html",self.registration.scope).href;
+const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png"].map(path=>new URL(path,self.registration.scope).href);
+self.addEventListener("install",event=>{
+ event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
+});
+self.addEventListener("activate",event=>{
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("taha-physics-")&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+});
+self.addEventListener("fetch",event=>{
+ const request=event.request;
+ if(request.method!=="GET")return;
+ const url=new URL(request.url);
+ if(url.origin!==self.location.origin||!url.pathname.startsWith(APP_ROOT.pathname))return;
+ if(request.mode==="navigate"){
+  event.respondWith(fetch(request).then(response=>{
+   if(response&&response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(APP_INDEX,copy));}
+   return response;
+  }).catch(()=>caches.match(APP_INDEX).then(cached=>cached||caches.match(ASSETS[0]))));
+  return;
+ }
+ event.respondWith(caches.match(request).then(cached=>{
+  if(cached)return cached;
+  return fetch(request).then(response=>{
+   if(response&&response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));}
+   return response;
+  });
+ }));
+});
