@@ -124,4 +124,109 @@ function openQuestionBank(i){state.bankProgress=state.bankProgress||[];let d=sta
 function startBankStage(i,s){let qs=topics[i].questions.slice(s*3,s*3+3);quiz={items:qs,index:0,score:0,kind:"bank",topic:i,stage:s};renderQuestion()}
 
 boot();
-</script></main></body></html>
+</script></main>
+<style id="physics-settings-page-style">
+#physicsSettingsPage{position:fixed;inset:0;z-index:2000;display:none;background:rgba(3,10,20,.97);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 10px calc(28px + env(safe-area-inset-bottom));box-sizing:border-box}
+#physicsSettingsPage.open{display:block}
+#physicsSettingsPage .ps-card{width:min(650px,100%);margin:0 auto 20px;background:linear-gradient(150deg,#192b45,#122139);border:1px solid #42617e;border-radius:20px;padding:20px;box-sizing:border-box;color:#f5f7fb}
+#physicsSettingsPage h2,#physicsSettingsPage h3{margin:8px 0 14px}
+#physicsSettingsPage p{color:#b8c8d9;line-height:1.9}
+#physicsSettingsPage label{display:block;margin:12px 0 5px;color:#c5d3e2;font-size:13px}
+#physicsSettingsPage input,#physicsSettingsPage select{width:100%;padding:12px;border-radius:11px;border:1px solid #38516d;background:#081525;color:#fff;box-sizing:border-box}
+#physicsSettingsPage .ps-id{padding:12px;border-radius:12px;background:#0b1a2c;border:1px solid #304762;overflow-wrap:anywhere}
+#physicsSettingsPage .ps-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+#physicsSettingsPage .ps-row button{flex:1;min-width:110px}
+#physicsSettingsPage .ps-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin:12px 0;border:1px solid #304762;border-radius:12px}
+#physicsSettingsPage .ps-switch input{width:auto;transform:scale(1.25)}
+#physicsSettingsPage .ps-msg{min-height:26px;color:#ffd98a;font-size:13px;line-height:1.8}
+#physicsSettingsPage hr{border:0;border-top:1px solid #304762;margin:20px 0}
+@media(max-width:600px){#physicsSettingsPage{padding:8px 7px calc(24px + env(safe-area-inset-bottom))}#physicsSettingsPage .ps-card{padding:15px;border-radius:15px}}
+</style>
+<div id="physicsSettingsPage" aria-modal="true" role="dialog" aria-label="تنظیمات سایت">
+  <section class="ps-card">
+    <div class="row"><h2>⚙️ تنظیمات TAHA PHYSICS</h2><button class="btn" type="button" onclick="closePhysicsSettings()">✕ بستن</button></div>
+    <p>همه تنظیمات حساب و ظاهر سایت را از همین صفحه مدیریت کن.</p>
+    <h3>👤 حساب کاربری</h3>
+    <label>نام کاربری فعلی</label><div class="ps-id" id="psCurrentName">—</div>
+    <label>شناسه حساب</label><div class="ps-id" id="psAccountId">در حال ساخت…</div>
+    <div class="ps-row"><button class="btn" type="button" onclick="copyPhysicsId()">کپی شناسه</button></div>
+    <hr>
+    <h3>🎨 رنگ و ظاهر</h3>
+    <label for="psTheme">انتخاب رنگ سایت</label>
+    <select id="psTheme" onchange="setTheme(this.value)">
+      <option value="dark">تیره</option><option value="light">روشن</option><option value="red">قرمز</option><option value="green">سبز</option><option value="purple">بنفش</option>
+    </select>
+    <div class="ps-switch"><span><b>فعال‌سازی فیلتر محتوای آموزشی</b><small style="display:block;color:#aab8ca;margin-top:5px">ذخیره انتخاب این گزینه در تنظیمات حساب</small></span><input id="psFilter" type="checkbox"></div>
+    <hr>
+    <h3>✏️ تغییر نام کاربری همین حساب</h3>
+    <p>با تغییر نام، رمز عبور، امتیازها و پیشرفتت حفظ می‌شود. نام جدید نباید قبلاً ثبت شده باشد.</p>
+    <label for="psCurrentPassword">رمز عبور فعلی حساب</label><input id="psCurrentPassword" type="password" autocomplete="current-password" placeholder="رمز فعلی را وارد کن">
+    <label for="psNewName">نام کاربری جدید</label><input id="psNewName" maxlength="18" autocomplete="username" placeholder="نام جدید (۳ تا ۱۸ نویسه)">
+    <div class="ps-row"><button class="btn gold" type="button" onclick="renamePhysicsAccount()">ذخیره نام جدید</button><button class="btn" type="button" onclick="savePhysicsSettings()">ذخیره تنظیمات</button></div>
+    <div class="ps-msg" id="psSettingsMessage" aria-live="polite"></div>
+    <hr><p class="notice">توجه: حساب‌های این نسخه در همین مرورگر و دستگاه ذخیره می‌شوند. برای همگام‌سازی آنلاین بین دستگاه‌ها، سرور و پایگاه داده لازم است.</p>
+  </section>
+</div>
+<script id="physics-settings-page-script">
+(function(){
+  const byId=id=>document.getElementById(id);
+  function makeId(){const bytes=new Uint8Array(6);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<6;i++)bytes[i]=Math.floor(Math.random()*256);return "PHY-"+Array.from(bytes,x=>x.toString(16).padStart(2,"0")).join("").toUpperCase()}
+  window.showSettings=function(){
+    if(!profile){toast("ابتدا وارد حساب کاربری شو.");return}
+    if(!state.playerId){state.playerId=makeId();save()}
+    byId("psCurrentName").textContent=profile;
+    byId("psAccountId").textContent=state.playerId;
+    byId("psTheme").value=localStorage.getItem("tahaPhysicsTheme")||"dark";
+    byId("psFilter").checked=!!state.filter;
+    byId("psCurrentPassword").value="";
+    byId("psNewName").value="";
+    byId("psSettingsMessage").textContent="";
+    byId("physicsSettingsPage").classList.add("open");
+    document.body.style.overflow="hidden";
+    byId("physicsSettingsPage").scrollTop=0;
+  };
+  window.closePhysicsSettings=function(){byId("physicsSettingsPage").classList.remove("open");document.body.style.overflow=""};
+  window.savePhysicsSettings=function(){
+    if(!profile)return;
+    state.filter=byId("psFilter").checked;
+    setTheme(byId("psTheme").value);
+    save();
+    byId("psSettingsMessage").textContent="تنظیمات ذخیره شد.";
+  };
+  window.copyPhysicsId=function(){
+    const id=state&&state.playerId||"";
+    if(!id)return;
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(id).then(()=>toast("شناسه کپی شد.")).catch(()=>toast("شناسه: "+id));
+    else toast("شناسه: "+id);
+  };
+  window.renamePhysicsAccount=async function(){
+    if(!profile)return;
+    const oldName=profile,pass=byId("psCurrentPassword").value;
+    const next=byId("psNewName").value.trim().replace(/\s+/g," ");
+    const msg=byId("psSettingsMessage");
+    if(!pass){msg.textContent="رمز عبور فعلی را وارد کن.";return}
+    if(!/^[A-Za-z0-9_ \u0600-\u06FF]{3,18}$/.test(next)){msg.textContent="نام جدید باید ۳ تا ۱۸ نویسه باشد.";return}
+    if(next===oldName){msg.textContent="این همان نام فعلی است.";return}
+    const db=accountDB(),entry=db[oldName];
+    if(!entry){msg.textContent="حساب فعلی پیدا نشد.";return}
+    if(await hash(pass)!==entry.hash){msg.textContent="رمز عبور فعلی درست نیست.";return}
+    if(db[next]){msg.textContent="این نام قبلاً ثبت شده است؛ نام دیگری انتخاب کن.";return}
+    entry.state=state;
+    db[next]=entry;
+    delete db[oldName];
+    localStorage.setItem("tahaPhysicsAccounts",JSON.stringify(db));
+    localStorage.setItem("tahaPhysicsActive",next);
+    profile=next;
+    byId("userLabel").textContent=next;
+    byId("psCurrentName").textContent=next;
+    byId("psCurrentPassword").value="";
+    byId("psNewName").value="";
+    save();
+    msg.textContent="نام کاربری با موفقیت تغییر کرد؛ رمز و پیشرفت قبلی حفظ شد.";
+    toast("نام حساب تغییر کرد.");
+  };
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&byId("physicsSettingsPage").classList.contains("open"))closePhysicsSettings()});
+})();
+</script>
+
+</body></html>
