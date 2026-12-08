@@ -100,6 +100,49 @@ function openBox(html){let c=$("content");c.innerHTML=html;c.classList.remove("h
 function closeBox(){$("content").classList.add("hidden")}
 function openTopic(i){let t=topics[i];openBox('<div class="row"><h2>'+t.icon+' '+t.title+'</h2><button class="btn" onclick="closeBox()">بستن</button></div><div class="lesson">'+t.body+'</div><div class="formula">'+t.formula+'</div><h3>📝 نمونه‌سؤال‌های این درس (۲۱ سؤال)</h3><p class="muted">برای تمرین، سؤال‌ها را یکی‌یکی پاسخ بده؛ پاسخ درست و توضیح نمایش داده می‌شود.</p><button class="btn gold" onclick="startTopicQuiz('+i+')">شروع نمونه‌سؤال‌ها</button>')}
 let quiz={items:[],index:0,score:0,kind:"",stage:0};
+
+const formulaBuilders=[
+{title:"رابطهٔ اندازه‌گیری",parts:[["جزء اول",["عدد","زمان","جرم"],"عدد"],["عملگر",["×","+","÷"],"×"],["جزء دوم",["یکا","نیرو","سرعت"],"یکا"]],explain:"اندازه‌گیری از یک عدد و یک یکا تشکیل می‌شود."},
+{title:"رابطهٔ تندی متوسط",parts:[["صورت کسر",["مسافت","زمان","جرم"],"مسافت"],["عملگر",["÷","+","×"],"÷"],["مخرج کسر",["زمان","نیرو","دما"],"زمان"]],explain:"تندی متوسط از تقسیم مسافت طی‌شده بر زمان به‌دست می‌آید."},
+{title:"پیوند نیرو و یکای آن",parts:[["کمیت",["نیرو","انرژی","طول"],"نیرو"],["رابطه",["یکای آن","وسیلهٔ آن","رنگ آن"],"یکای آن"],["یکا",["نیوتون (N)","ژول (J)","متر (m)"],"نیوتون (N)"]],explain:"یکای نیرو نیوتون (N) است."},
+{title:"تبدیل انرژی در چراغ",parts:[["ورودی",["انرژی الکتریکی","انرژی صوتی","انرژی حرکتی"],"انرژی الکتریکی"],["تبدیل",["تبدیل می‌شود به","تبدیل نمی‌شود","از بین می‌رود"],"تبدیل می‌شود به"],["خروجی",["نور و گرما","جرم و حجم","سرما و فشار"],"نور و گرما"]],explain:"انرژی الکتریکی در چراغ به نور و گرما تبدیل می‌شود."},
+{title:"جهت انتقال گرما",parts:[["انرژی",["گرما","صوت","نور"],"گرما"],["جهت",["منتقل می‌شود از","منتقل می‌شود به","تبدیل می‌شود به"],"منتقل می‌شود از"],["مبدأ و مقصد",["جسم گرم‌تر به جسم سردتر","جسم سردتر به جسم گرم‌تر","جسم سبک‌تر به سنگین‌تر"],"جسم گرم‌تر به جسم سردتر"]],explain:"گرما معمولاً از جسم گرم‌تر به جسم سردتر می‌رود."},
+{title:"قانون بازتاب نور",parts:[["زاویهٔ اول",["زاویهٔ تابش","زاویهٔ شکست","زاویهٔ سایه"],"زاویهٔ تابش"],["علامت",["=","+","÷"],"="],["زاویهٔ دوم",["زاویهٔ بازتاب","زاویهٔ دما","زاویهٔ حرکت"],"زاویهٔ بازتاب"]],explain:"زاویهٔ تابش با زاویهٔ بازتاب برابر است."},
+{title:"شرط انتشار صوت",parts:[["عامل",["ارتعاش","بازتاب نور","اصطکاک"],"ارتعاش"],["شرط",["در محیط مادی باعث","در خلأ باعث","بدون محیط باعث"],"در محیط مادی باعث"],["نتیجه",["انتشار صوت","تولید سایه","بازتاب نور"],"انتشار صوت"]],explain:"صوت با ارتعاش تولید می‌شود و برای انتشار به محیط مادی نیاز دارد."}
+];
+const flashcardDecks=[
+[["کمیت چیست؟","ویژگی‌ای که بتوان آن را با اندازه‌گیری و عدد بیان کرد؛ مانند طول و جرم."],["یکا چیست؟","مقدار معیار برای بیان اندازهٔ یک کمیت؛ مانند متر برای طول."],["برای اندازه‌گیری جرم از چه وسیله‌ای استفاده می‌کنیم؟","از ترازو."],["یکای اصلی زمان در SI چیست؟","ثانیه (s)."]],
+[["حرکت چیست؟","تغییر مکان جسم نسبت به یک مرجع در گذر زمان."],["تندی متوسط چگونه محاسبه می‌شود؟","مسافت طی‌شده تقسیم بر زمان سپری‌شده."],["یکای تندی در SI چیست؟","متر بر ثانیه (m/s)."],["اگر مسافت ثابت و زمان بیشتر شود، تندی چه می‌شود؟","کمتر می‌شود."]],
+[["نیرو چیست؟","کنش کششی یا فشاری که می‌تواند حرکت یا شکل جسم را تغییر دهد."],["یکای نیرو چیست؟","نیوتون (N)."],["اصطکاک چیست؟","نیرویی که معمولاً با حرکت نسبی یا لغزش دو سطح مخالفت می‌کند."],["نیرو چه اثرهایی دارد؟","می‌تواند حرکت، سرعت، جهت یا شکل جسم را تغییر دهد."]],
+[["انرژی چیست؟","توانایی ایجاد تغییر یا انجام کار."],["انرژی جنبشی چیست؟","انرژی‌ای که جسم به دلیل حرکت خود دارد."],["در چراغ، انرژی الکتریکی به چه تبدیل می‌شود؟","به نور و مقداری گرما."],["آیا انرژی از شکلی به شکل دیگر تبدیل می‌شود؟","بله؛ مانند تبدیل انرژی شیمیایی باتری به الکتریکی."]],
+[["دما چه چیزی را نشان می‌دهد؟","میزان گرم یا سرد بودن جسم."],["گرما چیست؟","انرژی‌ای که به علت اختلاف دما از جسم گرم‌تر به جسم سردتر منتقل می‌شود."],["سه روش انتقال گرما چیست؟","رسانش، همرفت و تابش."],["گرمای خورشید چگونه به زمین می‌رسد؟","از راه تابش."]],
+[["نور در محیط یکنواخت چگونه منتشر می‌شود؟","در مسیر مستقیم یا خط راست."],["بازتاب نور چیست؟","برگشت نور پس از برخورد به یک سطح."],["قانون بازتاب نور چیست؟","زاویهٔ تابش با زاویهٔ بازتاب برابر است."],["سایه چگونه تشکیل می‌شود؟","وقتی جسم کدر جلوی مسیر نور را بگیرد."]],
+[["صوت چگونه تولید می‌شود؟","بر اثر ارتعاش اجسام."],["آیا صوت در خلأ منتشر می‌شود؟","خیر؛ صوت برای انتشار به محیط مادی نیاز دارد."],["صوت در چه موادی منتشر می‌شود؟","در گازها، مایع‌ها و جامدها."],["بسامد با چه ویژگی صدا ارتباط دارد؟","با زیر و بمی صدا."]]
+];
+let flashcardSession={topic:0,index:0,flipped:false};
+function openFormulaBuilder(i){
+ const task=formulaBuilders[i];
+ const fields=task.parts.map((p,n)=>'<label class="field">'+p[0]+'</label><select class="study-select" id="formula-part-'+n+'"><option value="">انتخاب کن</option>'+p[1].map(v=>'<option value="'+v+'">'+v+'</option>').join("")+'</select>').join("");
+ openBox('<div class="row"><h2>🧩 فرمول‌سازی: '+topics[i].title+'</h2><button class="btn" onclick="openTopic('+i+')">بازگشت</button></div><p class="muted">اجزای رابطه یا قاعده را به ترتیب درست انتخاب کن.</p><section class="study-tool-card"><h3>'+task.title+'</h3>'+fields+'<button class="btn gold" onclick="checkFormulaBuilder('+i+')">بررسی پاسخ</button><p id="formula-feedback" class="study-feedback" aria-live="polite"></p></section><p class="muted">راهنما: '+topics[i].formula+'</p>');
+}
+function checkFormulaBuilder(i){
+ const t=formulaBuilders[i],e=document.getElementById("formula-feedback");
+ const ok=t.parts.every((p,n)=>{const f=document.getElementById("formula-part-"+n);return f&&f.value===p[2]});
+ if(e)e.textContent=ok?"آفرین! رابطه را درست ساختی. "+t.explain:"هنوز درست نیست؛ ترتیب اجزا را دوباره بررسی کن.";
+}
+function openFlashcards(i){flashcardSession={topic:i,index:0,flipped:false};renderFlashcard()}
+function renderFlashcard(){
+ const deck=flashcardDecks[flashcardSession.topic],card=deck[flashcardSession.index],face=flashcardSession.flipped?card[1]:card[0];
+ openBox('<div class="row"><h2>🗂️ فلش‌کارت: '+topics[flashcardSession.topic].title+'</h2><button class="btn" onclick="openTopic('+flashcardSession.topic+')">بازگشت</button></div><p class="muted">کارت '+(flashcardSession.index+1)+' از '+deck.length+'</p><button class="flashcard-face" type="button" onclick="flipFlashcard()"><small>'+(flashcardSession.flipped?"پاسخ":"پرسش")+'</small><strong>'+face+'</strong><span>برای دیدن '+(flashcardSession.flipped?"پرسش":"پاسخ")+' کلیک کن</span></button><div class="actions"><button class="btn" '+(flashcardSession.index===0?"disabled":"")+' onclick="moveFlashcard(-1)">قبلی</button><button class="btn gold" onclick="flipFlashcard()">نمایش '+(flashcardSession.flipped?"پرسش":"پاسخ")+'</button><button class="btn" '+(flashcardSession.index===deck.length-1?"disabled":"")+' onclick="moveFlashcard(1)">بعدی</button></div>');
+}
+function flipFlashcard(){flashcardSession.flipped=!flashcardSession.flipped;renderFlashcard()}
+function moveFlashcard(d){
+ const deck=flashcardDecks[flashcardSession.topic];
+ flashcardSession.index=Math.max(0,Math.min(deck.length-1,flashcardSession.index+d));
+ flashcardSession.flipped=false;
+ renderFlashcard();
+}
+
 function startTopicQuiz(i){quiz={items:topics[i].questions,index:0,score:0,kind:"topic"};renderQuestion()}
 function startQuiz(kind,stage){let items;if(kind==="start"){items=shuffle(allQuestions).slice(0,10)}else{let offset=(stage*13)%allQuestions.length;items=Array.from({length:20},(_,i)=>allQuestions[(offset+i*11)%allQuestions.length])}quiz={items,index:0,score:0,kind,stage};renderQuestion()}
 function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
@@ -121,7 +164,7 @@ function boot(){let theme=localStorage.getItem("tahaPhysicsTheme")||"dark";setTh
 
 const rankTitles=["جوانه دانش","جستجوگر دانایی","کاوشگر فیزیک","دانش‌آموز پرتلاش","استاد نقره‌ای","شوالیه دانش","استاد طلایی","نگهبان خرد","استاد اعظم","فرمانده نبوغ","قهرمان الماس","اسطوره دانش","فاتح معماها","فرزانه بزرگ","استاد برتر"];
 function updateStats(){state.owned=state.owned||[0];state.rank=state.rank||0;$("xp").textContent=state.xp;$("coins").textContent=state.coins;$("rank").textContent=rankTitles[Math.max(0,Math.min(14,state.rank))]}
-function openTopic(i){let t=topics[i];openBox('<div class="row"><h2>'+t.icon+' '+t.title+'</h2><button class="btn" onclick="closeBox()">بستن</button></div><div class="lesson">'+t.body+'</div><button class="btn" onclick="toggleFormula()">📐 نمایش فرمول این مبحث</button><div id="formulaBox" class="formula hidden">'+t.formula+'</div><h3>📝 بانک سؤال این درس</h3><p class="muted">درجه سختی را انتخاب کن و مرحله‌ها را به‌ترتیب انجام بده.</p><button class="btn gold" onclick="openQuestionBank('+i+')">ورود به بانک سؤال</button>')}
+function openTopic(i){let t=topics[i];openBox('<div class="row"><h2>'+t.icon+' '+t.title+'</h2><button class="btn" onclick="closeBox()">بستن</button></div><div class="lesson">'+t.body+'</div><button class="btn" onclick="toggleFormula()">📐 نمایش فرمول این مبحث</button><div id="formulaBox" class="formula hidden">'+t.formula+'</div><div class="actions"><button class="btn" onclick="openFormulaBuilder('+i+')">🧩 فرمول‌سازی</button><button class="btn" onclick="openFlashcards('+i+')">🗂️ فلش‌کارت‌ها</button></div><h3>📝 بانک سؤال این درس</h3><p class="muted">درجه سختی را انتخاب کن و مرحله‌ها را به‌ترتیب انجام بده.</p><button class="btn gold" onclick="openQuestionBank('+i+')">ورود به بانک سؤال</button>')}
 function toggleFormula(){let e=$("formulaBox");if(e)e.classList.toggle("hidden")}
 function openQuestionBank(i){state.bankProgress=state.bankProgress||[];let d=state.difficulty||"easy",labels={easy:"آسان",medium:"متوسط",hard:"سخت"},done=state.bankProgress[i]||0;let html='<div class="row"><h2>📚 بانک سؤال: '+topics[i].title+'</h2><button class="btn" onclick="openTopic('+i+')">بازگشت</button></div><label class="field">انتخاب درجه سختی</label><select onchange="state.difficulty=this.value;save();openQuestionBank('+i+')"><option value="easy" '+(d==="easy"?"selected":"")+'>آسان</option><option value="medium" '+(d==="medium"?"selected":"")+'>متوسط</option><option value="hard" '+(d==="hard"?"selected":"")+'>سخت</option></select><p class="muted">درجه انتخابی: '+labels[d]+' · هر مرحله ۳ سؤال دارد. امتیاز هر پاسخ درست در سطح سخت بیشتر است؛ محتوای سؤال‌ها در این نسخه هنوز بین سطح‌ها تفکیک علمی نشده است. برای باز شدن مرحله بعد باید حداقل ۲ پاسخ درست بدهی.</p><div class="grid">'+Array.from({length:7},(_,s)=>'<article class="rank"><h3>مرحله '+(s+1)+'</h3><p class="muted">'+(s<done?"تکمیل‌شده":s===done?"مرحله فعلی":"قفل‌شده")+'</p><button class="btn '+(s<=done?"gold":"")+'" '+(s<=done?"":"disabled")+' onclick="startBankStage('+i+','+s+')">'+(s<done?"مرور مرحله":s===done?"شروع مرحله":"قفل")+'</button></article>').join("")+'</div>';openBox(html)}
 function startBankStage(i,s){let qs=topics[i].questions.slice(s*3,s*3+3);quiz={items:qs,index:0,score:0,kind:"bank",topic:i,stage:s};renderQuestion()}
@@ -303,4 +346,16 @@ header .btn,.card .btn,#content .btn,.ps-row .btn{
 body:not(.logged-in) header .actions button{display:none!important}
 body.logged-in header .actions button{display:inline-flex!important}
 </style>
-</body></html>
+<style id="physics-units-white-and-study-tools">
+.formula,.formula *,.option,.option:disabled,#physicsSettingsPage .ps-answer{color:#fff!important}
+.option{background:#101010!important;border-color:#d6aa46!important}
+#physicsSettingsPage .ps-answer{background:#171717!important;border-color:#d6aa46!important}
+.study-tool-card{margin:14px 0;padding:16px;border:1px solid #c59a3d;border-radius:16px;background:#101010;color:#fff}
+.study-tool-card h3,.study-tool-card label{color:#ffe7a7!important}
+.study-select{display:block;width:100%;margin:7px 0 14px;padding:12px;border:1px solid #b98a2d;border-radius:11px;background:#080808;color:#fff!important}
+.study-select option{background:#080808;color:#fff}
+.study-feedback{min-height:28px;margin:12px 0 0;color:#fff!important;line-height:1.9}
+.flashcard-face{width:100%;min-height:190px;margin:14px 0;padding:22px;border:2px solid #d6aa46;border-radius:18px;background:linear-gradient(145deg,#292216,#090909);color:#fff!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.flashcard-face small,.flashcard-face span{color:#ffe7a7!important;font-size:13px}
+.flashcard-face strong{color:#fff!important;font-size:clamp(19px,3vw,25px);line-height:1.9}
+</style></body></html>
