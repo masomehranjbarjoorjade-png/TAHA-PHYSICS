@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091321">
+<title>TAHA PHYSICS | فیزیک هفتم</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--gold:#f3c65b;--blue:#48c9ee;--text:#f4f7fb;--muted:#a9b7c9;--line:#263a54;--green:#55d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#15304a 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe39a,#b77d1d);color:#101827;font-size:25px;box-shadow:0 5px 25px #e6b94a44}
+.brand b{display:block;color:var(--gold);letter-spacing:1.2px;font-size:18px}.brand small{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#14243a;color:var(--text);padding:10px 14px;border-radius:12px}.btn.gold{background:linear-gradient(135deg,#f8d77e,#c58b2c);color:#111827;border:0;font-weight:bold}
+.hero{margin:26px 0 20px;padding:34px;border:1px solid #31516b;border-radius:25px;background:linear-gradient(115deg,#10243aee,#102039dd),radial-gradient(circle at 15% 50%,#1a8eb344,transparent 45%);position:relative;overflow:hidden}
+.hero:after{content:"⚛";position:absolute;left:35px;top:0;font-size:145px;color:#4ac9ee16;transform:rotate(-15deg)}
+.eyebrow{color:var(--blue);font-size:13px;font-weight:bold}.hero h1{font-size:clamp(28px,5vw,46px);margin:12px 0;color:var(--gold)}.hero p{color:#c3d0df;line-height:2;max-width:620px;margin:0 0 20px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#07132188;border:1px solid #2a4964;padding:9px 13px;border-radius:12px;color:#dce7f4;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 14px}.section-head h2{margin:0;font-size:21px}.section-head span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#4b91b6}
+.icon{font-size:28px;margin-bottom:12px}.card h3{margin:0 0 8px;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.9;min-height:48px}.tag{display:inline-block;color:var(--blue);background:#16334a;padding:5px 9px;border-radius:20px;font-size:11px;margin:4px 0 12px}
+.card .btn{width:100%;margin-top:5px}.progress{height:6px;background:#26384d;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));width:0}
+.panel{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.panel h2{margin-top:0}.lesson{line-height:2.1;color:#d8e2ef}.lesson strong{color:var(--gold)}.formula{direction:ltr;text-align:center;background:#071321;border:1px solid #29415b;border-radius:13px;padding:17px;font-size:22px;color:var(--blue);margin:15px 0}
+.quiz-q{font-size:16px;line-height:1.9}.option{display:block;width:100%;text-align:right;margin:9px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0d1a2a;color:var(--text)}.option:hover{border-color:var(--blue)}.option.correct{border-color:var(--green);background:#12352d}.option.wrong{border-color:#ef7777;background:#3a2027}
+input{background:#081321;border:1px solid var(--line);color:white;padding:11px;border-radius:10px;width:100%;margin:7px 0}.hidden{display:none!important}.muted{color:var(--muted)}footer{text-align:center;color:#71849a;font-size:12px;padding:30px 0 12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17334a;border:1px solid #3c6b8a;padding:12px 18px;border-radius:12px;display:none;z-index:5}
+@media(max-width:600px){.wrap{padding:14px}.hero{padding:24px}.hero:after{font-size:90px;left:12px;top:20px}.top{align-items:flex-start}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">⚛</div><div><b>TAHA PHYSICS</b><small>آکادمی علمی فیزیک هفتم</small></div></div>
+<div class="actions"><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button></div></header>
+<section class="hero"><div class="eyebrow">LEARN • EXPERIMENT • DISCOVER</div><h1>دنیای فیزیک را کشف کن!</h1><p>با درس‌نامه‌های ساده، مثال‌های روزمره، آزمایش‌های علمی و آزمون‌های مرحله‌ای، مفاهیم فیزیک را قدم‌به‌قدم یاد بگیر.</p>
+<div class="stats"><div class="stat">⭐ امتیاز: <b id="xp">0</b></div><div class="stat">🪙 سکه: <b id="coins">0</b></div><div class="stat">🏅 رتبه: <b id="rank">نوآموز</b></div></div></section>
+<div class="section-head"><h2>📚 مسیر یادگیری فیزیک هفتم</h2><span>هر مبحث را باز کن و یاد بگیر</span></div>
+<div class="grid" id="topics"></div>
+<div class="section-head"><h2>🎯 چالش‌های علمی</h2><span>دانسته‌هایت را محک بزن</span></div>
+<div class="grid"><article class="card"><div class="icon">🧠</div><h3>آزمون کوتاه</h3><p>چند پرسش از مباحث فیزیک پاسخ بده و امتیاز بگیر.</p><button class="btn gold" onclick="startQuiz()">شروع آزمون</button></article>
+<article class="card"><div class="icon">🔬</div><h3>آزمایش در خانه</h3><p>با مشاهده‌های ساده، ارتباط علم با زندگی روزمره را کشف کن.</p><button class="btn" onclick="showExperiment()">مشاهده آزمایش</button></article>
+<article class="card"><div class="icon">🏆</div><h3>پیشرفت من</h3><p>امتیازها و میزان پیشرفت آموزشی خودت را ببین.</p><button class="btn" onclick="showProfile()">نمایش پیشرفت</button></article></div>
+<div id="content" class="panel hidden" aria-live="polite"></div><footer>TAHA PHYSICS · نسخه آغازین آموزشی</footer></div><div id="toast"></div>
+<script>
+const topics=[
+{icon:"📏",title:"اندازه‌گیری و یکاها",desc:"کمیت، یکا، طول، زمان، جرم و ابزارهای اندازه‌گیری",level:"مقدماتی",body:"در علوم، برای توصیف دقیق پدیده‌ها از اندازه‌گیری استفاده می‌کنیم. هر اندازه‌گیری از یک عدد و یک یکا تشکیل می‌شود. برای مثال، طول میز می‌تواند ۱۲۰ سانتی‌متر باشد. ابزارهای رایج شامل خط‌کش، متر، ترازو و زمان‌سنج هستند.",formula:"اندازه‌گیری = عدد + یکا"},
+{icon:"🏃",title:"حرکت و سرعت",desc:"مسافت، زمان و مفهوم سرعت در زندگی روزمره",level:"مقدماتی",body:"حرکت یعنی تغییر مکان جسم نسبت به یک مرجع در گذر زمان. برای مقایسه تندی حرکت، مسافت طی‌شده را بر زمان تقسیم می‌کنیم. اگر دوچرخه‌سواری ۱۰۰ متر را در ۲۰ ثانیه طی کند، تندی متوسط او ۵ متر بر ثانیه است.",formula:"تندی متوسط = مسافت ÷ زمان"},
+{icon:"🧲",title:"نیرو و اثرهای آن",desc:"هل دادن، کشیدن، تغییر سرعت و تغییر شکل",level:"متوسط",body:"نیرو می‌تواند باعث شروع یا توقف حرکت، تغییر جهت یا تغییر شکل جسم شود. نیروها معمولاً به صورت هل دادن یا کشیدن دیده می‌شوند. اصطکاک نمونه‌ای از نیرویی است که با حرکت نسبی سطوح مخالفت می‌کند.",formula:"یکای نیرو: نیوتون (N)"},
+{icon:"⚡",title:"انرژی و تبدیل‌های آن",desc:"شکل‌های انرژی و تبدیل انرژی در وسایل",level:"متوسط",body:"انرژی توانایی انجام کار یا ایجاد تغییر است. انرژی می‌تواند به شکل‌های حرکتی، گرمایی، نورانی، صوتی و الکتریکی باشد. در یک چراغ، انرژی الکتریکی به نور و گرما تبدیل می‌شود.",formula:"انرژی از شکلی به شکل دیگر تبدیل می‌شود"},
+{icon:"🌡️",title:"گرما و دما",desc:"تفاوت گرما و دما و انتقال انرژی گرمایی",level:"متوسط",body:"دما نشان می‌دهد یک جسم چقدر گرم یا سرد است؛ اما گرما انرژی‌ای است که به علت اختلاف دما از جسم گرم‌تر به جسم سردتر منتقل می‌شود. انتقال گرما می‌تواند از راه رسانش، همرفت و تابش انجام شود.",formula:"گرما: انتقال انرژی به علت اختلاف دما"},
+{icon:"💡",title:"نور و بازتاب",desc:"انتشار نور، سایه و بازتاب از سطح‌ها",level:"تکمیلی",body:"نور در محیط یکنواخت به خط راست منتشر می‌شود. وقتی نور به سطحی برخورد کند، ممکن است بازتاب شود. آینه نمونه‌ای از سطح بازتابنده منظم است. تشکیل سایه به عبور نکردن نور از جسم کدر مربوط است.",formula:"زاویه تابش = زاویه بازتاب"},
+{icon:"🔊",title:"صوت و ارتعاش",desc:"چگونگی تولید صدا و انتشار آن",level:"تکمیلی",body:"صدا بر اثر ارتعاش اجسام تولید می‌شود و برای انتشار به محیط مادی مانند هوا، آب یا جامدات نیاز دارد. در خلأ، صوت منتشر نمی‌شود. شدت و زیر و بمی صدا به ویژگی‌های موج صوتی وابسته‌اند.",formula:"صوت از ارتعاش به وجود می‌آید"}
+];
+let state=JSON.parse(localStorage.getItem("tlPhysics")||'{"xp":0,"coins":0,"done":[]}');
+function save(){localStorage.setItem("tlPhysics",JSON.stringify(state));updateStats()}
+function updateStats(){document.getElementById("xp").textContent=state.xp;document.getElementById("coins").textContent=state.coins;document.getElementById("rank").textContent=state.xp>=100?"کاوشگر":state.xp>=40?"پژوهشگر":"نوآموز"}
+function renderTopics(){document.getElementById("topics").innerHTML=topics.map((t,i)=>`<article class="card"><div class="icon">${t.icon}</div><h3>${i+1}. ${t.title}</h3><p>${t.desc}</p><span class="tag">${t.level}</span><div class="progress"><i style="width:${state.done.includes(i)?100:0}%"></i></div><button class="btn ${state.done.includes(i)?"":"gold"}" onclick="openTopic(${i})">${state.done.includes(i)?"مرور درس":"ورود به درس"}</button></article>`).join("")}
+function openBox(html){let c=document.getElementById("content");c.innerHTML=html;c.classList.remove("hidden");c.scrollIntoView({behavior:"smooth",block:"start"})}
+function openTopic(i){let t=topics[i];openBox(`<button class="btn" onclick="hideContent()">✕ بستن</button><h2>${t.icon} ${t.title}</h2><div class="lesson">${t.body}</div><div class="formula">${t.formula}</div><p class="muted">پس از مطالعه، درس را تکمیل کن تا امتیاز بگیری.</p><button class="btn gold" onclick="completeTopic(${i})">✓ تکمیل این درس +۲۰ XP</button>`)}
+function completeTopic(i){if(!state.done.includes(i)){state.done.push(i);state.xp+=20;state.coins+=10;save();renderTopics();toast("آفرین! ۲۰ امتیاز و ۱۰ سکه گرفتی ⭐")}else toast("این درس قبلاً تکمیل شده است.");}
+function hideContent(){document.getElementById("content").classList.add("hidden")}
+let quizIndex=0,score=0;const questions=[
+{q:"یکای اندازه‌گیری طول در دستگاه SI چیست؟",a:["متر","ثانیه","کیلوگرم","نیوتون"],c:0,e:"یکای اصلی طول در دستگاه SI متر است."},
+{q:"اگر ۱۰۰ متر را در ۲۰ ثانیه طی کنیم، تندی متوسط چند متر بر ثانیه است؟",a:["۲","۵","۲۰","۱۲۰"],c:1,e:"۱۰۰ تقسیم بر ۲۰ برابر ۵ متر بر ثانیه است."},
+{q:"کدام مورد نمونه‌ای از تبدیل انرژی الکتریکی به نورانی است؟",a:["سنگ در حال سقوط","چراغ روشن","کتاب روی میز","آب جاری"],c:1,e:"چراغ انرژی الکتریکی را به نور و مقداری گرما تبدیل می‌کند."},
+{q:"صدا بر اثر چه چیزی تولید می‌شود؟",a:["بازتاب نور","انجماد","ارتعاش","سایه"],c:2,e:"ارتعاش اجسام باعث تولید صوت می‌شود."}
+];
+function startQuiz(){quizIndex=0;score=0;showQuestion()}
+function showQuestion(){if(quizIndex>=questions.length){state.xp+=score*10;state.coins+=score*5;save();openBox(`<h2>🏁 پایان آزمون</h2><p>از ${questions.length} سؤال، ${score} پاسخ درست داشتی.</p><p>⭐ ${score*10} امتیاز و 🪙 ${score*5} سکه گرفتی.</p><button class="btn gold" onclick="startQuiz()">تکرار آزمون</button>`);return}
+let q=questions[quizIndex];openBox(`<h2>🧠 آزمون فیزیک · سؤال ${quizIndex+1} از ${questions.length}</h2><p class="quiz-q">${q.q}</p>${q.a.map((a,i)=>`<button class="option" onclick="answer(${i})">${["الف","ب","ج","د"][i]}) ${a}</button>`).join("")}<p id="feedback" class="muted"></p>`)}
+function answer(i){let q=questions[quizIndex],buttons=document.querySelectorAll(".option");buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("correct");if(j===i&&i!==q.c)b.classList.add("wrong")});if(i===q.c)score++;document.getElementById("feedback").textContent=(i===q.c?"آفرین، درست بود! ":"پاسخ درست: "+q.a[q.c]+" — ")+q.e;let b=document.createElement("button");b.className="btn gold";b.textContent="سؤال بعدی";b.onclick=()=>{quizIndex++;showQuestion()};document.getElementById("content").appendChild(b)}
+function showExperiment(){openBox(`<h2>🔬 آزمایش: کدام سطح اصطکاک بیشتری دارد؟</h2><p class="lesson">یک پاک‌کن را روی سطح صاف میز و سپس روی یک پارچه قرار بده و با فشار ملایم و تقریباً یکسان آن را حرکت بده. مشاهده کن روی کدام سطح حرکت دشوارتر است. سطح زبر معمولاً اصطکاک بیشتری ایجاد می‌کند.</p><p class="muted">نکته ایمنی: آزمایش را روی میز ثابت انجام بده و از وسایل شکستنی استفاده نکن.</p>`)}
+function showProfile(){openBox(`<h2>👤 پروفایل یادگیری</h2><p>امتیاز کل: <b>${state.xp}</b> XP</p><p>سکه‌ها: <b>${state.coins}</b></p><p>درس‌های تکمیل‌شده: <b>${state.done.length}</b> از ${topics.length}</p><div class="progress"><i style="width:${state.done.length/topics.length*100}%"></i></div><p class="muted">اطلاعات این نسخه روی همین مرورگر ذخیره می‌شود.</p>`)}
+function showSettings(){openBox(`<h2>⚙ تنظیمات</h2><p>نام نمایشی</p><input id="nickname" placeholder="نام خودت را وارد کن"><button class="btn" onclick="toast('تنظیمات نمایشی آماده توسعه است')">ذخیره</button><p class="muted">در نسخه فعلی، پیشرفت آموزشی در همین مرورگر نگهداری می‌شود و حساب آنلاین یا همگام‌سازی ابری فعال نیست.</p>`)}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+updateStats();renderTopics();
+</script></body></html>
