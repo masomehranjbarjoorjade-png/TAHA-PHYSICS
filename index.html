@@ -91,9 +91,9 @@ async function hash(p){if(window.crypto&&crypto.subtle){let b=await crypto.subtl
 function msg(s){$("authMessage").textContent=s}
 async function register(){let u=$("username").value.trim().replace(/\s+/g," "),p=$("password").value;if(!/^[A-Za-z0-9_ \u0600-\u06FF]{3,18}$/.test(u)){msg("نام کاربری باید ۳ تا ۱۸ نویسه باشد.");return}if(p.length<6){msg("رمز عبور باید حداقل ۶ نویسه باشد.");return}let db=accountDB();if(db[u]){msg("این نام کاربری قبلاً ثبت شده است.");return}db[u]={hash:await hash(p),state:{xp:0,coins:0,done:[],stage:0,filter:true,owned:[0],rank:0,adventureProgress:[]}};localStorage.setItem("tahaPhysicsAccounts",JSON.stringify(db));enter(u,db[u].state)}
 async function login(){let u=$("username").value.trim().replace(/\s+/g," "),p=$("password").value,db=accountDB();if(!db[u]){msg("حساب پیدا نشد؛ ابتدا ثبت‌نام کن.");return}if(await hash(p)!==db[u].hash){msg("رمز عبور اشتباه است.");return}enter(u,db[u].state)}
-function enter(u,s){profile=u;state=Object.assign({xp:0,coins:0,done:[],stage:0,filter:true},s||{});localStorage.setItem("tahaPhysicsActive",u);$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("userLabel").textContent=u;save();renderTopics();updateStats();toast("خوش آمدی "+u+"!")}
+function enter(u,s){profile=u;state=Object.assign({xp:0,coins:0,done:[],stage:0,filter:true},s||{});localStorage.setItem("tahaPhysicsActive",u);document.body.classList.add("logged-in");$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("userLabel").textContent=u;save();renderTopics();updateStats();toast("خوش آمدی "+u+"!")}
 function save(){if(!profile)return;let db=accountDB();if(db[profile])db[profile].state=state;localStorage.setItem("tahaPhysicsAccounts",JSON.stringify(db));localStorage.setItem("tahaPhysicsActive",profile);updateStats()}
-function logout(){profile=null;state={xp:0,coins:0,done:[],stage:0,filter:true};$("app").classList.add("hidden");$("auth").classList.remove("hidden");$("password").value="";$("userLabel").textContent="مهمان"}
+function logout(){profile=null;state={xp:0,coins:0,done:[],stage:0,filter:true};document.body.classList.remove("logged-in");$("app").classList.add("hidden");$("auth").classList.remove("hidden");$("password").value="";$("userLabel").textContent="مهمان"}
 function updateStats(){state.owned=state.owned||[0];state.rank=state.rank||0;$("xp").textContent=state.xp;$("coins").textContent=state.coins;$("rank").textContent=rankTitles[Math.max(0,Math.min(14,state.rank))]}
 function renderTopics(){$("topics").innerHTML=topics.map((t,i)=>{state.adventureProgress=state.adventureProgress||[];let done=(state.done||[]).includes(i);return '<article class="card"><div class="icon">'+t.icon+'</div><h3>'+(i+1)+'. '+t.title+'</h3><p>'+t.desc+'</p><span class="tag">۲۱ نمونه‌سؤال</span><div class="progress"><i style="width:'+(done?100:0)+'%"></i></div><button class="btn gold" onclick="openTopic('+i+')">ورود به درس</button><button class="btn" onclick="showTopicAdventure('+i+')">🗺️ ماجراجویی این درس</button></article>'}).join("")}
 function openBox(html){let c=$("content");c.innerHTML=html;c.classList.remove("hidden");c.scrollIntoView({behavior:"smooth",block:"start"})}
@@ -117,7 +117,7 @@ function showSettings(){openBox('<h2>⚙ تنظیمات</h2><p>نام کاربر
 function setTheme(v){document.body.className=v==="dark"?"":v;localStorage.setItem("tahaPhysicsTheme",v)}
 function showExperiment(){openBox('<h2>🔬 آزمایش ساده اصطکاک</h2><p class="lesson">پاک‌کن را روی سطح صاف میز و سپس روی پارچه قرار بده و با فشار ملایم حرکت بده. مشاهده کن روی کدام سطح حرکت دشوارتر است. سطح زبر معمولاً اصطکاک بیشتری ایجاد می‌کند.</p><p class="muted">آزمایش را روی میز ثابت و دور از وسایل شکستنی انجام بده.</p>')}
 function toast(s){let t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
-function boot(){let theme=localStorage.getItem("tahaPhysicsTheme")||"dark";setTheme(theme);let u=localStorage.getItem("tahaPhysicsActive"),db=accountDB();if(u&&db[u])enter(u,db[u].state);else $("auth").classList.remove("hidden")}
+function boot(){let theme=localStorage.getItem("tahaPhysicsTheme")||"dark";setTheme(theme);document.body.classList.remove("logged-in");$("app").classList.add("hidden");$("auth").classList.remove("hidden");$("userLabel").textContent="مهمان"}
 
 const rankTitles=["جوانه دانش","جستجوگر دانایی","کاوشگر فیزیک","دانش‌آموز پرتلاش","استاد نقره‌ای","شوالیه دانش","استاد طلایی","نگهبان خرد","استاد اعظم","فرمانده نبوغ","قهرمان الماس","اسطوره دانش","فاتح معماها","فرزانه بزرگ","استاد برتر"];
 function updateStats(){state.owned=state.owned||[0];state.rank=state.rank||0;$("xp").textContent=state.xp;$("coins").textContent=state.coins;$("rank").textContent=rankTitles[Math.max(0,Math.min(14,state.rank))]}
@@ -297,5 +297,10 @@ header .btn,.card .btn,#content .btn,.ps-row .btn{
 #physicsSettingsPage .ps-answer{margin:4px;min-width:100px}
 #physicsSettingsPage .ps-card h3,#physicsSettingsPage .ps-card label{color:#ffe09a!important}
 #physicsSettingsPage .ps-card p{color:#fff1d2!important}
+</style>
+
+<style id="login-first-header-controls">
+body:not(.logged-in) header .actions button{display:none!important}
+body.logged-in header .actions button{display:inline-flex!important}
 </style>
 </body></html>
