@@ -1,7 +1,7 @@
-const CACHE_NAME="taha-physics-shell-v2";
+const CACHE_NAME="taha-physics-shell-v3";
 const APP_ROOT=new URL("./",self.registration.scope);
 const APP_INDEX=new URL("./index.html",self.registration.scope).href;
-const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./install.js"].map(path=>new URL(path,self.registration.scope).href);
+const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.svg","./icon-512.svg"].map(path=>new URL(path,self.registration.scope).href);
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
