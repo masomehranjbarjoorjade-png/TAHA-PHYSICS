@@ -10,7 +10,7 @@ body.light{--bg:#eef3f8;--panel:#fff;--panel2:#fff;--text:#172438;--muted:#52647
 @media(max-width:600px){.wrap{padding:12px}.hero{padding:20px}.top{align-items:flex-start}}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand">⚛ TAHA PHYSICS<small>آکادمی علمی فیزیک هفتم</small></div><div class="actions"><button class="btn gold" id="installAppBtn" type="button" aria-label="نصب TAHA PHYSICS روی کامپیوتر">⬇ نصب روی ویندوز</button><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div></header>
+<header class="top"><div class="brand">⚛ TAHA PHYSICS<small>آکادمی علمی فیزیک هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div></header>
 <section id="auth" class="hero"><span class="tag">حساب دانش‌آموزی</span><h1>خوش آمدی!</h1><p>برای ذخیره امتیازها و پیشرفتت ثبت‌نام کن یا وارد حساب خودت شو.</p><label class="field">نام کاربری</label><input id="username" maxlength="18" placeholder="نام کاربری (۳ تا ۱۸ نویسه)"><label class="field">رمز عبور</label><input id="password" type="password" maxlength="64" placeholder="حداقل ۶ نویسه"><div class="actions"><button class="btn gold" onclick="register()">ثبت‌نام</button><button class="btn" onclick="login()">ورود</button></div><p id="authMessage" class="notice"></p><p class="notice">نکته: این نسخه حساب‌ها را فقط روی همین مرورگر و دستگاه ذخیره می‌کند؛ برای حساب آنلاین و انتقال بین دستگاه‌ها به پایگاه داده و سرور نیاز است. از رمز مهم یا تکراری استفاده نکن.</p></section>
 <main id="app" class="hidden">
 <section class="hero"><div class="tag">LEARN • EXPERIMENT • DISCOVER</div><h1>دنیای فیزیک را کشف کن!</h1><p>درس بخوان، نمونه‌سؤال حل کن، وارد ماجراجویی شو و رتبه بگیر.</p><div class="stats"><span class="stat">⭐ امتیاز: <b id="xp">0</b></span><span class="stat">🪙 سکه: <b id="coins">0</b></span><span class="stat">🏅 رتبه: <b id="rank">نوآموز</b></span></div></section>
@@ -361,46 +361,13 @@ body.logged-in header .actions button{display:inline-flex!important}
 </style>
 <script id="pwa-install-setup">
 (function(){
-  var installPrompt=null;
-  var installButton=document.getElementById("installAppBtn");
-  var standalone=!!(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
-  if("serviceWorker" in navigator){
-    window.addEventListener("load",function(){
-      navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
-        .then(function(registration){console.info("TAHA PHYSICS offline support ready",registration.scope);})
-        .catch(function(error){console.warn("Offline support could not be enabled.",error);});
-    });
-  }
-  if(installButton){
-    if(standalone){installButton.textContent="✓ برنامه نصب شده";installButton.disabled=true;}
-    installButton.addEventListener("click",async function(){
-      if(standalone){if(typeof toast==="function")toast("TAHA PHYSICS در حالت برنامه نصب‌شده باز است.");return;}
-      if(installPrompt){
-        installPrompt.prompt();
-        var result=await installPrompt.userChoice;
-        installPrompt=null;
-        if(result&&result.outcome==="accepted"){installButton.textContent="✓ در حال نصب";installButton.disabled=true;}
-        return;
-      }
-      if(typeof openBox==="function"){
-        openBox('<h2>⬇ نصب TAHA PHYSICS روی ویندوز</h2><p class="lesson">در Google Chrome، روی علامت نصب در سمت راست نوار نشانی کلیک کن. اگر آن علامت را نمی‌بینی، منوی سه‌نقطه را باز کن و گزینهٔ «Install TAHA PHYSICS» یا «نصب TAHA PHYSICS» را انتخاب کن.</p><p class="lesson">در Microsoft Edge، منوی سه‌نقطه را باز کن، وارد Apps شو و «Install this site as an app» را انتخاب کن.</p><p class="muted">بعد از نصب، برنامه را از منوی Start ویندوز باز کن. برای داشتن میان‌بر روی دسکتاپ، گزینهٔ ساخت Desktop shortcut را در پنجرهٔ نصب فعال کن، اگر نمایش داده شد.</p><p class="muted">برای نصب، صفحه باید با اینترنت و نشانی امن HTTPS باز شود.</p><button class="btn" onclick="closeBox()">بستن</button>');
-      }
-    });
-  }
-  window.addEventListener("beforeinstallprompt",function(event){
-    event.preventDefault();
-    installPrompt=event;
-    if(installButton){installButton.textContent="⬇ نصب روی ویندوز";installButton.disabled=false;}
-  });
-  window.addEventListener("appinstalled",function(){
-    installPrompt=null;standalone=true;
-    if(installButton){installButton.textContent="✓ برنامه نصب شد";installButton.disabled=true;}
-    if(typeof toast==="function")toast("TAHA PHYSICS با موفقیت نصب شد.");
-  });
+ if(!("serviceWorker" in navigator))return;
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
+   .then(function(registration){console.info("TAHA PHYSICS offline support ready",registration.scope);})
+   .catch(function(error){console.warn("Offline support could not be enabled.",error);});
+ });
 })();
 </script>
 
-<style id="pwa-install-button-style">
-#installAppBtn{display:inline-flex!important;align-items:center;gap:7px;white-space:nowrap}
-@media(max-width:600px){#installAppBtn{font-size:12px;padding:8px 10px}}
-</style></body></html>
+</body></html>
