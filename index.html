@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081321"><meta name="application-name" content="TAHA PHYSICS"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.svg"><title>TAHA PHYSICS | فیزیک هفتم</title>
+<meta name="theme-color" content="#081321"><meta name="application-name" content="PHYSICS UNIVERSE"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.svg"><title>PHYSICS UNIVERSE | فیزیک هفتم</title>
 <style>
 :root{--bg:#081321;--panel:#122139;--panel2:#192b45;--gold:#f3c65b;--blue:#55c9ee;--text:#f5f7fb;--muted:#aab8ca;--line:#2b405b;--green:#57d6a0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#183653 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:18px}.hidden{display:none!important}.top,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.top{padding:10px 0 18px;border-bottom:1px solid var(--line)}.brand{font-weight:900;color:var(--gold);font-size:25px}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:400}.btn{border:1px solid var(--line);background:#1b2e49;color:var(--text);padding:10px 14px;border-radius:12px}.btn.gold{background:linear-gradient(135deg,#ffe28a,#c58a27);color:#101827;border:0;font-weight:bold}.btn:disabled{opacity:.45;cursor:not-allowed}.hero,.panel,.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0}.hero{padding:30px;background:linear-gradient(115deg,#102943,#12213a);border-color:#31536d}.hero h1{font-size:clamp(28px,5vw,43px);color:var(--gold);margin:10px 0}.hero p,.muted{color:var(--muted);line-height:1.9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card{margin:0;transition:.18s}.card:hover{transform:translateY(-2px);border-color:var(--blue)}.card h3{margin:7px 0}.card p{color:var(--muted);font-size:13px;line-height:1.9;min-height:45px}.icon{font-size:28px}.tag,.stat{display:inline-block;background:#0b1a2c;border:1px solid var(--line);padding:7px 10px;border-radius:20px;color:var(--blue);font-size:12px;margin:4px}.stats{display:flex;gap:8px;flex-wrap:wrap}.section-head{margin:26px 0 13px}.section-head h2{margin:0}.field{display:block;margin:10px 0 5px;color:var(--muted);font-size:13px}input,select{width:100%;background:#081525;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;margin:5px 0}#auth{max-width:560px;margin:30px auto}.notice{color:#ffd98a;line-height:1.8;font-size:12px}.progress{height:7px;background:#293b52;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));width:0}.lesson{line-height:2.1;color:#e0e8f2}.formula{direction:ltr;text-align:center;padding:15px;background:#071321;border:1px solid var(--line);border-radius:12px;color:var(--blue);font-size:20px;margin:12px 0}.option{display:block;width:100%;text-align:right;background:#0c1a2c;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0}.option.correct{border-color:var(--green);background:#12352d}.option.wrong{border-color:#e87979;background:#3a2027}.rank{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0e1c30}.switchline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:10px 0}.switchline input{width:auto;transform:scale(1.3)}footer{text-align:center;color:#71849a;padding:25px;font-size:12px}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#17334a;border:1px solid #3c6b8a;padding:12px 18px;border-radius:12px;display:none;z-index:20}
@@ -10,10 +10,10 @@ body.light{--bg:#eef3f8;--panel:#fff;--panel2:#fff;--text:#172438;--muted:#52647
 @media(max-width:600px){.wrap{padding:12px}.hero{padding:20px}.top{align-items:flex-start}}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand">⚛ TAHA PHYSICS<small>آکادمی علمی فیزیک هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div></header>
+<header class="top"><div class="brand">⚛ PHYSICS UNIVERSE<small>جهان فیزیک | آموزش تخصصی پایه هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div><div class="muted" style="text-align:center;font-size:12px;padding:8px 0">جهان فیزیک؛ از پرسش تا کشف علمی</div></header>
 <section id="auth" class="hero"><span class="tag">حساب دانش‌آموزی</span><h1>خوش آمدی!</h1><p>برای ذخیره امتیازها و پیشرفتت ثبت‌نام کن یا وارد حساب خودت شو.</p><label class="field">نام کاربری</label><input id="username" maxlength="18" placeholder="نام کاربری (۳ تا ۱۸ نویسه)"><label class="field">رمز عبور</label><input id="password" type="password" maxlength="64" placeholder="حداقل ۶ نویسه"><div class="actions"><button class="btn gold" onclick="register()">ثبت‌نام</button><button class="btn" onclick="login()">ورود</button></div><p id="authMessage" class="notice"></p><p class="notice">نکته: این نسخه حساب‌ها را فقط روی همین مرورگر و دستگاه ذخیره می‌کند؛ برای حساب آنلاین و انتقال بین دستگاه‌ها به پایگاه داده و سرور نیاز است. از رمز مهم یا تکراری استفاده نکن.</p></section>
 <main id="app" class="hidden">
-<section class="hero"><div class="tag">LEARN • EXPERIMENT • DISCOVER</div><h1>دنیای فیزیک را کشف کن!</h1><p>درس بخوان، نمونه‌سؤال حل کن، وارد ماجراجویی شو و رتبه بگیر.</p><div class="stats"><span class="stat">⭐ امتیاز: <b id="xp">0</b></span><span class="stat">🪙 سکه: <b id="coins">0</b></span><span class="stat">🏅 رتبه: <b id="rank">نوآموز</b></span></div></section>
+<section class="hero"><div class="tag">EXPLORE • LEARN • DISCOVER</div><h1>به جهان فیزیک خوش آمدی!</h1><p>درس بخوان، نمونه‌سؤال حل کن، وارد ماجراجویی شو و رتبه بگیر.</p><div class="stats"><span class="stat">⭐ امتیاز: <b id="xp">0</b></span><span class="stat">🪙 سکه: <b id="coins">0</b></span><span class="stat">🏅 رتبه: <b id="rank">نوآموز</b></span></div></section>
 <div class="section-head"><h2>📚 هفت درس فیزیک</h2><p class="muted">هر درس شامل درس‌نامه، فرمول و ۲۱ نمونه‌سؤال تمرینی است.</p></div><div class="grid" id="topics"></div>
 <div class="section-head"><h2>🎯 بخش‌های رقابتی</h2></div><div class="grid">
 <article class="card"><div class="icon">🧠</div><h3>آزمون شروع</h3><p>۱۰ سؤال از همه مباحث؛ نتیجه و امتیاز پایان آزمون نمایش داده می‌شود.</p><button class="btn gold" onclick="startQuiz('start')">شروع آزمون ۱۰ سؤالی</button></article>
@@ -21,7 +21,7 @@ body.light{--bg:#eef3f8;--panel:#fff;--panel2:#fff;--text:#172438;--muted:#52647
 <article class="card"><div class="icon">🏅</div><h3>فروشگاه رتبه‌ها</h3><p>۱۵ رتبه قابل خرید؛ هر رتبه را به‌ترتیب بخر تا رتبه بعدی باز شود.</p><button class="btn gold" onclick="showRankShop()">ورود به فروشگاه رتبه‌ها</button></article>
 <article class="card"><div class="icon">🔬</div><h3>آزمایش علمی</h3><p>یک آزمایش ساده و ایمن درباره اصطکاک.</p><button class="btn" onclick="showExperiment()">مشاهده آزمایش</button></article></div>
 <section id="content" class="panel hidden" aria-live="polite"></section>
-</main><footer>TAHA PHYSICS · Learning • Practice • Adventure</footer></div><div id="toast"></div>
+</main><footer>PHYSICS UNIVERSE · جهان فیزیک<br>سازندگان: آقای موسوی و آقای قربانی</footer></div><div id="toast"></div>
 <script>
 const topics=[
 {icon:"📏",title:"اندازه‌گیری و یکاها",desc:"کمیت، یکا، طول، زمان، جرم و ابزارهای اندازه‌گیری",body:"هر اندازه‌گیری از یک عدد و یک یکا تشکیل می‌شود. برای اندازه‌گیری طول از خط‌کش یا متر، جرم از ترازو و زمان از زمان‌سنج استفاده می‌کنیم. یکاهای اصلی SI برای طول، جرم و زمان به‌ترتیب متر، کیلوگرم و ثانیه‌اند.",formula:"اندازه‌گیری = عدد × یکا",qs:[
@@ -188,9 +188,9 @@ boot();
 #physicsSettingsPage hr{border:0;border-top:1px solid #304762;margin:20px 0}
 @media(max-width:600px){#physicsSettingsPage{padding:8px 7px calc(24px + env(safe-area-inset-bottom))}#physicsSettingsPage .ps-card{padding:15px;border-radius:15px}}
 </style>
-<div id="physicsSettingsPage" aria-modal="true" role="dialog" aria-label="تنظیمات سایت">
+<div id="physicsSettingsPage" aria-modal="true" role="dialog" aria-label="تنظیمات فیزیک یونیورس">
   <section class="ps-card">
-    <div class="row"><h2>⚙️ تنظیمات TAHA PHYSICS</h2><button class="btn" type="button" onclick="closePhysicsSettings()">✕ بستن</button></div>
+    <div class="row"><h2>⚙️ تنظیمات PHYSICS UNIVERSE</h2><button class="btn" type="button" onclick="closePhysicsSettings()">✕ بستن</button></div>
     <p>همه تنظیمات حساب و ظاهر سایت را از همین صفحه مدیریت کن.</p>
     <h3>👤 حساب کاربری</h3>
     <label>نام کاربری فعلی</label><div class="ps-id" id="psCurrentName">—</div>
@@ -364,7 +364,7 @@ body.logged-in header .actions button{display:inline-flex!important}
  if(!("serviceWorker" in navigator))return;
  window.addEventListener("load",function(){
   navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
-   .then(function(registration){console.info("TAHA PHYSICS offline support ready",registration.scope);})
+   .then(function(registration){console.info("PHYSICS UNIVERSE offline support ready",registration.scope);})
    .catch(function(error){console.warn("Offline support could not be enabled.",error);});
  });
 })();
