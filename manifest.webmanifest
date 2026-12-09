@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "TAHA PHYSICS",
-  "short_name": "Taha Physics",
-  "description": "آکادمی فیزیک؛ درس‌نامه، فرمول‌ها، تمرین و آزمون",
+  "name": "PHYSICS UNIVERSE",
+  "short_name": "Physics Universe",
+  "description": "جهان فیزیک؛ آموزش تخصصی فیزیک پایه هفتم، آزمایش و آزمون",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
