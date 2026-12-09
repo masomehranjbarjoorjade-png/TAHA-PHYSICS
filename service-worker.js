@@ -1,4 +1,4 @@
-const CACHE_NAME="taha-physics-shell-v3";
+const CACHE_NAME="physics-universe-shell-v4";
 const APP_ROOT=new URL("./",self.registration.scope);
 const APP_INDEX=new URL("./index.html",self.registration.scope).href;
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.svg","./icon-512.svg"].map(path=>new URL(path,self.registration.scope).href);
