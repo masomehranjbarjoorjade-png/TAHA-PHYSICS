@@ -427,4 +427,26 @@ body.logged-in header .actions button{display:inline-flex!important}
 #topics>.topic-card>.topic-details.topic-details-open .rank{min-width:0}
 #topics>.topic-card>.topic-details.topic-details-open .lesson{white-space:normal;line-height:2}
 </style>
+
+<style id="topic-enter-button-below">
+/* دکمه‌های هر موضوع زیر عنوان و توضیحات همان موضوع */
+#topics>.topic-card{flex-wrap:wrap!important}
+#topics>.topic-card>.btn.gold{
+  order:10!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:8px 0 0!important;
+}
+#topics>.topic-card>.btn:not(.gold){
+  order:11!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:4px 0 0!important;
+}
+</style>
+
 </body></html>
