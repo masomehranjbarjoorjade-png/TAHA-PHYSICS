@@ -1026,7 +1026,61 @@ footer{color:#b9a77f!important}
   if(!c)return;
   const w=window.open('','_blank');
   if(!w){if(typeof toast==='function')toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return;}
-  w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'</body></html>');
+  w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'
+<style id="physics-competition-blue-unified">
+/* تم یکپارچه سفید، آبی و آبی‌کم‌رنگ برای تمام بخش رقابتی و محتوای بازشونده */
+#physics-competition-section,
+#physics-competition-section .physics-inline-card,
+#physics-competition-section .physics-feature-details{
+  background:linear-gradient(145deg,#ffffff 0%,#edf5ff 100%)!important;
+  color:#344765!important;border-color:#c6d8f3!important;
+}
+#physics-competition-section .section-head h2,
+#physics-competition-section .physics-inline-card h3,
+#physics-competition-section .physics-feature-details h2,
+#physics-competition-section .physics-feature-details h3,
+#physics-competition-section .physics-feature-details h4{
+  color:#3459ad!important;
+}
+#physics-competition-section .physics-inline-card p,
+#physics-competition-section .physics-feature-details p,
+#physics-competition-section .physics-feature-details label{
+  color:#526783!important;
+}
+#physics-competition-section .btn,
+#physics-competition-section .btn.gold,
+#physics-competition-section button,
+#physics-competition-section .physics-feature-details .btn,
+#physics-competition-section .physics-feature-details button,
+#physics-competition-section .physics-feature-details .option{
+  background:linear-gradient(135deg,#e4edff 0%,#cbdcff 100%)!important;
+  background-color:#dce8ff!important;background-image:linear-gradient(135deg,#e4edff 0%,#cbdcff 100%)!important;
+  color:#3453a2!important;border:1px solid #b5c9f1!important;
+  text-shadow:none!important;box-shadow:0 3px 10px rgba(54,83,157,.08)!important;
+}
+#physics-competition-section .physics-feature-details .rank,
+#physics-competition-section .physics-feature-details .card,
+#physics-competition-section .physics-feature-details .panel,
+#physics-competition-section .physics-feature-details article,
+#physics-competition-section .physics-feature-details [style*="background"]{
+  background:linear-gradient(145deg,#ffffff 0%,#edf4ff 100%)!important;
+  background-color:#f4f8ff!important;color:#344765!important;
+  border-color:#c6d8f3!important;box-shadow:0 4px 14px rgba(48,83,145,.06)!important;
+}
+#physics-competition-section .physics-feature-details input,
+#physics-competition-section .physics-feature-details select,
+#physics-competition-section .physics-feature-details textarea{
+  background:#fff!important;color:#263858!important;border:1px solid #bfd0ef!important;
+}
+#physics-competition-section .physics-feature-details .progress{
+  background:#d6e5fb!important;border-color:#c0d3f2!important;
+}
+#physics-competition-section .physics-feature-details .progress i{
+  background:linear-gradient(90deg,#9bb8f4,#5d78cf)!important;
+}
+</style>
+
+</body></html>');
   w.document.close();
   w.focus();
   w.print();
