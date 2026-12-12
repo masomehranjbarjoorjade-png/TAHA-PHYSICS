@@ -231,7 +231,7 @@ main#app > section.hero .stat{
 <header class="top"><div class="brand">⚛ PHYSICS UNIVERSE<small>جهان فیزیک | آموزش تخصصی پایه هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div><div class="muted" style="text-align:center;font-size:12px;padding:8px 0">جهان فیزیک؛ از پرسش تا کشف علمی</div></header>
 <section id="auth" class="hero"><span class="tag">حساب دانش‌آموزی</span><h1>خوش آمدی!</h1><p>برای ذخیره امتیازها و پیشرفتت ثبت‌نام کن یا وارد حساب خودت شو.</p><label class="field">نام کاربری</label><input id="username" maxlength="18" placeholder="نام کاربری (۳ تا ۱۸ نویسه)"><label class="field">رمز عبور</label><input id="password" type="password" maxlength="64" placeholder="حداقل ۶ نویسه"><div class="actions"><button class="btn gold" onclick="register()">ثبت‌نام</button><button class="btn" onclick="login()">ورود</button></div><p id="authMessage" class="notice"></p><p class="notice">نکته: این نسخه حساب‌ها را فقط روی همین مرورگر و دستگاه ذخیره می‌کند؛ برای حساب آنلاین و انتقال بین دستگاه‌ها به پایگاه داده و سرور نیاز است. از رمز مهم یا تکراری استفاده نکن.</p></section>
 <main id="app" class="hidden">
-<section class="hero"><div class="tag">EXPLORE • LEARN • DISCOVER</div><h1>به جهان فیزیک خوش آمدی!</h1><p>درس بخوان، نمونه‌سؤال حل کن، وارد ماجراجویی شو و رتبه بگیر.</p><div class="stats"><span class="stat">⭐ امتیاز: <b id="xp">0</b></span><span class="stat">🪙 سکه: <b id="coins">0</b></span><span class="stat">🏅 رتبه: <b id="rank">نوآموز</b></span></div></section>
+<section class="hero"><div class="tag">EXPLORE • LEARN • DISCOVER</div><h1>به جهان فیزیک خوش آمدی!</h1><p>درس بخوان، نمونه‌سؤال حل کن، وارد ماجراجویی شو و رتبه بگیر.</p><div class="stats"><span class="stat">⭐ امتیاز: <b id="xp">0</b></span><span class="stat">🪙 سکه: <b id="coins">0</b></span><span class="stat">🏅 رتبه: <b id="rank">نوآموز</b></span></div><nav class="physics-section-shortcuts" aria-label="میانبر بخش‌های سایت"><button class="btn" type="button" onclick="jumpToPhysicsSection('physics-upgrade-section')">🚀 مرکز پیشرفت دانش‌آموز</button><button class="btn" type="button" onclick="jumpToPhysicsSection('physics-expansion-section')">🌌 دنیای پیشرفته جهان فیزیک</button></nav></section>
 <div class="section-head"><h2>📚 هفت درس فیزیک</h2><p class="muted">هر درس شامل درس‌نامه، فرمول و ۲۱ نمونه‌سؤال تمرینی است.</p></div><div class="grid" id="topics"></div>
 <div class="section-head"><h2>🎯 بخش‌های رقابتی</h2></div><div class="grid">
 <article class="card"><div class="icon">🧠</div><h3>آزمون شروع</h3><p>۱۰ سؤال از همه مباحث؛ نتیجه و امتیاز پایان آزمون نمایش داده می‌شود.</p><button class="btn gold" onclick="startQuiz('start')">شروع آزمون ۱۰ سؤالی</button></article>
@@ -1462,5 +1462,76 @@ header.top .actions button:hover{background:#f1f5ff!important;color:#202020!impo
   border:1px solid #b5c9f1!important;text-shadow:none!important;
 }
 </style>
+
+
+<style id="topic-detail-and-section-navigation-fix">
+/* حذف کادر و پس‌زمینه مشکی دور محتوای بازشده درس */
+#topics .topic-details,
+#topics .topic-details.topic-details-open,
+#topics .topic-detail-inner,
+#topics .topic-details .topic-detail-inner{
+  background:#f7faff!important;
+  background-image:linear-gradient(145deg,#ffffff 0%,#edf4ff 100%)!important;
+  background-color:#f7faff!important;
+  color:#344765!important;
+  border:1px solid #c6d7f2!important;
+  border-top:1px solid #c6d7f2!important;
+  border-radius:14px!important;
+  box-shadow:0 6px 18px rgba(48,83,145,.08)!important;
+}
+#topics .topic-details .lesson,
+#topics .topic-details .formula,
+#topics .topic-details .rank,
+#topics .topic-details .card,
+#topics .topic-details .panel,
+#topics .topic-detail-inner .lesson,
+#topics .topic-detail-inner .formula,
+#topics .topic-detail-inner .rank{
+  background:#ffffff!important;
+  background-image:linear-gradient(145deg,#ffffff 0%,#f0f5ff 100%)!important;
+  color:#344765!important;
+  border-color:#c9d9f3!important;
+  box-shadow:none!important;
+}
+#topics .topic-details [style*="background"],
+#topics .topic-detail-inner [style*="background"]{
+  background:#f2f6ff!important;
+  background-image:linear-gradient(145deg,#ffffff,#edf4ff)!important;
+  color:#344765!important;
+  border-color:#c9d9f3!important;
+}
+#topics .topic-detail-inner h2,
+#topics .topic-detail-inner h3{color:#3459ad!important}
+#topics .topic-detail-inner p,
+#topics .topic-detail-inner label{color:#526783!important}
+#topics .topic-detail-inner .btn,
+#topics .topic-details .btn{
+  background:linear-gradient(135deg,#e4edff,#cfddff)!important;
+  color:#3453a2!important;border:1px solid #b5c9f1!important;
+  text-shadow:none!important;
+}
+/* میانبرهای بازگشت به دو بخش اصلی */
+.physics-section-shortcuts{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  margin:16px auto 2px;max-width:760px;
+}
+.physics-section-shortcuts .btn{
+  background:linear-gradient(135deg,#e4edff,#cfddff)!important;
+  color:#3453a2!important;border:1px solid #b5c9f1!important;
+  text-shadow:none!important;box-shadow:0 3px 10px rgba(54,83,157,.08)!important;
+}
+#physics-upgrade-section,#physics-expansion-section{scroll-margin-top:22px}
+@media(max-width:600px){
+  .physics-section-shortcuts{flex-direction:column;align-items:stretch}
+  .physics-section-shortcuts .btn{width:100%;white-space:normal}
+}
+</style>
+<script id="physics-section-shortcut-actions">
+window.jumpToPhysicsSection=function(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  target.scrollIntoView({behavior:"smooth",block:"start"});
+};
+</script>
 
 </body></html>
