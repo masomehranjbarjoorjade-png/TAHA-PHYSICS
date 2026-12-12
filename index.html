@@ -141,6 +141,72 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .option.correct{background:#c9e8d8!important;color:#18583e!important}
 .option.wrong{background:#f0cdd0!important;color:#7a2931!important}
 </style>
+<style id="requested-section-refresh">
+/* Section descriptions: red accent */
+.section-head p,
+#physics-upgrade-section .section-head p,
+#physics-expansion-section .section-head p,
+#physics-games-section .section-head p{
+ color:#c94b55!important;
+}
+/* Make lesson, competition, progress, advanced-world and games cards light */
+#topics>.topic-card,
+#topics>.topic-card .topic-details,
+#topics>.topic-card .topic-details-open,
+#topics>.topic-card .topic-detail-inner,
+#physics-upgrade-section .card,
+#physics-expansion-section .card,
+#physics-games-section .card,
+.section-head + .grid > .card{
+ background:linear-gradient(145deg,#ffffff,#edf1f8)!important;
+ color:#293247!important;
+ border:1px solid #cbd3e2!important;
+ box-shadow:0 7px 20px rgba(48,63,105,.09)!important;
+}
+/* Text inside the light cards */
+#topics>.topic-card h3,
+#physics-upgrade-section .card h3,
+#physics-expansion-section .card h3,
+#physics-games-section .card h3,
+.section-head + .grid > .card h3{
+ color:#4d52bd!important;
+}
+#topics>.topic-card p,
+#physics-upgrade-section .card p,
+#physics-expansion-section .card p,
+#physics-games-section .card p,
+.section-head + .grid > .card p,
+#topics>.topic-card .topic-details,
+#topics>.topic-card .topic-detail-inner{
+ color:#58647c!important;
+}
+/* Former gold action buttons become pale blue-indigo */
+#topics>.topic-card .btn.gold,
+#physics-upgrade-section .card .btn.gold,
+#physics-expansion-section .card .btn.gold,
+#physics-games-section .card .btn.gold,
+.section-head + .grid > .card .btn.gold{
+ background:linear-gradient(135deg,#dfe8ff,#bfcdf4)!important;
+ color:#3e489f!important;
+ border:1px solid #aebce9!important;
+ box-shadow:0 3px 10px rgba(85,101,190,.13)!important;
+ text-shadow:none!important;
+}
+#topics>.topic-card .btn:not(.gold),
+#physics-upgrade-section .card .btn:not(.gold),
+#physics-expansion-section .card .btn:not(.gold),
+#physics-games-section .card .btn:not(.gold){
+ background:#edf1fa!important;color:#4d52bd!important;border:1px solid #c4cce5!important;
+}
+/* Replace dark inset blocks and badges in these areas */
+#topics>.topic-card .rank,
+#topics>.topic-card .formula,
+#physics-upgrade-section .card .rank,
+#physics-expansion-section .card .rank,
+#physics-games-section .card .rank{
+ background:#e9edf5!important;color:#303951!important;border-color:#cbd3e2!important;
+}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand">⚛ PHYSICS UNIVERSE<small>جهان فیزیک | آموزش تخصصی پایه هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div><div class="muted" style="text-align:center;font-size:12px;padding:8px 0">جهان فیزیک؛ از پرسش تا کشف علمی</div></header>
