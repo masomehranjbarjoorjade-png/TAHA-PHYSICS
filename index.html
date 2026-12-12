@@ -265,17 +265,16 @@ main#app > section.hero .stat{
 <article class="card physics-feature-card"><div class="icon">🔭</div><h3>رصدخانه و فضا</h3><p>با منظومه شمسی و چند حقیقت علمی آشنا شو.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsObservatory')">ورود به رصدخانه</button><div class="physics-feature-details hidden"></div></article>
 <article class="card physics-feature-card"><div class="icon">📅</div><h3>تقویم مطالعه</h3><p>روزهای مطالعه‌ات را ثبت کن و استمرار خودت را ببین.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsStudyCalendar')">تقویم من</button><div class="physics-feature-details hidden"></div></article>
 <article class="card physics-feature-card"><div class="icon">🎓</div><h3>گواهی پایان دوره</h3><p>پس از تکمیل هفت درس، گواهی پایان دوره‌ات را آماده کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsCertificate')">دریافت گواهی</button><div class="physics-feature-details hidden"></div></article>
-</div></section><section id="physics-games-section">
-<div class="section-head"><h2>🎮 بازی‌های فیزیک</h2><p class="muted">برای دیدن فهرست بازی‌ها وارد این بخش شو.</p></div>
-<div class="grid">
-<article class="card">
-<div class="icon">🎮</div>
-<h3>بازی‌های جهان فیزیک</h3>
-<p>بازی موردعلاقه‌ات را از فهرست انتخاب کن و با پاسخ به پرسش‌ها امتیاز بگیر.</p>
-<button class="btn gold" onclick="showPhysicsGames()">ورود به بازی</button>
+</div></section><section id="physics-games-section" class="physics-inline-section">
+<div class="section-head"><h2>🎮 بازی‌های جهان فیزیک</h2><p class="muted">بازی‌ها را زیرهم ببین و هر کدام را در کارت خودش باز کن.</p></div>
+<div class="physics-inline-list">
+<article class="card physics-inline-card">
+<div class="icon">🎮</div><h3>مجموعه بازی‌های فیزیک</h3>
+<p>فهرست بازی‌های آموزشی را باز کن و بازی دلخواهت را انتخاب کن.</p>
+<button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsGames')">ورود به بازی‌ها</button>
+<div class="physics-feature-details hidden"></div>
 </article>
-</div>
-</section>
+</div></section>
 
 <section id="content" class="panel hidden" aria-live="polite"></section>
 </main><footer>PHYSICS UNIVERSE · جهان فیزیک</footer></div><div id="toast"></div>
