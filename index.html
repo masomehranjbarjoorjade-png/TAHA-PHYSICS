@@ -33,6 +33,17 @@ body.light{--bg:#eef3f8;--panel:#fff;--panel2:#fff;--text:#172438;--muted:#52647
 <article class="card"><div class="icon">🏅</div><h3>فروشگاه رتبه‌ها</h3><p>۱۵ رتبه قابل خرید؛ هر رتبه را به‌ترتیب بخر تا رتبه بعدی باز شود.</p><button class="btn gold" onclick="showRankShop()">ورود به فروشگاه رتبه‌ها</button></article>
 <article class="card"><div class="icon">🔬</div><h3>آزمایش علمی</h3><p>مجموعه‌ای از آزمایش‌های ساده و ایمن؛ هر بار یکی را انتخاب کن و تصویر مراحلش را ببین.</p><button class="btn gold" onclick="showExperiment()">مشاهده علمی</button></article></div>
 
+<section id="physics-upgrade-section">
+<div class="section-head"><h2>🚀 مرکز پیشرفت دانش‌آموز</h2><p class="muted">پیشرفت، دستاوردها، فرمول‌ها و چالش روزانه‌ات را یک‌جا ببین.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">📊</div><h3>داشبورد پیشرفت</h3><p>نمای کلی درس‌ها، امتیازها و فعالیت‌های آموزشی.</p><button class="btn gold" onclick="showPhysicsDashboard()">مشاهده داشبورد</button></article>
+<article class="card"><div class="icon">🏆</div><h3>مدال‌ها و دستاوردها</h3><p>با یادگیری و تمرین، نشان‌های تازه باز کن.</p><button class="btn gold" onclick="showPhysicsBadges()">دستاوردهای من</button></article>
+<article class="card"><div class="icon">📒</div><h3>دفتر فرمول‌ها</h3><p>فرمول‌های مهم درس‌ها را یک‌جا مرور کن.</p><button class="btn gold" onclick="showPhysicsFormulaBook()">باز کردن دفتر</button></article>
+<article class="card"><div class="icon">🌟</div><h3>چالش روزانه</h3><p>هر روز یک پرسش تازه؛ برای پاسخ درست پاداش بگیر.</p><button class="btn gold" onclick="showPhysicsDailyChallenge()">شروع چالش امروز</button></article>
+<article class="card"><div class="icon">📈</div><h3>کارنامه هوشمند</h3><p>وضعیت درس‌ها و پیشنهاد تمرین برای ادامه مسیر.</p><button class="btn gold" onclick="showPhysicsReport()">نمایش کارنامه</button></article>
+<article class="card"><div class="icon">👥</div><h3>جدول امتیازهای این دستگاه</h3><p>مقایسه امتیاز حساب‌هایی که در همین مرورگر ثبت شده‌اند.</p><button class="btn gold" onclick="showPhysicsLeaderboard()">مشاهده جدول</button></article>
+</div></section>
+
 <section id="physics-games-section">
 <div class="section-head"><h2>🎮 بازی‌های فیزیک</h2><p class="muted">برای دیدن فهرست بازی‌ها وارد این بخش شو.</p></div>
 <div class="grid">
@@ -679,4 +690,77 @@ input,select,.option,.formula,.rank,.switchline{background:rgba(7,9,12,.92)!impo
 footer{color:#b9a77f!important}
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
 </style>
+
+<script id="physics-universe-upgrade-pack">
+(function(){
+ const $p=id=>document.getElementById(id);
+ function featureBox(html){activeTopicPanel=null;openBox(html);}
+ function safeDate(){return new Date().toLocaleDateString("en-CA");}
+ function getAllQuestions(){return topics.flatMap((t,ti)=>(t.qs||[]).map(q=>({q:q[0],a:q[1],c:q[2],explain:q[3],topic:ti})));}
+ window.showPhysicsDashboard=function(){
+  const done=state.done||[],ad=state.adventureProgress||[],bank=state.bankProgress||[];
+  const completed=done.length,played=(state.xp||0)>0;
+  featureBox('<div class="row"><h2>📊 داشبورد پیشرفت</h2><button class="btn" onclick="closeBox()">بستن</button></div><div class="stats"><span class="stat">⭐ '+(state.xp||0)+' XP</span><span class="stat">🪙 '+(state.coins||0)+' سکه</span><span class="stat">📚 '+completed+' از '+topics.length+' درس تکمیل‌شده</span><span class="stat">🗺️ '+ad.reduce((a,b)=>a+(b||0),0)+' مرحله ماجراجویی</span></div><h3>پیشرفت درس‌ها</h3>'+topics.map((t,i)=>{let n=bank[i]||0;let pct=Math.round(n/7*100);return '<p>'+t.icon+' '+t.title+' · '+n+'/۷ مرحله</p><div class="progress"><i style="width:'+pct+'%"></i></div>'}).join('')+'<p class="muted">'+(played?'ادامه بده؛ هر تمرین تو را یک قدم جلوتر می‌برد.':'هنوز فعالیتی ثبت نشده؛ با یک درس یا بازی شروع کن.')+'</p>');
+ };
+ window.showPhysicsBadges=function(){
+  const totalDone=(state.done||[]).length,ad=(state.adventureProgress||[]).reduce((a,b)=>a+(b||0),0),games=state.gamesCompleted||0;
+  const badges=[['🌱','شروع‌کننده','ثبت اولین امتیاز',(state.xp||0)>0],['📘','شاگرد کوشا','تکمیل اولین درس',totalDone>=1],['🎓','دانش‌پژوه','تکمیل سه درس',totalDone>=3],['🏅','استاد درس‌ها','تکمیل هر هفت درس',totalDone>=7],['🧭','ماجراجو','گذراندن پنج مرحله ماجراجویی',ad>=5],['🎮','قهرمان بازی','پایان یک بازی فیزیک',games>=1],['💰','پس‌اندازگر','رسیدن به ۱۰۰ سکه',(state.coins||0)>=100],['⚡','پرتلاش','کسب ۵۰۰ امتیاز تجربه',(state.xp||0)>=500]];
+  featureBox('<div class="row"><h2>🏆 مدال‌ها و دستاوردها</h2><button class="btn" onclick="closeBox()">بستن</button></div><div class="grid">'+badges.map(b=>'<article class="rank"><h3>'+(b[3]?'✅ ':'🔒 ')+b[0]+' '+b[1]+'</h3><p>'+b[2]+'</p><span class="tag">'+(b[3]?'باز شده':'هنوز باز نشده')+'</span></article>').join('')+'</div>');
+ };
+ window.showPhysicsFormulaBook=function(){
+  featureBox('<div class="row"><h2>📒 دفتر فرمول‌های فیزیک</h2><button class="btn" onclick="closeBox()">بستن</button></div><p class="muted">فرمول‌ها را همراه با نام درس مرور کن.</p>'+topics.map(t=>'<article class="rank"><h3>'+t.icon+' '+t.title+'</h3><div class="formula">'+t.formula+'</div></article>').join(''));
+ };
+ window.showPhysicsDailyChallenge=function(){
+  const qs=getAllQuestions();if(!qs.length)return;
+  const day=safeDate(),idx=Math.abs(day.split('').reduce((a,c)=>a+c.charCodeAt(0),0))%qs.length,q=qs[idx];
+  const already=state.dailyChallengeDate===day;
+  featureBox('<div class="row"><h2>🌟 چالش روزانه</h2><button class="btn" onclick="closeBox()">بستن</button></div><span class="tag">'+day+'</span><p class="muted">یک سؤال منتخب از درس‌های فیزیک. پاداش این چالش فقط یک‌بار در روز قابل دریافت است.</p><h3>'+q.q+'</h3><div id="dailyChallengeAnswers">'+q.a.map((a,i)=>'<button class="option" '+(already?'disabled':'')+' onclick="answerPhysicsDailyChallenge('+i+','+q.c+')">'+['الف','ب','ج','د'][i]+') '+a+'</button>').join('')+'</div><p id="dailyChallengeFeedback" class="lesson">'+(already?'چالش امروز قبلاً ثبت شده است. برای چالش بعدی فردا برگرد!':'')+'</p>');
+ };
+ window.answerPhysicsDailyChallenge=function(choice,correct){
+  const day=safeDate();if(state.dailyChallengeDate===day){toast('چالش امروز قبلاً ثبت شده است.');return}
+  state.dailyChallengeDate=day;const ok=choice===correct;
+  if(ok){state.xp=(state.xp||0)+20;state.coins=(state.coins||0)+10}
+  save();const box=$p('dailyChallengeFeedback');if(box)box.textContent=ok?'آفرین! پاسخ درست بود؛ ۲۰ امتیاز و ۱۰ سکه گرفتی.':'این بار پاسخ درست نبود؛ فردا یک چالش تازه منتظر توست.';
+  const answers=$p('dailyChallengeAnswers');if(answers)answers.querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');if(i===choice&&i!==correct)b.classList.add('wrong')});
+ };
+ window.showPhysicsReport=function(){
+  const bank=state.bankProgress||[],ad=state.adventureProgress||[],rows=topics.map((t,i)=>({t,i,n:bank[i]||0}));
+  const strongest=[...rows].sort((a,b)=>b.n-a.n)[0],needs=[...rows].sort((a,b)=>a.n-b.n)[0];
+  const total=rows.reduce((a,r)=>a+r.n,0),percent=Math.round(total/(topics.length*7)*100);
+  featureBox('<div class="row"><h2>📈 کارنامه هوشمند</h2><button class="btn" onclick="closeBox()">بستن</button></div><div class="stats"><span class="stat">پیشرفت بانک سؤال: '+percent+'٪</span><span class="stat">درس‌های تکمیل‌شده: '+(state.done||[]).length+'/۷</span><span class="stat">امتیاز کل: '+(state.xp||0)+'</span></div><h3>گزارش هر درس</h3>'+rows.map(r=>'<p>'+r.t.title+' · '+r.n+' از ۷ مرحله</p><div class="progress"><i style="width:'+(r.n/7*100)+'%"></i></div>').join('')+'<article class="rank"><h3>💪 نقطه قوت</h3><p>'+(strongest&&strongest.n?strongest.t.title+' با '+strongest.n+' مرحله ثبت‌شده':'هنوز داده کافی برای تشخیص نقطه قوت وجود ندارد.')+'</p></article><article class="rank"><h3>🎯 پیشنهاد تمرین</h3><p>'+(needs?('برای پیشرفت بیشتر، از درس «'+needs.t.title+'» شروع کن و نمونه‌سؤال‌هایش را تمرین کن.'):'')+'</p></article>');
+ };
+ window.showPhysicsLeaderboard=function(){
+  let db={};try{db=JSON.parse(localStorage.getItem('tahaPhysicsAccounts')||'{}')}catch(e){}
+  const list=Object.entries(db).map(([name,v])=>({name,xp:(v.state&&v.state.xp)||0,coins:(v.state&&v.state.coins)||0})).sort((a,b)=>b.xp-a.xp);
+  featureBox('<div class="row"><h2>👥 جدول امتیازهای همین دستگاه</h2><button class="btn" onclick="closeBox()">بستن</button></div><p class="notice">این جدول فقط حساب‌های ذخیره‌شده در همین مرورگر را نشان می‌دهد و رتبه‌بندی آنلاین بین کاربران نیست.</p><div class="grid">'+(list.length?list.map((u,i)=>'<article class="rank"><h3>'+(i+1)+'. '+u.name+(u.name===profile?' (تو)':'')+'</h3><p>⭐ '+u.xp+' امتیاز · 🪙 '+u.coins+' سکه</p></article>').join(''):'<p>هنوز حسابی ثبت نشده است.</p>')+'</div>');
+ };
+ // هر بازی فقط یک‌بار برای شمارش دستاورد تکمیل می‌شود؛ امتیازدهی فعلی بازی‌ها حفظ می‌شود.
+ const oldNext=window.nextPhysicsGameQuestion;
+ window.nextPhysicsGameQuestion=function(){
+  const before=activePhysicsGame&&activePhysicsGame.index===physicsGames[activePhysicsGame.game].questions.length-1;
+  oldNext();
+  if(before){state.gamesCompleted=(state.gamesCompleted||0)+1;save()}
+ };
+ // بازی همیشه در پنل عمومی نمایش داده شود، نه داخل کارت یک درس.
+ const oldAnswer=window.answerPhysicsGame;
+ window.answerPhysicsGame=function(i){activeTopicPanel=null;return oldAnswer(i)};
+})();
+</script>
+<style id="physics-upgrade-responsive">
+#physics-upgrade-section{margin:28px 0}
+#physics-upgrade-section .card{min-width:0}
+#content .rank{min-width:0;overflow-wrap:anywhere}
+#content .progress{max-width:100%}
+#content .option{line-height:1.8;white-space:normal}
+@media(max-width:600px){
+ #physics-upgrade-section .grid{grid-template-columns:1fr}
+ #physics-upgrade-section .card{padding:16px}
+ #content{padding:14px!important;overflow-wrap:anywhere}
+ #content .row{align-items:flex-start}
+ #content .row h2{max-width:100%;font-size:20px}
+ #content .stats{gap:5px}
+ #content .stat{font-size:11px}
+}
+</style>
+
 </body></html>
