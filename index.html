@@ -207,6 +207,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  background:#e9edf5!important;color:#303951!important;border-color:#cbd3e2!important;
 }
 </style>
+
+<style id="welcome-hero-light-gray">
+/* روشن‌کردن فقط بخش خوشامدگویی ابتدای صفحه اصلی */
+main#app > section.hero{
+  background:linear-gradient(135deg,#e4e6eb 0%,#d4d8e1 52%,#eef0f4 100%)!important;
+  border:1px solid #b9c0ce!important;
+  color:#30394d!important;
+  box-shadow:0 10px 26px rgba(45,55,80,.10)!important;
+}
+main#app > section.hero h1{color:#454bb0!important}
+main#app > section.hero p{color:#59647a!important}
+main#app > section.hero .tag,
+main#app > section.hero .stat{
+  background:#f4f5f8!important;
+  border-color:#c4cad8!important;
+  color:#555bb8!important;
+}
+</style>
+
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand">⚛ PHYSICS UNIVERSE<small>جهان فیزیک | آموزش تخصصی پایه هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div><div class="muted" style="text-align:center;font-size:12px;padding:8px 0">جهان فیزیک؛ از پرسش تا کشف علمی</div></header>
