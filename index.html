@@ -19,7 +19,8 @@ body.light{--bg:#eef3f8;--panel:#fff;--panel2:#fff;--text:#172438;--muted:#52647
 .option.wrong{border-color:#e16b70!important;background:rgba(170,54,60,.2)!important}
 .game-result{text-align:center;padding:18px}
 </style>
-\n</head>
+
+</head>
 <body><div class="wrap">
 <header class="top"><div class="brand">⚛ PHYSICS UNIVERSE<small>جهان فیزیک | آموزش تخصصی پایه هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div><div class="muted" style="text-align:center;font-size:12px;padding:8px 0">جهان فیزیک؛ از پرسش تا کشف علمی</div></header>
 <section id="auth" class="hero"><span class="tag">حساب دانش‌آموزی</span><h1>خوش آمدی!</h1><p>برای ذخیره امتیازها و پیشرفتت ثبت‌نام کن یا وارد حساب خودت شو.</p><label class="field">نام کاربری</label><input id="username" maxlength="18" placeholder="نام کاربری (۳ تا ۱۸ نویسه)"><label class="field">رمز عبور</label><input id="password" type="password" maxlength="64" placeholder="حداقل ۶ نویسه"><div class="actions"><button class="btn gold" onclick="register()">ثبت‌نام</button><button class="btn" onclick="login()">ورود</button></div><p id="authMessage" class="notice"></p><p class="notice">نکته: این نسخه حساب‌ها را فقط روی همین مرورگر و دستگاه ذخیره می‌کند؛ برای حساب آنلاین و انتقال بین دستگاه‌ها به پایگاه داده و سرور نیاز است. از رمز مهم یا تکراری استفاده نکن.</p></section>
@@ -40,7 +41,8 @@ body.light{--bg:#eef3f8;--panel:#fff;--panel2:#fff;--text:#172438;--muted:#52647
 <article class="card"><div class="icon">💡</div><h3>کارآگاه انرژی</h3><p>تبدیل انرژی و پدیده‌های نور و گرما را شناسایی کن.</p><button class="btn" onclick="startPhysicsGame(2)">شروع بازی</button></article>
 <article class="card"><div class="icon">📐</div><h3>چالش اندازه‌گیری</h3><p>یکاها و اندازه‌گیری را با معماهای کوتاه تمرین کن.</p><button class="btn" onclick="startPhysicsGame(3)">شروع بازی</button></article>
 </div></section>
-\n<section id="content" class="panel hidden" aria-live="polite"></section>
+
+<section id="content" class="panel hidden" aria-live="polite"></section>
 </main><footer>PHYSICS UNIVERSE · جهان فیزیک</footer></div><div id="toast"></div>
 <script>
 const topics=[
@@ -236,7 +238,8 @@ function startPhysicsGame(i){activePhysicsGame={game:i,index:0,score:0,locked:fa
 function renderPhysicsGame(){const g=physicsGames[activePhysicsGame.game],q=g.questions[activePhysicsGame.index];activePhysicsGame.locked=false;openBox('<div class="row"><h2>'+g.title+'</h2><button class="btn" onclick="showPhysicsGames()">فهرست بازی‌ها</button></div><div class="progress"><i style="width:'+(activePhysicsGame.index/g.questions.length*100)+'%"></i></div><span class="tag">مرحله '+(activePhysicsGame.index+1)+' از '+g.questions.length+'</span><h3 class="game-question">'+q.q+'</h3><div class="game-options">'+q.a.map((a,i)=>'<button class="option" onclick="answerPhysicsGame('+i+')">'+['الف','ب','پ'][i]+') '+a+'</button>').join('')+'</div><p id="physics-game-feedback" class="lesson" aria-live="polite"></p><button id="physics-game-next" class="btn gold hidden" onclick="nextPhysicsGameQuestion()">مرحله بعدی</button>');}
 function answerPhysicsGame(i){if(activePhysicsGame.locked)return;activePhysicsGame.locked=true;const g=physicsGames[activePhysicsGame.game],q=g.questions[activePhysicsGame.index],panel=activeTopicPanel?$(activeTopicPanel):$("content");panel.querySelectorAll(".game-options .option").forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("correct");if(j===i&&i!==q.c)b.classList.add("wrong")});if(i===q.c)activePhysicsGame.score++;$("physics-game-feedback").textContent=(i===q.c?"آفرین! پاسخ درست بود. ":"پاسخ درست: "+q.a[q.c]+". ")+q.e;$("physics-game-next").classList.remove("hidden");$("physics-game-next").textContent=activePhysicsGame.index===g.questions.length-1?"دیدن نتیجه":"مرحله بعدی";}
 function nextPhysicsGameQuestion(){if(activePhysicsGame.index<physicsGames[activePhysicsGame.game].questions.length-1){activePhysicsGame.index++;renderPhysicsGame();return}const score=activePhysicsGame.score,points=score*10;state.xp=(state.xp||0)+points;state.coins=(state.coins||0)+Math.floor(points/2);save();openBox('<div class="game-result"><h2>🏆 بازی به پایان رسید!</h2><p>امتیاز تو: <b>'+score+' از ۴</b></p><p>⭐ '+points+' امتیاز تجربه و 🪙 '+Math.floor(points/2)+' سکه گرفتی.</p><button class="btn gold" onclick="showPhysicsGames()">انتخاب بازی دیگر</button><button class="btn" onclick="closeBox()">بستن</button></div>');}
-\nfunction toast(s){let t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+
+function toast(s){let t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
 function boot(){let theme=localStorage.getItem("tahaPhysicsTheme")||"dark";setTheme(theme);document.body.classList.remove("logged-in");$("app").classList.add("hidden");$("auth").classList.remove("hidden");$("userLabel").textContent="مهمان"}
 
 const rankTitles=["جوانه دانش","جستجوگر دانایی","کاوشگر فیزیک","دانش‌آموز پرتلاش","استاد نقره‌ای","شوالیه دانش","استاد طلایی","نگهبان خرد","استاد اعظم","فرمانده نبوغ","قهرمان الماس","اسطوره دانش","فاتح معماها","فرزانه بزرگ","استاد برتر"];
