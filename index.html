@@ -250,19 +250,19 @@ main#app > section.hero .stat{
 <article class="card"><div class="icon">👥</div><h3>جدول امتیازهای این دستگاه</h3><p>مقایسه امتیاز حساب‌هایی که در همین مرورگر ثبت شده‌اند.</p><button class="btn gold" onclick="showPhysicsLeaderboard()">مشاهده جدول</button></article>
 </div></section>
 
-<section id="physics-expansion-section">
-<div class="section-head"><h2>🌌 دنیای پیشرفته جهان فیزیک</h2><p class="muted">ماجراجویی علمی، شبیه‌سازی، رقابت و ابزارهای یادگیری.</p></div>
-<div class="grid">
-<article class="card"><div class="icon">🪐</div><h3>نقشه کهکشانی</h3><p>سیاره‌های آموزشی را یکی‌یکی کشف کن و مراحل هر درس را باز کن.</p><button class="btn gold" onclick="showPhysicsGalaxyMap()">ورود به کهکشان</button></article>
-<article class="card"><div class="icon">🧪</div><h3>آزمایشگاه تعاملی</h3><p>با تغییر سرعت و زمان، نتیجه حرکت را به‌صورت زنده بررسی کن.</p><button class="btn gold" onclick="showPhysicsSimulator()">شروع شبیه‌سازی</button></article>
-<article class="card"><div class="icon">🤖</div><h3>راهنمای هوشمند درس</h3><p>برای مفاهیم فیزیک توضیح ساده و راهنمای حل دریافت کن.</p><button class="btn gold" onclick="showPhysicsTutor()">پرسش از راهنما</button></article>
-<article class="card"><div class="icon">🃏</div><h3>کلکسیون کارت‌های علمی</h3><p>با پیشرفت در درس‌ها، کارت دانشمندان و مفاهیم را جمع کن.</p><button class="btn gold" onclick="showPhysicsCards()">دیدن کارت‌ها</button></article>
-<article class="card"><div class="icon">⏱️</div><h3>مسابقه زمان‌دار</h3><p>در یک آزمون ۱۰ سؤالی با زمان محدود رکورد خودت را ثبت کن.</p><button class="btn gold" onclick="startPhysicsTournament()">شروع مسابقه</button></article>
-<article class="card"><div class="icon">🧑‍🚀</div><h3>شخصیت دانش‌آموز</h3><p>آواتار و لقب نمایشی خودت را انتخاب کن.</p><button class="btn gold" onclick="showPhysicsAvatar()">شخصی‌سازی شخصیت</button></article>
-<article class="card"><div class="icon">🧮</div><h3>ماشین‌حساب فیزیک</h3><p>تندی متوسط، مسافت و زمان را محاسبه کن.</p><button class="btn gold" onclick="showPhysicsCalculator()">باز کردن ماشین‌حساب</button></article>
-<article class="card"><div class="icon">🔭</div><h3>رصدخانه و فضا</h3><p>با منظومه شمسی و چند حقیقت علمی آشنا شو.</p><button class="btn gold" onclick="showPhysicsObservatory()">ورود به رصدخانه</button></article>
-<article class="card"><div class="icon">📅</div><h3>تقویم مطالعه</h3><p>روزهای مطالعه‌ات را ثبت کن و استمرار خودت را ببین.</p><button class="btn gold" onclick="showPhysicsStudyCalendar()">تقویم من</button></article>
-<article class="card"><div class="icon">🎓</div><h3>گواهی پایان دوره</h3><p>پس از تکمیل هفت درس، گواهی پایان دوره‌ات را آماده کن.</p><button class="btn gold" onclick="showPhysicsCertificate()">دریافت گواهی</button></article>
+<section id="physics-expansion-section" class="physics-expansion-accordion">
+<div class="section-head"><h2>🌌 دنیای پیشرفته جهان فیزیک</h2><p class="muted">هر ابزار را انتخاب کن تا محتوایش دقیقاً زیر همان کارت باز شود.</p></div>
+<div class="physics-expansion-list">
+<article class="card physics-feature-card"><div class="icon">🪐</div><h3>نقشه کهکشانی</h3><p>سیاره‌های آموزشی را یکی‌یکی کشف کن و مراحل هر درس را باز کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsGalaxyMap')">ورود به کهکشان</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">🧪</div><h3>آزمایشگاه تعاملی</h3><p>با تغییر سرعت و زمان، نتیجه حرکت را به‌صورت زنده بررسی کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsSimulator')">شروع شبیه‌سازی</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">🤖</div><h3>راهنمای هوشمند درس</h3><p>برای مفاهیم فیزیک توضیح ساده و راهنمای حل دریافت کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsTutor')">پرسش از راهنما</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">🃏</div><h3>کلکسیون کارت‌های علمی</h3><p>با پیشرفت در درس‌ها، کارت دانشمندان و مفاهیم را جمع کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsCards')">دیدن کارت‌ها</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">⏱️</div><h3>مسابقه زمان‌دار</h3><p>در یک آزمون ۱۰ سؤالی با زمان محدود رکورد خودت را ثبت کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'startPhysicsTournament')">شروع مسابقه</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">🧑‍🚀</div><h3>شخصیت دانش‌آموز</h3><p>آواتار و لقب نمایشی خودت را انتخاب کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsAvatar')">شخصی‌سازی شخصیت</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">🧮</div><h3>ماشین‌حساب فیزیک</h3><p>تندی متوسط، مسافت و زمان را محاسبه کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsCalculator')">باز کردن ماشین‌حساب</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">🔭</div><h3>رصدخانه و فضا</h3><p>با منظومه شمسی و چند حقیقت علمی آشنا شو.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsObservatory')">ورود به رصدخانه</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">📅</div><h3>تقویم مطالعه</h3><p>روزهای مطالعه‌ات را ثبت کن و استمرار خودت را ببین.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsStudyCalendar')">تقویم من</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-feature-card"><div class="icon">🎓</div><h3>گواهی پایان دوره</h3><p>پس از تکمیل هفت درس، گواهی پایان دوره‌ات را آماده کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsCertificate')">دریافت گواهی</button><div class="physics-feature-details hidden"></div></article>
 </div></section><section id="physics-games-section">
 <div class="section-head"><h2>🎮 بازی‌های فیزیک</h2><p class="muted">برای دیدن فهرست بازی‌ها وارد این بخش شو.</p></div>
 <div class="grid">
@@ -1641,4 +1641,56 @@ window.jumpToPhysicsSection=function(id){
 };
 </script>
 
+
+<style id="physics-expansion-stacked-accordion">
+#physics-expansion-section .physics-expansion-list{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%}
+#physics-expansion-section .physics-feature-card{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:18px!important;background:linear-gradient(145deg,#fff,#edf4ff)!important;color:#344765!important;border:1px solid #c6d7f2!important;border-radius:16px!important;box-shadow:0 5px 16px rgba(48,83,145,.08)!important}
+#physics-expansion-section .physics-feature-card h3{color:#3459ad!important}
+#physics-expansion-section .physics-feature-card p{color:#526783!important}
+#physics-expansion-section .physics-feature-card>.btn{background:linear-gradient(135deg,#e4edff,#cfddff)!important;color:#3453a2!important;border:1px solid #b5c9f1!important;text-shadow:none!important}
+#physics-expansion-section .physics-feature-details{margin-top:16px;padding:16px;border:1px solid #c6d7f2;border-radius:13px;background:linear-gradient(145deg,#fff,#f0f5ff);color:#344765;overflow-wrap:anywhere}
+#physics-expansion-section .physics-feature-details .rank,
+#physics-expansion-section .physics-feature-details .lesson,
+#physics-expansion-section .physics-feature-details .formula,
+#physics-expansion-section .physics-feature-details .card{background:linear-gradient(145deg,#fff,#edf4ff)!important;color:#344765!important;border-color:#c6d7f2!important}
+#physics-expansion-section .physics-feature-details h2,
+#physics-expansion-section .physics-feature-details h3{color:#3459ad!important}
+#physics-expansion-section .physics-feature-details p{color:#526783!important}
+#physics-expansion-section .physics-feature-details .btn,
+#physics-expansion-section .physics-feature-details .option{background:#e5edff!important;color:#3453a2!important;border:1px solid #b5c9f1!important}
+@media(max-width:600px){#physics-expansion-section .physics-feature-card{padding:14px!important}#physics-expansion-section .physics-feature-details{padding:11px}}
+</style>
+<script id="physics-expansion-inline-open">
+(function(){
+ const originalOpenBox=window.openBox;
+ const originalCloseBox=window.closeBox;
+ let activeDetail=null;
+ let busy=false;
+ window.togglePhysicsFeature=function(button,fnName){
+   const card=button.closest('.physics-feature-card');
+   if(!card)return;
+   const detail=card.querySelector('.physics-feature-details');
+   if(!detail)return;
+   if(activeDetail===detail && !detail.classList.contains('hidden')){
+     detail.classList.add('hidden');detail.innerHTML='';activeDetail=null;
+     button.setAttribute('aria-expanded','false');return;
+   }
+   if(activeDetail){activeDetail.classList.add('hidden');activeDetail.innerHTML='';}
+   document.querySelectorAll('#physics-expansion-section .physics-feature-card>button').forEach(b=>b.setAttribute('aria-expanded','false'));
+   activeDetail=detail;detail.classList.remove('hidden');detail.innerHTML='<p>در حال باز کردن بخش…</p>';
+   button.setAttribute('aria-expanded','true');
+   const fn=window[fnName];
+   if(typeof fn!=='function'){detail.innerHTML='<p>این بخش در حال حاضر در دسترس نیست.</p>';return;}
+   const priorOpen=window.openBox;
+   window.openBox=function(html){if(activeDetail){activeDetail.innerHTML=html;activeDetail.classList.remove('hidden');}else if(typeof priorOpen==='function'){priorOpen(html);}};
+   try{busy=true;fn();}catch(e){detail.innerHTML='<p>باز کردن این بخش با خطا روبه‌رو شد. دوباره تلاش کن.</p>';console.error(e);}
+   finally{busy=false;window.openBox=priorOpen;}
+   detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
+ window.closeBox=function(){
+   if(activeDetail){activeDetail.innerHTML='';activeDetail.classList.add('hidden');activeDetail=null;document.querySelectorAll('#physics-expansion-section .physics-feature-card>button').forEach(b=>b.setAttribute('aria-expanded','false'));return;}
+   if(typeof originalCloseBox==='function')return originalCloseBox();
+ };
+})();
+</script>
 </body></html>
