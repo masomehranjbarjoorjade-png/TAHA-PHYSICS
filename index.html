@@ -1020,101 +1020,17 @@ footer{color:#b9a77f!important}
  window.showAstronomyFact=function(i){const b=bodies[i];document.getElementById('astronomyFact').innerHTML='<h3>'+b[0]+' '+b[1]+'</h3><p>'+b[2]+'</p>'};
  window.showPhysicsStudyCalendar=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d)){state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save()}const days=state.studyDays;box('<div class="row"><h2>📅 تقویم مطالعه</h2><button class="btn" onclick="closeBox()">بستن</button></div><p>امروز به‌عنوان روز مطالعه ثبت شد.</p><div class="stats"><span class="stat">روزهای ثبت‌شده: '+days.length+'</span><span class="stat">آخرین ثبت: '+(days[days.length-1]||'—')+'</span></div><div class="grid">'+days.slice().reverse().map(d=>'<div class="rank">📘 '+d+'</div>').join('')+'</div><p class="muted">این تقویم روی همین مرورگر ذخیره می‌شود.</p>')};
  window.showPhysicsCertificate=function(){const ready=(state.done||[]).length>=7;box('<div class="row"><h2>🎓 گواهی پایان دوره</h2><button class="btn" onclick="closeBox()">بستن</button></div>'+(ready?'<div id="physicsCertificate" style="padding:28px;text-align:center;background:#fff8df;color:#1b1b1b;border:8px double #b98a2d;border-radius:14px"><div style="font-size:38px">⚛️</div><h1>گواهی پایان دوره فیزیک هفتم</h1><p>این گواهی به پاس تکمیل هفت درس آموزشی جهان فیزیک تقدیم می‌شود به:</p><h2>'+esc(profile||'دانش‌آموز')+'</h2><p>با آرزوی موفقیت در مسیر علم و کشف جهان</p><p>PHYSICS UNIVERSE</p></div><button class="btn gold" onclick="printPhysicsCertificate()">چاپ / ذخیره گواهی</button>':'<p class="notice">برای دریافت گواهی، ابتدا هر هفت درس را کامل کن. درس‌های تکمیل‌شده: '+(state.done||[]).length+' از ۷</p><div class="progress"><i style="width:'+((state.done||[]).length/7*100)+'%"></i></div>'))};
- window.printPhysicsCertificate=function(){const c=document.getElementById('physicsCertificate');if(!c)return;const w=window.open('','_blank');if(!w){toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return}w.document.write('<html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'
-<style id="all-dark-surfaces-to-white">
-/* یکدست‌سازی تمام سطوح تیره، از ورود تا بخش‌های داخلی */
-#auth,.hero,.panel,.card,.rank,#content,.lesson,.formula,.experiment,
-.quiz-card,.question-card,.topic-detail-inner,.study-tool-card,
-#physicsSettingsPage,#physicsSettingsPage .ps-card,
-#physicsSettingsPage .ps-id,#physicsSettingsPage .ps-challenge,
-#physicsSettingsPage .ps-switch,.switchline,
-input,select,.option,.tag,.stat{
-  background:#f7f8fc!important;
-  color:#30394d!important;
-  border-color:#cbd2df!important;
-  box-shadow:0 6px 18px rgba(48,57,77,.07)!important;
-}
-#physicsSettingsPage{background:rgba(235,239,247,.97)!important}
-.hero{background:linear-gradient(135deg,#f1f3f8,#e3e7ef)!important}
-main#app>.hero{background:linear-gradient(135deg,#f1f3f8,#e3e7ef)!important}
-#auth h1,main#app>.hero h1{color:#4d52bd!important}
-#auth p,.hero p,.panel p,.card p,.rank p,#content p,
-#physicsSettingsPage p,.muted,.lesson,.field,
-#physicsSettingsPage label{color:#566176!important}
-.hero h2,.panel h2,.card h3,.rank h3,#content h2,#content h3,
-.section-head h2,#physicsSettingsPage h2,#physicsSettingsPage h3{
-  color:#4d52bd!important;
-}
-#userLabel,.top .btn,.top button,.actions .btn,
-#physicsSettingsPage .ps-row button,.btn:not(.gold){
-  background:#f7f8fc!important;
-  color:#4d52bd!important;
-  border:1px solid #c5cbe4!important;
-}
-.btn.gold,.btn.gold:hover{
-  background:linear-gradient(135deg,#dfe5fb,#cbd5f5)!important;
-  color:#4149a8!important;border:1px solid #b9c4ec!important;
-}
-#physicsSettingsPage input,#physicsSettingsPage select,
-input,select{background:#fff!important;color:#30394d!important}
-input::placeholder{color:#8791a5!important}
-.tag,.stat{background:#edf0fa!important;color:#4d52bd!important}
-</style>
-
-
-<style id="final-account-ui-light-fix">
-/* هدر حساب: برچسب نام کاربری/مهمان و دکمه‌های پروفایل، تنظیمات و خروج */
-header.top .actions .stat,
-header.top .actions #userLabel,
-header.top .actions button,
-header.top .actions .btn{
-  background:#fff!important;
-  background-image:none!important;
-  color:#4d52bd!important;
-  border:1px solid #c8cfe0!important;
-  box-shadow:0 3px 12px rgba(48,57,77,.08)!important;
-  text-shadow:none!important;
-}
-header.top .actions button:hover{background:#eef1fb!important;color:#4149a8!important}
-header.top .actions #userLabel{border-radius:20px!important;padding:7px 12px!important}
-/* پنجره‌هایی که با کلیک روی پروفایل، تنظیمات و سایر گزینه‌ها باز می‌شوند */
-#content,.modal,.modal-content,.popup,.popup-content,.dialog,.dialog-content,
-#box,.box-content,.overlay .box,.topic-details,.topic-detail-inner,
-#physicsSettingsPage,#physicsSettingsPage .ps-card{
-  background:#f7f8fc!important;
-  background-image:none!important;
-  color:#30394d!important;
-  border-color:#cbd2df!important;
-  box-shadow:0 8px 24px rgba(48,57,77,.10)!important;
-}
-#content .rank,#content .switchline,#content .tag,
-#content input,#content select,#content textarea,
-#physicsSettingsPage .ps-id,#physicsSettingsPage .ps-switch,
-#physicsSettingsPage .ps-challenge,
-#physicsSettingsPage input,#physicsSettingsPage select{
-  background:#fff!important;color:#30394d!important;border-color:#cbd2df!important;
-}
-#content h2,#content h3,#physicsSettingsPage h2,#physicsSettingsPage h3{color:#4d52bd!important}
-#content p,#content label,#content .muted,#physicsSettingsPage p,
-#physicsSettingsPage label{color:#566176!important}
-#content .btn,#physicsSettingsPage .ps-row .btn,
-#content button:not(.option):not(.gold){
-  background:#fff!important;color:#4d52bd!important;border:1px solid #c8cfe0!important;
-  text-shadow:none!important;
-}
-#content .btn.gold,#physicsSettingsPage .btn.gold{
-  background:linear-gradient(135deg,#e4e9fb,#cfd8f5)!important;
-  color:#4149a8!important;border:1px solid #bdc8ed!important;
-}
-/* کارت و کادر حساب در پایین صفحه و محتوای بازشونده */
-#app .profile-card,#app .profile-panel,#app .account-card,
-#app .account-panel,.profile-card,.profile-panel,.account-card,.account-panel{
-  background:#f7f8fc!important;color:#30394d!important;border-color:#cbd2df!important;
-}
-</style>
-
-</body></html>');w.document.close();w.focus();w.print()};
- const oldFinish=window.finishQuiz;if(typeof oldFinish==='function')window.finishQuiz=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d))state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save();return oldFinish.apply(this,arguments)};
+ window.printPhysicsCertificate=function(){
+ const c=document.getElementById('physicsCertificate');
+ if(!c)return;
+ const w=window.open('','_blank');
+ if(!w){toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return;}
+ w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'</body></html>');
+ w.document.close();
+ w.focus();
+ w.print();
+};
+const oldFinish=window.finishQuiz;if(typeof oldFinish==='function')window.finishQuiz=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d))state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save();return oldFinish.apply(this,arguments)};
 })();
 </script>
 <style id="physics-expansion-responsive">
@@ -1531,6 +1447,83 @@ window.jumpToPhysicsSection=function(id){
   const target=document.getElementById(id);
   if(!target)return;
   target.scrollIntoView({behavior:"smooth",block:"start"});
+};
+</script>
+
+
+<style id="topic-adventure-white-finish">
+/* قاب اصلی کارت درس، پنل بازشده و پس‌زمینه پشت درس/ماجراجویی */
+#topics>.topic-card,
+#topics>.topic-card>.topic-details,
+#topics>.topic-card>.topic-details.topic-details-open,
+#topics .topic-detail-inner,
+#topics .topic-details .topic-detail-inner,
+#topics .topic-details .lesson,
+#topics .topic-details .formula,
+#topics .topic-details .rank,
+#topics .topic-details .card,
+#topics .topic-details article,
+#topics .topic-details .panel{
+  background-color:#f7faff!important;
+  background-image:linear-gradient(145deg,#ffffff 0%,#edf4ff 100%)!important;
+  color:#344765!important;
+  border-color:#c6d7f2!important;
+  box-shadow:0 6px 18px rgba(48,83,145,.07)!important;
+  text-shadow:none!important;
+}
+#topics>.topic-card>.topic-details{
+  border:1px solid #c6d7f2!important;
+  border-top:1px solid #c6d7f2!important;
+  border-radius:14px!important;
+  padding:14px!important;
+}
+#topics .topic-detail-inner h2,
+#topics .topic-detail-inner h3,
+#topics .topic-details h2,
+#topics .topic-details h3{color:#3459ad!important}
+#topics .topic-detail-inner p,
+#topics .topic-details p,
+#topics .topic-details .lesson{color:#526783!important}
+#topics .topic-details .btn,
+#topics .topic-detail-inner .btn{
+  background:linear-gradient(135deg,#e4edff,#cfddff)!important;
+  background-color:#dce8ff!important;
+  color:#3453a2!important;
+  border:1px solid #b5c9f1!important;
+  text-shadow:none!important;
+}
+/* پنل‌های مقصد برای ابزارهای دنیای پیشرفته */
+#content,#content.panel,#content .rank,#content .card,
+#content .lesson,#content .formula,#content .game-result,
+#content .game-question{
+  background-color:#f7faff!important;
+  color:#344765!important;
+  border-color:#c6d7f2!important;
+}
+#content .rank,#content .card,#content .lesson,#content .formula{
+  background-image:linear-gradient(145deg,#ffffff 0%,#edf4ff 100%)!important;
+}
+/* میانبرهای بخش‌ها */
+.physics-section-shortcuts .btn{
+  background:linear-gradient(135deg,#e4edff,#cfddff)!important;
+  color:#3453a2!important;
+  border:1px solid #b5c9f1!important;
+}
+</style>
+<script id="physics-universe-navigation-repair">
+window.openBox=function(html){
+  let target=activeTopicPanel?document.getElementById(activeTopicPanel):null;
+  if(!target)target=document.getElementById('content');
+  if(!target)return;
+  target.innerHTML=html;
+  target.classList.remove('hidden');
+  if(activeTopicPanel)target.classList.add('topic-details-open');
+  target.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+window.jumpToPhysicsSection=function(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  target.scrollIntoView({behavior:'smooth',block:'start'});
 };
 </script>
 
