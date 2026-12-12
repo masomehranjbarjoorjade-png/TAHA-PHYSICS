@@ -1662,34 +1662,76 @@ window.jumpToPhysicsSection=function(id){
 </style>
 <script id="physics-expansion-inline-open">
 (function(){
- const originalOpenBox=window.openBox;
- const originalCloseBox=window.closeBox;
  let activeDetail=null;
- let busy=false;
+ let activeButton=null;
+ const baseOpen=window.openBox;
+ const baseClose=window.closeBox;
+
+ /* تمام خروجی ابزارها، حتی به‌روزرسانی‌های بعدی مسابقه، داخل کارت فعال نمایش داده شود. */
+ window.openBox=function(html){
+   if(activeDetail){
+     activeDetail.innerHTML=html;
+     activeDetail.classList.remove('hidden');
+     activeDetail.scrollIntoView({behavior:'smooth',block:'nearest'});
+     return;
+   }
+   if(typeof baseOpen==='function')return baseOpen(html);
+ };
+
  window.togglePhysicsFeature=function(button,fnName){
    const card=button.closest('.physics-feature-card');
-   if(!card)return;
-   const detail=card.querySelector('.physics-feature-details');
+   const detail=card&&card.querySelector('.physics-feature-details');
    if(!detail)return;
+
    if(activeDetail===detail && !detail.classList.contains('hidden')){
-     detail.classList.add('hidden');detail.innerHTML='';activeDetail=null;
-     button.setAttribute('aria-expanded','false');return;
+     detail.innerHTML='';
+     detail.classList.add('hidden');
+     activeDetail=null;
+     if(activeButton)activeButton.setAttribute('aria-expanded','false');
+     activeButton=null;
+     return;
    }
-   if(activeDetail){activeDetail.classList.add('hidden');activeDetail.innerHTML='';}
-   document.querySelectorAll('#physics-expansion-section .physics-feature-card>button').forEach(b=>b.setAttribute('aria-expanded','false'));
-   activeDetail=detail;detail.classList.remove('hidden');detail.innerHTML='<p>در حال باز کردن بخش…</p>';
+
+   if(activeDetail){
+     activeDetail.innerHTML='';
+     activeDetail.classList.add('hidden');
+   }
+   if(activeButton)activeButton.setAttribute('aria-expanded','false');
+
+   activeDetail=detail;
+   activeButton=button;
    button.setAttribute('aria-expanded','true');
+   detail.classList.remove('hidden');
+   detail.innerHTML='<p>در حال باز کردن بخش…</p>';
+
    const fn=window[fnName];
-   if(typeof fn!=='function'){detail.innerHTML='<p>این بخش در حال حاضر در دسترس نیست.</p>';return;}
-   const priorOpen=window.openBox;
-   window.openBox=function(html){if(activeDetail){activeDetail.innerHTML=html;activeDetail.classList.remove('hidden');}else if(typeof priorOpen==='function'){priorOpen(html);}};
-   try{busy=true;fn();}catch(e){detail.innerHTML='<p>باز کردن این بخش با خطا روبه‌رو شد. دوباره تلاش کن.</p>';console.error(e);}
-   finally{busy=false;window.openBox=priorOpen;}
+   if(typeof fn!=='function'){
+     detail.innerHTML='<p>این بخش در دسترس نیست. صفحه را تازه‌سازی کن و دوباره امتحان کن.</p>';
+     return;
+   }
+   try{
+     fn();
+     /* اگر تابع، پنل را نساخت، خطا را واضح نشان بده. */
+     if(!detail.innerHTML.trim() || detail.textContent.includes('در حال باز کردن بخش…')){
+       detail.innerHTML='<p>محتوای این بخش بارگذاری نشد. دوباره روی دکمه بزن.</p>';
+     }
+   }catch(error){
+     detail.innerHTML='<div class="row"><h3>خطا در باز کردن بخش</h3><button class="btn" onclick="closeBox()">بستن</button></div><p>این ابزار نتوانست باز شود. لطفاً دوباره تلاش کن.</p>';
+     console.error('Physics feature failed:',fnName,error);
+   }
    detail.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
+
  window.closeBox=function(){
-   if(activeDetail){activeDetail.innerHTML='';activeDetail.classList.add('hidden');activeDetail=null;document.querySelectorAll('#physics-expansion-section .physics-feature-card>button').forEach(b=>b.setAttribute('aria-expanded','false'));return;}
-   if(typeof originalCloseBox==='function')return originalCloseBox();
+   if(activeDetail){
+     activeDetail.innerHTML='';
+     activeDetail.classList.add('hidden');
+     activeDetail=null;
+     if(activeButton)activeButton.setAttribute('aria-expanded','false');
+     activeButton=null;
+     return;
+   }
+   if(typeof baseClose==='function')return baseClose();
  };
 })();
 </script>
