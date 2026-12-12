@@ -1025,7 +1025,121 @@ footer{color:#b9a77f!important}
  if(!c)return;
  const w=window.open('','_blank');
  if(!w){toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return;}
- w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'</body></html>');
+ w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'
+<style id="final-topic-panel-no-black-frame">
+/* قاب بیرونی و داخلی پنل درس و ماجراجویی؛ هیچ لایه تیره‌ای باقی نماند */
+#topics .topic-card,
+#topics .topic-card:before,
+#topics .topic-card:after,
+#topics .topic-details,
+#topics .topic-details.topic-details-open,
+#topics .topic-detail-inner,
+#topics .topic-details > div,
+#topics .topic-details > section,
+#topics .topic-details > article,
+#topics .topic-detail-inner > div,
+#topics .topic-detail-inner > section,
+#topics .topic-detail-inner > article {
+  background:#f7faff!important;
+  background-image:linear-gradient(145deg,#fff 0%,#edf4ff 100%)!important;
+  background-color:#f7faff!important;
+  color:#344765!important;
+  border-color:#c6d7f2!important;
+  box-shadow:0 5px 16px rgba(48,83,145,.07)!important;
+  text-shadow:none!important;
+}
+#topics .topic-details,
+#topics .topic-details.topic-details-open {
+  border:1px solid #c6d7f2!important;
+  outline:0!important;
+}
+#topics .topic-details [style*="background"],
+#topics .topic-detail-inner [style*="background"] {
+  background:#f5f8ff!important;
+  background-image:linear-gradient(145deg,#fff,#edf4ff)!important;
+  background-color:#f5f8ff!important;
+  color:#344765!important;
+  border-color:#c6d7f2!important;
+}
+#topics .topic-details .lesson,
+#topics .topic-details .formula,
+#topics .topic-details .rank,
+#topics .topic-detail-inner .lesson,
+#topics .topic-detail-inner .formula,
+#topics .topic-detail-inner .rank {
+  background:#fff!important;
+  background-image:linear-gradient(145deg,#fff,#f0f5ff)!important;
+  color:#344765!important;
+  border:1px solid #c9d9f3!important;
+}
+</style>
+<script id="physics-feature-navigation-final-repair">
+(function(){
+  function showFeaturePanel(html){
+    const target=document.getElementById('content');
+    if(!target) return;
+    if(typeof window.closeBox==='function'){
+      try { window.closeBox(); } catch(e) {}
+    }
+    target.innerHTML=html;
+    target.classList.remove('hidden');
+    target.classList.remove('topic-details-open');
+    target.style.display='block';
+    target.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  window.openPhysicsFeaturePanel=showFeaturePanel;
+
+  /* مقصد بازشدن ابزارها را قطعی می‌کنیم: ابزارهای پیشرفته در پنل اصلی */
+  window.openBox=function(html){
+    let target=null;
+    try {
+      if(typeof activeTopicPanel!=='undefined' && activeTopicPanel){
+        target=document.getElementById(activeTopicPanel);
+      }
+    } catch(e) {}
+    if(!target) target=document.getElementById('content');
+    if(!target) return;
+    target.innerHTML=html;
+    target.classList.remove('hidden');
+    if(target.id==='content') target.classList.remove('topic-details-open');
+    else target.classList.add('topic-details-open');
+    target.style.display='block';
+    target.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+
+  /* دکمه بازی‌ها هم به تابع سراسری متصل باشد. */
+  if(typeof showPhysicsGames==='function') window.showPhysicsGames=showPhysicsGames;
+
+  const featureNames=[
+    'showPhysicsDashboard','showPhysicsBadges','showPhysicsFormulaBook',
+    'showPhysicsDailyChallenge','showPhysicsReport','showPhysicsLeaderboard',
+    'showPhysicsGalaxyMap','showPhysicsSimulator','showPhysicsTutor',
+    'showPhysicsCards','startPhysicsTournament','showPhysicsAvatar',
+    'showPhysicsCalculator','showPhysicsObservatory',
+    'showPhysicsStudyCalendar','showPhysicsCertificate'
+  ];
+  featureNames.forEach(function(name){
+    const original=window[name];
+    if(typeof original!=='function') return;
+    window[name]=function(){
+      try { return original.apply(this,arguments); }
+      catch(error){
+        showFeaturePanel('<div class="row"><h2>ابزار جهان فیزیک</h2><button class="btn" onclick="closeBox()">بستن</button></div><p class="lesson">این بخش با خطا روبه‌رو شد. صفحه را تازه‌سازی کن و دوباره امتحان کن.</p>');
+        console.error('Physics feature error:',name,error);
+      }
+    };
+  });
+
+  window.jumpToPhysicsSection=function(id){
+    const target=document.getElementById(id);
+    if(!target) return;
+    target.scrollIntoView({behavior:'smooth',block:'start'});
+    target.setAttribute('tabindex','-1');
+    try{target.focus({preventScroll:true});}catch(e){}
+  };
+})();
+</script>
+</body></html>');
  w.document.close();
  w.focus();
  w.print();
