@@ -20,6 +20,59 @@ body.light{--bg:#eef3f8;--panel:#fff;--panel2:#fff;--text:#172438;--muted:#52647
 .game-result{text-align:center;padding:18px}
 </style>
 
+
+<style id="light-gray-indigo-theme">
+:root{--bg:#dceeff;--panel:#edf0f5;--panel2:#f7f8fb;--gold:#5056c9;--blue:#6675df;--text:#273047;--muted:#667085;--line:#cbd2e1;--green:#249b72}
+html{background:#dceeff!important}
+body{color:#273047!important;background:linear-gradient(145deg,#e7f4ff 0%,#d4e9fb 55%,#e3f1fc 100%)!important}
+.hero,.panel,.card,.rank,#content,.lesson,.formula,.experiment,.quiz-card,.question-card,
+#physicsSettingsPage .ps-card,.experiment-card,.topic-detail-inner,.study-tool-card{
+ background:linear-gradient(145deg,#f8f9fc,#e7eaf1)!important;
+ color:#273047!important;border:1px solid #c5ccdc!important;
+ box-shadow:0 8px 22px rgba(49,62,100,.09)!important;
+}
+.hero{background:linear-gradient(120deg,#e9edf8,#dce5f6)!important;border-color:#aeb8df!important}
+.hero h1,.brand,.hero h2,.section-head h2,.card h3,.panel h2,.rank h3,
+#content h2,#content h3,.topic-detail-inner h2,.topic-detail-inner h3,
+#physicsSettingsPage .ps-card h3,#physicsSettingsPage .ps-card label,
+.study-tool-card h3,.study-tool-card label{color:#4d52bd!important}
+.hero p,.muted,.card p,.panel p,.rank p,#content p,.lesson,
+#physicsSettingsPage .ps-card p,.experiment-info p{color:#566176!important}
+.tag,.stat{background:#e5e9f7!important;border:1px solid #c3c9e8!important;color:#4d52bd!important}
+.btn,header .btn,.card .btn,#content .btn,.ps-row .btn{
+ background:linear-gradient(145deg,#e6e9f5,#d6dced)!important;color:#30375b!important;
+ border:1px solid #aeb6dc!important;text-shadow:none!important;
+}
+.btn.gold,.card .btn.gold,#content .btn.gold,.ps-row .btn.gold{
+ background:linear-gradient(135deg,#7379e2,#4e55bd)!important;color:#fff!important;
+ border:1px solid #4249a8!important;
+}
+input,select,.option,.study-select,#physicsSettingsPage .ps-answer{
+ background:#fff!important;color:#273047!important;border:1px solid #c6ccda!important;
+}
+.option{background:#f3f5fa!important;color:#303951!important}
+.option.correct{background:#e1f4eb!important;color:#176b4a!important}
+.option.wrong{background:#fae8e9!important;color:#9a343b!important}
+.formula{background:#e8edf7!important;color:#4d52bd!important;border-color:#c3cae4!important}
+#physicsSettingsPage{background:rgba(38,48,71,.52)!important}
+#physicsSettingsPage .ps-card{background:linear-gradient(145deg,#f8f9fc,#e7eaf1)!important;color:#273047!important}
+#physicsSettingsPage .ps-card p{color:#566176!important}
+#physicsSettingsPage .ps-card h3,#physicsSettingsPage .ps-card label{color:#4d52bd!important}
+#physicsSettingsPage .ps-challenge{background:#edf0f7!important;color:#273047!important}
+#physicsSettingsPage .ps-answer{background:#fff!important;color:#273047!important;border-color:#aeb6dc!important}
+#topics>.topic-card>.topic-details.topic-details-open{background:#edf0f5!important;border-color:#c5ccdc!important;color:#273047!important}
+.topic-details{border-color:#c5ccdc!important}
+.topic-detail-inner{background:#f7f8fb!important;color:#273047!important}
+.experiment-card{background:#f0f2f7!important;border-color:#c5ccdc!important}
+.experiment-art{background:#e4e9f2!important;border-color:#c5ccdc!important}
+#toast{background:#e8eaf8!important;color:#30375b!important;border-color:#aeb6dc!important}
+.progress{background:#d6dbe7!important}
+.progress i{background:linear-gradient(90deg,#7379e2,#4e55bd)!important}
+footer{color:#667085!important}
+a{color:#4d52bd}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #656bd5!important;outline-offset:2px}
+</style>
+
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand">⚛ PHYSICS UNIVERSE<small>جهان فیزیک | آموزش تخصصی پایه هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div><div class="muted" style="text-align:center;font-size:12px;padding:8px 0">جهان فیزیک؛ از پرسش تا کشف علمی</div></header>
