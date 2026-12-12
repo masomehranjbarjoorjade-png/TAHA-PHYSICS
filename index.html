@@ -113,6 +113,34 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  color:#858bd2!important;
 }
 </style>
+<style id="indigo-section-surfaces">
+/* Replace dark inset surfaces inside every section with the same soft indigo */
+.topic-details,.topic-detail-inner,#topics>.topic-details,
+#topics>.topic-card .topic-details.topic-details-open,
+#topics>.topic-card>.topic-details.topic-details-open,
+.rank,.experiment-card,.experiment-art,.study-tool-card,
+.flashcard-face,.game-result,.game-question,
+#physicsSettingsPage .ps-id,#physicsSettingsPage .ps-switch,
+#physicsSettingsPage .ps-challenge,
+#content .formula,.formula,.option,.study-select,
+#content input,#content select,
+#physicsSettingsPage input,#physicsSettingsPage select{
+ background:#858bd2!important;
+ color:#20264f!important;
+ border-color:#737ac4!important;
+}
+.topic-details h2,.topic-details h3,.topic-detail-inner h2,
+.topic-detail-inner h3,.rank h3,.experiment-card h3,
+.study-tool-card h3,.flashcard-face strong,
+#physicsSettingsPage .ps-id,
+#physicsSettingsPage .ps-challenge,
+.formula,.option,.study-select{color:#20264f!important}
+.topic-details p,.topic-detail-inner p,.rank p,
+.experiment-card p,.study-tool-card p,
+#physicsSettingsPage .ps-challenge p{color:#303765!important}
+.option.correct{background:#c9e8d8!important;color:#18583e!important}
+.option.wrong{background:#f0cdd0!important;color:#7a2931!important}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand">⚛ PHYSICS UNIVERSE<small>جهان فیزیک | آموزش تخصصی پایه هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div><div class="muted" style="text-align:center;font-size:12px;padding:8px 0">جهان فیزیک؛ از پرسش تا کشف علمی</div></header>
