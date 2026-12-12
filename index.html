@@ -1021,122 +1021,15 @@ footer{color:#b9a77f!important}
  window.showPhysicsStudyCalendar=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d)){state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save()}const days=state.studyDays;box('<div class="row"><h2>📅 تقویم مطالعه</h2><button class="btn" onclick="closeBox()">بستن</button></div><p>امروز به‌عنوان روز مطالعه ثبت شد.</p><div class="stats"><span class="stat">روزهای ثبت‌شده: '+days.length+'</span><span class="stat">آخرین ثبت: '+(days[days.length-1]||'—')+'</span></div><div class="grid">'+days.slice().reverse().map(d=>'<div class="rank">📘 '+d+'</div>').join('')+'</div><p class="muted">این تقویم روی همین مرورگر ذخیره می‌شود.</p>')};
  window.showPhysicsCertificate=function(){const ready=(state.done||[]).length>=7;box('<div class="row"><h2>🎓 گواهی پایان دوره</h2><button class="btn" onclick="closeBox()">بستن</button></div>'+(ready?'<div id="physicsCertificate" style="padding:28px;text-align:center;background:#fff8df;color:#1b1b1b;border:8px double #b98a2d;border-radius:14px"><div style="font-size:38px">⚛️</div><h1>گواهی پایان دوره فیزیک هفتم</h1><p>این گواهی به پاس تکمیل هفت درس آموزشی جهان فیزیک تقدیم می‌شود به:</p><h2>'+esc(profile||'دانش‌آموز')+'</h2><p>با آرزوی موفقیت در مسیر علم و کشف جهان</p><p>PHYSICS UNIVERSE</p></div><button class="btn gold" onclick="printPhysicsCertificate()">چاپ / ذخیره گواهی</button>':'<p class="notice">برای دریافت گواهی، ابتدا هر هفت درس را کامل کن. درس‌های تکمیل‌شده: '+(state.done||[]).length+' از ۷</p><div class="progress"><i style="width:'+((state.done||[]).length/7*100)+'%"></i></div>'))};
  window.printPhysicsCertificate=function(){
- const c=document.getElementById('physicsCertificate');
- if(!c)return;
- const w=window.open('','_blank');
- if(!w){toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return;}
- w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'
-<style id="final-topic-panel-no-black-frame">
-/* قاب بیرونی و داخلی پنل درس و ماجراجویی؛ هیچ لایه تیره‌ای باقی نماند */
-#topics .topic-card,
-#topics .topic-card:before,
-#topics .topic-card:after,
-#topics .topic-details,
-#topics .topic-details.topic-details-open,
-#topics .topic-detail-inner,
-#topics .topic-details > div,
-#topics .topic-details > section,
-#topics .topic-details > article,
-#topics .topic-detail-inner > div,
-#topics .topic-detail-inner > section,
-#topics .topic-detail-inner > article {
-  background:#f7faff!important;
-  background-image:linear-gradient(145deg,#fff 0%,#edf4ff 100%)!important;
-  background-color:#f7faff!important;
-  color:#344765!important;
-  border-color:#c6d7f2!important;
-  box-shadow:0 5px 16px rgba(48,83,145,.07)!important;
-  text-shadow:none!important;
-}
-#topics .topic-details,
-#topics .topic-details.topic-details-open {
-  border:1px solid #c6d7f2!important;
-  outline:0!important;
-}
-#topics .topic-details [style*="background"],
-#topics .topic-detail-inner [style*="background"] {
-  background:#f5f8ff!important;
-  background-image:linear-gradient(145deg,#fff,#edf4ff)!important;
-  background-color:#f5f8ff!important;
-  color:#344765!important;
-  border-color:#c6d7f2!important;
-}
-#topics .topic-details .lesson,
-#topics .topic-details .formula,
-#topics .topic-details .rank,
-#topics .topic-detail-inner .lesson,
-#topics .topic-detail-inner .formula,
-#topics .topic-detail-inner .rank {
-  background:#fff!important;
-  background-image:linear-gradient(145deg,#fff,#f0f5ff)!important;
-  color:#344765!important;
-  border:1px solid #c9d9f3!important;
-}
-</style>
-<script id="physics-feature-navigation-final-repair">
-(function(){
-  function showFeaturePanel(html){
-    const target=document.getElementById('content');
-    if(!target) return;
-    if(typeof window.closeBox==='function'){
-      try { window.closeBox(); } catch(e) {}
-    }
-    target.innerHTML=html;
-    target.classList.remove('hidden');
-    target.classList.remove('topic-details-open');
-    target.style.display='block';
-    target.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  window.openPhysicsFeaturePanel=showFeaturePanel;
-
-  /* مقصد بازشدن ابزارها را قطعی می‌کنیم: ابزارهای پیشرفته در پنل اصلی */
-  window.openBox=function(html){
-    let target=null;
-    try {
-      if(typeof activeTopicPanel!=='undefined' && activeTopicPanel){
-        target=document.getElementById(activeTopicPanel);
-      }
-    } catch(e) {}
-    if(!target) target=document.getElementById('content');
-    if(!target) return;
-    target.innerHTML=html;
-    target.classList.remove('hidden');
-    if(target.id==='content') target.classList.remove('topic-details-open');
-    else target.classList.add('topic-details-open');
-    target.style.display='block';
-    target.scrollIntoView({behavior:'smooth',block:'nearest'});
-  };
-
-  /* دکمه بازی‌ها هم به تابع سراسری متصل باشد. */
-  if(typeof showPhysicsGames==='function') window.showPhysicsGames=showPhysicsGames;
-
-  const featureNames=[
-    'showPhysicsDashboard','showPhysicsBadges','showPhysicsFormulaBook',
-    'showPhysicsDailyChallenge','showPhysicsReport','showPhysicsLeaderboard',
-    'showPhysicsGalaxyMap','showPhysicsSimulator','showPhysicsTutor',
-    'showPhysicsCards','startPhysicsTournament','showPhysicsAvatar',
-    'showPhysicsCalculator','showPhysicsObservatory',
-    'showPhysicsStudyCalendar','showPhysicsCertificate'
-  ];
-  featureNames.forEach(function(name){
-    const original=window[name];
-    if(typeof original!=='function') return;
-    window[name]=function(){
-      try { return original.apply(this,arguments); }
-      catch(error){
-        showFeaturePanel('<div class="row"><h2>ابزار جهان فیزیک</h2><button class="btn" onclick="closeBox()">بستن</button></div><p class="lesson">این بخش با خطا روبه‌رو شد. صفحه را تازه‌سازی کن و دوباره امتحان کن.</p>');
-        console.error('Physics feature error:',name,error);
-      }
-    };
-  });
-
-  window.jumpToPhysicsSection=function(id){
-    const target=document.getElementById(id);
-    if(!target) return;
-    target.scrollIntoView({behavior:'smooth',block:'start'});
-    target.setAttribute('tabindex','-1');
-    try{target.focus({preventScroll:true});}catch(e){}
-  };
+  const c=document.getElementById('physicsCertificate');
+  if(!c)return;
+  const w=window.open('','_blank');
+  if(!w){if(typeof toast==='function')toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return;}
+  w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'</body></html>');
+  w.document.close();
+  w.focus();
+  w.print();
+ };
 })();
 </script>
 </body></html>');
@@ -1735,4 +1628,18 @@ window.jumpToPhysicsSection=function(id){
  };
 })();
 </script>
+
+<style id="physics-expansion-final-light-ui">
+#physics-expansion-section .physics-expansion-list{display:flex!important;flex-direction:column!important;gap:14px!important}
+#physics-expansion-section .physics-feature-card{display:block!important;width:100%!important;box-sizing:border-box!important;padding:18px!important;background:linear-gradient(145deg,#fff,#edf4ff)!important;color:#344765!important;border:1px solid #c6d7f2!important;border-radius:16px!important}
+#physics-expansion-section .physics-feature-card h3{color:#3459ad!important}
+#physics-expansion-section .physics-feature-card p{color:#526783!important}
+#physics-expansion-section .physics-feature-details{margin-top:14px;padding:15px;background:#f7faff!important;color:#344765!important;border:1px solid #c6d7f2!important;border-radius:13px!important}
+#physics-expansion-section .physics-feature-details .rank,
+#physics-expansion-section .physics-feature-details .lesson,
+#physics-expansion-section .physics-feature-details .formula,
+#physics-expansion-section .physics-feature-details .card{background:#fff!important;color:#344765!important;border:1px solid #c6d7f2!important}
+#physics-expansion-section .physics-feature-details .btn,
+#physics-expansion-section .physics-feature-card>.btn{background:linear-gradient(135deg,#e4edff,#cfddff)!important;color:#3453a2!important;border:1px solid #b5c9f1!important}
+</style>
 </body></html>
