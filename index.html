@@ -73,6 +73,35 @@ a{color:#4d52bd}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #656bd5!important;outline-offset:2px}
 </style>
 
+<style id="gray-panels-final">
+/* Replace remaining black learning cards and panels with light gray */
+.topic-card,#topics>.topic-card,.topic-details,.topic-detail-inner,
+#topics>.topic-details,.rank,.experiment-card,.experiment-art,
+.study-tool-card,.flashcard-face,.game-result,.game-question,
+#content .card,#content .rank,#content .panel,
+#physicsSettingsPage .ps-card,.ps-challenge{
+ background:linear-gradient(145deg,#f3f4f7,#e1e4eb)!important;
+ color:#293247!important;
+ border-color:#c4cad6!important;
+ box-shadow:0 7px 20px rgba(45,55,80,.08)!important;
+}
+#topics>.topic-card>.topic-details.topic-details-open,
+#topics>.topic-card>.topic-details.topic-details-open .rank,
+#topics>.topic-card>.topic-details.topic-details-open .topic-detail-inner{
+ background:#e9ebf1!important;color:#293247!important;border-color:#c4cad6!important;
+}
+.topic-card h2,.topic-card h3,.topic-details h2,.topic-details h3,
+.topic-detail-inner h2,.topic-detail-inner h3,.rank h3,
+.experiment-card h3,.study-tool-card h3{color:#4d52bd!important}
+.topic-card p,.topic-details p,.topic-detail-inner p,.rank p,
+.experiment-card p,.study-tool-card p,.game-question,
+#physicsSettingsPage .ps-card p{color:#566176!important}
+.topic-card .tag,.topic-details .tag,.rank .tag{background:#e2e6f0!important;color:#4d52bd!important}
+#content .formula,.formula{background:#e7eaf1!important;color:#4d52bd!important;border-color:#c4cad6!important}
+#content .option,.option,.study-select{background:#f7f8fb!important;color:#293247!important;border-color:#c4cad6!important}
+#content .option.correct,.option.correct{background:#e1f3e9!important;color:#176b4a!important}
+#content .option.wrong,.option.wrong{background:#fae8e9!important;color:#963c43!important}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand">⚛ PHYSICS UNIVERSE<small>جهان فیزیک | آموزش تخصصی پایه هفتم</small></div><div class="actions"><span class="stat" id="userLabel">مهمان</span><button class="btn" onclick="showProfile()">👤 پروفایل</button><button class="btn" onclick="showSettings()">⚙ تنظیمات</button><button class="btn" id="logoutBtn" onclick="logout()">خروج</button></div><div class="muted" style="text-align:center;font-size:12px;padding:8px 0">جهان فیزیک؛ از پرسش تا کشف علمی</div></header>
