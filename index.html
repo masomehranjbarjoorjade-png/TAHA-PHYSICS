@@ -1207,4 +1207,76 @@ header.top .actions button:hover{background:#f1f5ff!important;color:#202020!impo
 }
 </style>
 
+
+<style id="physics-games-blue-polish">
+/* هماهنگ‌سازی پنجره بازی‌ها با پس‌زمینه آبی روشن سایت */
+#content:has(.game-question),
+#content:has(.game-options),
+#content:has(.game-result){
+  background:linear-gradient(145deg,#eaf4ff 0%,#dcecff 100%)!important;
+  color:#263858!important;border:1px solid #b9d1f4!important;
+}
+#content:has(.game-question) .row,
+#content:has(.game-options) .row{background:transparent!important}
+#content:has(.game-question) h2,
+#content:has(.game-options) h2,
+#content:has(.game-result) h2,
+#content .game-question{color:#3157a8!important}
+#content:has(.game-options) .card,
+#content:has(.game-options) article.card,
+#content .game-result{
+  background:linear-gradient(145deg,#fafdff,#e6f0ff)!important;
+  color:#2d3e5e!important;border:1px solid #bfd2f1!important;
+  box-shadow:0 7px 18px rgba(48,83,145,.09)!important;
+}
+#content:has(.game-options) .card h3,
+#content:has(.game-options) .card p,
+#content .game-result p{color:#435675!important}
+#content:has(.game-options) .tag,
+#content:has(.game-question) .tag{
+  background:#dce8ff!important;color:#405bb2!important;
+  border:1px solid #b9cafa!important;
+}
+/* دکمه‌های «بازی کن»، «مرحله بعدی» و انتخاب بازی */
+#content:has(.game-options) .btn.gold,
+#content:has(.game-question) .btn.gold,
+#content:has(.game-result) .btn.gold{
+  background:linear-gradient(135deg,#dce8ff 0%,#c7d9ff 100%)!important;
+  color:#344fa7!important;border:1px solid #aebff0!important;
+  box-shadow:0 4px 11px rgba(66,91,170,.10)!important;
+}
+#content:has(.game-options) .btn:not(.gold),
+#content:has(.game-question) .btn:not(.gold),
+#content:has(.game-result) .btn:not(.gold){
+  background:#f8fbff!important;color:#3856a6!important;
+  border:1px solid #c1d2f2!important;
+}
+/* گزینه‌های پاسخ و کادر سؤال */
+#content .game-options .option{
+  background:linear-gradient(145deg,#f8fbff,#e8f1ff)!important;
+  color:#2d4268!important;border:1px solid #c2d4f3!important;
+  box-shadow:0 3px 9px rgba(48,83,145,.06)!important;
+}
+#content .game-options .option:hover:not(:disabled){
+  background:#dce9ff!important;border-color:#9eb8ef!important;
+}
+#content .game-options .option:disabled{opacity:1!important}
+#content .game-options .option.correct{
+  background:#e4f6ed!important;color:#176b49!important;border-color:#8bc9aa!important;
+}
+#content .game-options .option.wrong{
+  background:#fff0f0!important;color:#a33c46!important;border-color:#e5a5aa!important;
+}
+#content:has(.game-question) .progress{
+  background:#c9dafa!important;border:1px solid #b5c9ee!important;
+}
+#content:has(.game-question) .progress i{
+  background:linear-gradient(90deg,#8ea9f0,#586dcc)!important;
+}
+#content #physics-game-feedback{
+  background:#f7faff!important;color:#405675!important;
+  border:1px solid #c8d8f2!important;border-radius:12px!important;padding:10px!important;
+}
+</style>
+
 </body></html>
