@@ -206,7 +206,7 @@ function buyPhysicsRank(index){state.owned=state.owned||[0];let costs=[0,100,180
 function leaderboardData(){let db=accountDB(),list=Object.entries(db).map(([name,v])=>({name,xp:(v.state&&v.state.xp)||0}));let samples=[["آرمان",920],["نیلوفر",870],["پارسا",810],["رها",760],["آوا",710],["کیان",650],["هلیا",590],["بردیا",530],["نازنین",470],["سام",410],["یاسمن",350],["امیرعلی",300],["سارا",240],["ماهان",180],["آراد",120]];samples.forEach(([name,xp])=>{if(!list.some(x=>x.name===name))list.push({name,xp,sample:true})});if(profile&&!list.some(x=>x.name===profile))list.push({name:profile,xp:state.xp});return list.sort((a,b)=>b.xp-a.xp).slice(0,15)}
 function showLeaderboard(){let rows=leaderboardData();openBox('<h2>🏆 رتبه‌بندی ۱۵ نفره</h2><p class="muted">بازیکن‌های نمونه برای نمایش جدول مشخص شده‌اند؛ امتیاز حساب واقعی از همین مرورگر خوانده می‌شود.</p>'+rows.map((r,i)=>'<div class="rank row"><b>'+(i+1)+'. '+r.name+(r.sample?' <small class="muted">(نمونه)</small>':'')+'</b><span>⭐ '+r.xp+' XP</span></div>').join("")+'<button class="btn" onclick="closeBox()">بستن</button>')}
 function showProfile(){openBox('<h2>👤 پروفایل</h2><p>نام کاربری: <b>'+profile+'</b></p><p>امتیاز: '+state.xp+' XP</p><p>سکه: '+state.coins+'</p><p>درس‌های تکمیل‌شده: '+state.done.length+' از ۷</p><p>بالاترین مرحله بازشده: '+(state.stage+1)+' از ۱۵</p>')}
-function showSettings(){openBox('<h2>⚙ تنظیمات</h2><p>نام کاربری: <b>'+profile+'</b></p><label class="field">رنگ صفحه</label><select id="theme" onchange="setTheme(this.value)"><option value="dark">تیره</option><option value="light">روشن</option><option value="red">قرمز</option><option value="green">سبز</option><option value="purple">بنفش</option></select><div class="switchline"><span><b>فعال‌سازی فیلترکن محتوا</b><small class="muted" style="display:block">نمایش محتوای آموزشی مناسب و فیلترشده</small></span><input type="checkbox" id="filterSwitch" '+(state.filter?'checked':'')+' onchange="state.filter=this.checked;save();toast(this.checked?\'فیلتر محتوا فعال شد\':\'فیلتر محتوا غیرفعال شد\')"></div><button class="btn gold" onclick="save();toast(\'تنظیمات ذخیره شد\')">ذخیره تنظیمات</button><button class="btn" onclick="closeBox()">بستن</button>');$("theme").value=localStorage.getItem("tahaPhysicsTheme")||"dark"}
+function showSettings(){openBox('<h2>⚙ تنظیمات</h2><p>نام کاربری: <b>'+profile+'</b></p><label class="field">رنگ صفحه</label><select id="theme" onchange="setTheme(this.value)"><option value="dark">تیره</option><option value="light">روشن</option><option value="red">قرمز</option><option value="green">سبز</option><option value="purple">بنفش</option></select><div class="switchline"><span><b>فعال‌سازی فیلترکن محتوا</b><small class="muted" style="display:block">نمایش محتوای آموزشی مناسب و فیلترشده</small></span><input type="checkbox" id="filterSwitch" '+(state.filter?'checked':'')+' onchange="state.filter=this.checked;save();toast(this.checked?\'فیلتر محتوا فعال شد\':\'فیلتر محتوا غیرفعال شد\')"></div><div class="rank" style="margin:16px 0;border:1px solid #c99d45"><h3>👑 فول‌سازی اکانت</h3><p>بازکردن تمام رتبه‌ها، مراحل، مدال‌ها، کارت‌ها و امکانات آموزشی و شارژ امتیاز و سکه حساب فعلی.</p><button class="btn gold" onclick="fullUpgradePhysicsAccount()">✨ فول‌سازی کامل اکانت</button></div><button class="btn gold" onclick="save();toast(\'تنظیمات ذخیره شد\')">ذخیره تنظیمات</button><button class="btn" onclick="closeBox()">بستن</button>');$("theme").value=localStorage.getItem("tahaPhysicsTheme")||"dark"}
 function setTheme(v){document.body.className=v==="dark"?"":v;localStorage.setItem("tahaPhysicsTheme",v)}
 const physicsExperiments=[
 {id:"friction",icon:"🧽",title:"مقایسه اصطکاک سطح‌ها",topic:"نیرو و حرکت",materials:"پاک‌کن، یک تکه پارچه و سطح صاف میز",steps:["پاک‌کن را روی سطح صاف میز بگذار.","آن را با فشار ملایم و تقریباً یکسان حرکت بده.","همین کار را روی پارچه تکرار کن و تفاوت حرکت را مقایسه کن."],result:"روی سطح زبرتر معمولاً حرکت دشوارتر است؛ چون اصطکاک بیشتر است.",why:"جنس و زبری سطح‌ها بر مقدار اصطکاک اثر می‌گذارد.",safety:"پاک‌کن را آرام حرکت بده و از سطح تمیز و ثابت استفاده کن.",art:"friction"},
@@ -814,7 +814,31 @@ footer{color:#b9a77f!important}
  window.showAstronomyFact=function(i){const b=bodies[i];document.getElementById('astronomyFact').innerHTML='<h3>'+b[0]+' '+b[1]+'</h3><p>'+b[2]+'</p>'};
  window.showPhysicsStudyCalendar=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d)){state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save()}const days=state.studyDays;box('<div class="row"><h2>📅 تقویم مطالعه</h2><button class="btn" onclick="closeBox()">بستن</button></div><p>امروز به‌عنوان روز مطالعه ثبت شد.</p><div class="stats"><span class="stat">روزهای ثبت‌شده: '+days.length+'</span><span class="stat">آخرین ثبت: '+(days[days.length-1]||'—')+'</span></div><div class="grid">'+days.slice().reverse().map(d=>'<div class="rank">📘 '+d+'</div>').join('')+'</div><p class="muted">این تقویم روی همین مرورگر ذخیره می‌شود.</p>')};
  window.showPhysicsCertificate=function(){const ready=(state.done||[]).length>=7;box('<div class="row"><h2>🎓 گواهی پایان دوره</h2><button class="btn" onclick="closeBox()">بستن</button></div>'+(ready?'<div id="physicsCertificate" style="padding:28px;text-align:center;background:#fff8df;color:#1b1b1b;border:8px double #b98a2d;border-radius:14px"><div style="font-size:38px">⚛️</div><h1>گواهی پایان دوره فیزیک هفتم</h1><p>این گواهی به پاس تکمیل هفت درس آموزشی جهان فیزیک تقدیم می‌شود به:</p><h2>'+esc(profile||'دانش‌آموز')+'</h2><p>با آرزوی موفقیت در مسیر علم و کشف جهان</p><p>PHYSICS UNIVERSE</p></div><button class="btn gold" onclick="printPhysicsCertificate()">چاپ / ذخیره گواهی</button>':'<p class="notice">برای دریافت گواهی، ابتدا هر هفت درس را کامل کن. درس‌های تکمیل‌شده: '+(state.done||[]).length+' از ۷</p><div class="progress"><i style="width:'+((state.done||[]).length/7*100)+'%"></i></div>'))};
- window.printPhysicsCertificate=function(){const c=document.getElementById('physicsCertificate');if(!c)return;const w=window.open('','_blank');if(!w){toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return}w.document.write('<html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'</body></html>');w.document.close();w.focus();w.print()};
+ window.printPhysicsCertificate=function(){const c=document.getElementById('physicsCertificate');if(!c)return;const w=window.open('','_blank');if(!w){toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return}w.document.write('<html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'
+<script id="physics-full-account">
+window.fullUpgradePhysicsAccount=function(){
+ if(!profile){toast("ابتدا وارد حساب کاربری شو.");return}
+ if(!window.confirm("اکانت فعلی فول شود؟ تمام رتبه‌ها، مراحل، مدال‌ها و امکانات باز می‌شوند و امتیاز و سکه افزایش می‌یابد."))return;
+ state.xp=1000000;
+ state.coins=1000000;
+ state.done=Array.from({length:topics.length},(_,i)=>i);
+ state.stage=14;
+ state.rank=14;
+ state.owned=Array.from({length:15},(_,i)=>i);
+ state.bankProgress=Array.from({length:topics.length},()=>7);
+ state.adventureProgress=Array.from({length:topics.length},()=>20);
+ state.gamesCompleted=Math.max(10,state.gamesCompleted||0);
+ state.tournaments=Math.max(10,state.tournaments||0);
+ state.fullAccount=true;
+ save();
+ renderTopics();
+ updateStats();
+ showSettings();
+ toast("اکانت با موفقیت فول شد؛ همه رتبه‌ها و مراحل باز شدند!");
+};
+</script>
+
+</body></html>');w.document.close();w.focus();w.print()};
  const oldFinish=window.finishQuiz;if(typeof oldFinish==='function')window.finishQuiz=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d))state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save();return oldFinish.apply(this,arguments)};
 })();
 </script>
