@@ -815,28 +815,6 @@ footer{color:#b9a77f!important}
  window.showPhysicsStudyCalendar=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d)){state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save()}const days=state.studyDays;box('<div class="row"><h2>📅 تقویم مطالعه</h2><button class="btn" onclick="closeBox()">بستن</button></div><p>امروز به‌عنوان روز مطالعه ثبت شد.</p><div class="stats"><span class="stat">روزهای ثبت‌شده: '+days.length+'</span><span class="stat">آخرین ثبت: '+(days[days.length-1]||'—')+'</span></div><div class="grid">'+days.slice().reverse().map(d=>'<div class="rank">📘 '+d+'</div>').join('')+'</div><p class="muted">این تقویم روی همین مرورگر ذخیره می‌شود.</p>')};
  window.showPhysicsCertificate=function(){const ready=(state.done||[]).length>=7;box('<div class="row"><h2>🎓 گواهی پایان دوره</h2><button class="btn" onclick="closeBox()">بستن</button></div>'+(ready?'<div id="physicsCertificate" style="padding:28px;text-align:center;background:#fff8df;color:#1b1b1b;border:8px double #b98a2d;border-radius:14px"><div style="font-size:38px">⚛️</div><h1>گواهی پایان دوره فیزیک هفتم</h1><p>این گواهی به پاس تکمیل هفت درس آموزشی جهان فیزیک تقدیم می‌شود به:</p><h2>'+esc(profile||'دانش‌آموز')+'</h2><p>با آرزوی موفقیت در مسیر علم و کشف جهان</p><p>PHYSICS UNIVERSE</p></div><button class="btn gold" onclick="printPhysicsCertificate()">چاپ / ذخیره گواهی</button>':'<p class="notice">برای دریافت گواهی، ابتدا هر هفت درس را کامل کن. درس‌های تکمیل‌شده: '+(state.done||[]).length+' از ۷</p><div class="progress"><i style="width:'+((state.done||[]).length/7*100)+'%"></i></div>'))};
  window.printPhysicsCertificate=function(){const c=document.getElementById('physicsCertificate');if(!c)return;const w=window.open('','_blank');if(!w){toast('پنجره چاپ مسدود شد؛ اجازه بازشدن پنجره را بده.');return}w.document.write('<html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی جهان فیزیک</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'
-<script id="physics-full-account">
-window.fullUpgradePhysicsAccount=function(){
- if(!profile){toast("ابتدا وارد حساب کاربری شو.");return}
- if(!window.confirm("اکانت فعلی فول شود؟ تمام رتبه‌ها، مراحل، مدال‌ها و امکانات باز می‌شوند و امتیاز و سکه افزایش می‌یابد."))return;
- state.xp=1000000;
- state.coins=1000000;
- state.done=Array.from({length:topics.length},(_,i)=>i);
- state.stage=14;
- state.rank=14;
- state.owned=Array.from({length:15},(_,i)=>i);
- state.bankProgress=Array.from({length:topics.length},()=>7);
- state.adventureProgress=Array.from({length:topics.length},()=>20);
- state.gamesCompleted=Math.max(10,state.gamesCompleted||0);
- state.tournaments=Math.max(10,state.tournaments||0);
- state.fullAccount=true;
- save();
- renderTopics();
- updateStats();
- showSettings();
- toast("اکانت با موفقیت فول شد؛ همه رتبه‌ها و مراحل باز شدند!");
-};
-</script>
 
 </body></html>');w.document.close();w.focus();w.print()};
  const oldFinish=window.finishQuiz;if(typeof oldFinish==='function')window.finishQuiz=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d))state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save();return oldFinish.apply(this,arguments)};
@@ -852,4 +830,28 @@ window.fullUpgradePhysicsAccount=function(){
 @media(max-width:600px){#physics-expansion-section .grid{grid-template-columns:1fr}#physics-expansion-section .card{padding:15px}#content .formula{font-size:17px;overflow-wrap:anywhere}}
 </style>
 
+
+<script id="physics-max-account">
+window.fullUpgradePhysicsAccount=function(){
+ if(!profile){toast("ابتدا وارد حساب کاربری شو.");return}
+ if(!window.confirm("حساب فعلی روی همین مرورگر به حالت MAX ارتقا پیدا کند؟"))return;
+ state.xp=999999999;
+ state.coins=999999999;
+ state.done=Array.from({length:topics.length},(_,i)=>i);
+ state.stage=14;
+ state.rank=14;
+ state.owned=Array.from({length:15},(_,i)=>i);
+ state.bankProgress=topics.map(t=>(t.qs||[]).length);
+ state.adventureProgress=topics.map(()=>15);
+ state.gamesCompleted=Math.max(state.gamesCompleted||0,(window.physicsGames||[]).length||10);
+ state.tournaments=Math.max(state.tournaments||0,999);
+ state.fullAccount=true;
+ state.maxAccount=true;
+ save();
+ renderTopics();
+ updateStats();
+ showSettings();
+ toast("حساب به حالت MAX ارتقا یافت؛ همه رتبه‌ها، درس‌ها و مراحل باز شدند!");
+};
+</script>
 </body></html>
