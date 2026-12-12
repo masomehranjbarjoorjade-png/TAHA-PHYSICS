@@ -233,21 +233,23 @@ main#app > section.hero .stat{
 <main id="app" class="hidden">
 <section class="hero"><div class="tag">EXPLORE • LEARN • DISCOVER</div><h1>به جهان فیزیک خوش آمدی!</h1><p>درس بخوان، نمونه‌سؤال حل کن، وارد ماجراجویی شو و رتبه بگیر.</p><div class="stats"><span class="stat">⭐ امتیاز: <b id="xp">0</b></span><span class="stat">🪙 سکه: <b id="coins">0</b></span><span class="stat">🏅 رتبه: <b id="rank">نوآموز</b></span></div><nav class="physics-section-shortcuts" aria-label="میانبر بخش‌های سایت"><button class="btn" type="button" onclick="jumpToPhysicsSection('physics-upgrade-section')">🚀 مرکز پیشرفت دانش‌آموز</button><button class="btn" type="button" onclick="jumpToPhysicsSection('physics-expansion-section')">🌌 دنیای پیشرفته جهان فیزیک</button></nav></section>
 <div class="section-head"><h2>📚 هفت درس فیزیک</h2><p class="muted">هر درس شامل درس‌نامه، فرمول و ۲۱ نمونه‌سؤال تمرینی است.</p></div><div class="grid" id="topics"></div>
-<div class="section-head"><h2>🎯 بخش‌های رقابتی</h2></div><div class="grid">
-<article class="card"><div class="icon">🧠</div><h3>آزمون شروع</h3><p>۱۰ سؤال از همه مباحث؛ نتیجه و امتیاز پایان آزمون نمایش داده می‌شود.</p><button class="btn gold" onclick="startQuiz('start')">شروع آزمون ۱۰ سؤالی</button></article>
+<section id="physics-competition-section" class="physics-inline-section">
+<div class="section-head"><h2>🎯 بخش‌های رقابتی</h2><p class="muted">هر گزینه را بزن تا محتوای آن زیر همان کارت باز شود.</p></div>
+<div class="physics-inline-list">
+<article class="card physics-inline-card"><div class="icon">🧠</div><h3>آزمون شروع</h3><p>۱۰ سؤال از همه مباحث؛ نتیجه و امتیاز پایان آزمون نمایش داده می‌شود.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'startQuiz','start')">شروع آزمون ۱۰ سؤالی</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-inline-card"><div class="icon">🏅</div><h3>فروشگاه رتبه‌ها</h3><p>۱۵ رتبه قابل خرید؛ هر رتبه را به‌ترتیب بخر تا رتبه بعدی باز شود.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showRankShop')">ورود به فروشگاه رتبه‌ها</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-inline-card"><div class="icon">🔬</div><h3>آزمایش علمی</h3><p>مجموعه‌ای از آزمایش‌های ساده و ایمن؛ هر بار یکی را انتخاب کن و تصویر مراحلش را ببین.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showExperiment')">مشاهده علمی</button><div class="physics-feature-details hidden"></div></article>
+</div></section>
 
-<article class="card"><div class="icon">🏅</div><h3>فروشگاه رتبه‌ها</h3><p>۱۵ رتبه قابل خرید؛ هر رتبه را به‌ترتیب بخر تا رتبه بعدی باز شود.</p><button class="btn gold" onclick="showRankShop()">ورود به فروشگاه رتبه‌ها</button></article>
-<article class="card"><div class="icon">🔬</div><h3>آزمایش علمی</h3><p>مجموعه‌ای از آزمایش‌های ساده و ایمن؛ هر بار یکی را انتخاب کن و تصویر مراحلش را ببین.</p><button class="btn gold" onclick="showExperiment()">مشاهده علمی</button></article></div>
-
-<section id="physics-upgrade-section">
+<section id="physics-upgrade-section" class="physics-inline-section">
 <div class="section-head"><h2>🚀 مرکز پیشرفت دانش‌آموز</h2><p class="muted">پیشرفت، دستاوردها، فرمول‌ها و چالش روزانه‌ات را یک‌جا ببین.</p></div>
-<div class="grid">
-<article class="card"><div class="icon">📊</div><h3>داشبورد پیشرفت</h3><p>نمای کلی درس‌ها، امتیازها و فعالیت‌های آموزشی.</p><button class="btn gold" onclick="showPhysicsDashboard()">مشاهده داشبورد</button></article>
-<article class="card"><div class="icon">🏆</div><h3>مدال‌ها و دستاوردها</h3><p>با یادگیری و تمرین، نشان‌های تازه باز کن.</p><button class="btn gold" onclick="showPhysicsBadges()">دستاوردهای من</button></article>
-<article class="card"><div class="icon">📒</div><h3>دفتر فرمول‌ها</h3><p>فرمول‌های مهم درس‌ها را یک‌جا مرور کن.</p><button class="btn gold" onclick="showPhysicsFormulaBook()">باز کردن دفتر</button></article>
-<article class="card"><div class="icon">🌟</div><h3>چالش روزانه</h3><p>هر روز یک پرسش تازه؛ برای پاسخ درست پاداش بگیر.</p><button class="btn gold" onclick="showPhysicsDailyChallenge()">شروع چالش امروز</button></article>
-<article class="card"><div class="icon">📈</div><h3>کارنامه هوشمند</h3><p>وضعیت درس‌ها و پیشنهاد تمرین برای ادامه مسیر.</p><button class="btn gold" onclick="showPhysicsReport()">نمایش کارنامه</button></article>
-<article class="card"><div class="icon">👥</div><h3>جدول امتیازهای این دستگاه</h3><p>مقایسه امتیاز حساب‌هایی که در همین مرورگر ثبت شده‌اند.</p><button class="btn gold" onclick="showPhysicsLeaderboard()">مشاهده جدول</button></article>
+<div class="physics-inline-list">
+<article class="card physics-inline-card"><div class="icon">📊</div><h3>داشبورد پیشرفت</h3><p>نمای کلی درس‌ها، امتیازها و فعالیت‌های آموزشی.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsDashboard')">مشاهده داشبورد</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-inline-card"><div class="icon">🏆</div><h3>مدال‌ها و دستاوردها</h3><p>با یادگیری و تمرین، نشان‌های تازه باز کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsBadges')">دستاوردهای من</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-inline-card"><div class="icon">📒</div><h3>دفتر فرمول‌ها</h3><p>فرمول‌های مهم درس‌ها را یک‌جا مرور کن.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsFormulaBook')">باز کردن دفتر</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-inline-card"><div class="icon">🌟</div><h3>چالش روزانه</h3><p>هر روز یک پرسش تازه؛ برای پاسخ درست پاداش بگیر.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsDailyChallenge')">شروع چالش امروز</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-inline-card"><div class="icon">📈</div><h3>کارنامه هوشمند</h3><p>وضعیت درس‌ها و پیشنهاد تمرین برای ادامه مسیر.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsReport')">نمایش کارنامه</button><div class="physics-feature-details hidden"></div></article>
+<article class="card physics-inline-card"><div class="icon">👥</div><h3>جدول امتیازهای این دستگاه</h3><p>مقایسه امتیاز حساب‌هایی که در همین مرورگر ثبت شده‌اند.</p><button class="btn gold" onclick="togglePhysicsFeature(this,'showPhysicsLeaderboard')">مشاهده جدول</button><div class="physics-feature-details hidden"></div></article>
 </div></section>
 
 <section id="physics-expansion-section" class="physics-expansion-accordion">
@@ -1555,75 +1557,33 @@ window.jumpToPhysicsSection=function(id){
 </style>
 <script id="physics-expansion-inline-open">
 (function(){
- let activeDetail=null;
- let activeButton=null;
- const baseOpen=window.openBox;
- const baseClose=window.closeBox;
-
- /* تمام خروجی ابزارها، حتی به‌روزرسانی‌های بعدی مسابقه، داخل کارت فعال نمایش داده شود. */
+ let activeDetail=null,activeButton=null;
+ const baseOpen=window.openBox,baseClose=window.closeBox;
  window.openBox=function(html){
-   if(activeDetail){
-     activeDetail.innerHTML=html;
-     activeDetail.classList.remove('hidden');
-     activeDetail.scrollIntoView({behavior:'smooth',block:'nearest'});
-     return;
-   }
+   if(activeDetail){activeDetail.innerHTML=html;activeDetail.classList.remove('hidden');return;}
    if(typeof baseOpen==='function')return baseOpen(html);
  };
-
- window.togglePhysicsFeature=function(button,fnName){
-   const card=button.closest('.physics-feature-card');
-   const detail=card&&card.querySelector('.physics-feature-details');
-   if(!detail)return;
-
-   if(activeDetail===detail && !detail.classList.contains('hidden')){
-     detail.innerHTML='';
-     detail.classList.add('hidden');
-     activeDetail=null;
-     if(activeButton)activeButton.setAttribute('aria-expanded','false');
-     activeButton=null;
-     return;
+ window.togglePhysicsFeature=function(button,fnName,arg){
+   const card=button.closest('.physics-inline-card,.physics-feature-card');
+   const detail=card&&card.querySelector('.physics-feature-details');if(!detail)return;
+   if(activeDetail===detail&&!detail.classList.contains('hidden')){
+     detail.innerHTML='';detail.classList.add('hidden');activeDetail=null;
+     if(activeButton)activeButton.setAttribute('aria-expanded','false');activeButton=null;return;
    }
-
-   if(activeDetail){
-     activeDetail.innerHTML='';
-     activeDetail.classList.add('hidden');
-   }
+   if(activeDetail){activeDetail.innerHTML='';activeDetail.classList.add('hidden');}
    if(activeButton)activeButton.setAttribute('aria-expanded','false');
-
-   activeDetail=detail;
-   activeButton=button;
-   button.setAttribute('aria-expanded','true');
-   detail.classList.remove('hidden');
-   detail.innerHTML='<p>در حال باز کردن بخش…</p>';
-
+   activeDetail=detail;activeButton=button;button.setAttribute('aria-expanded','true');
+   detail.classList.remove('hidden');detail.innerHTML='<p>در حال باز کردن بخش…</p>';
    const fn=window[fnName];
-   if(typeof fn!=='function'){
-     detail.innerHTML='<p>این بخش در دسترس نیست. صفحه را تازه‌سازی کن و دوباره امتحان کن.</p>';
-     return;
-   }
+   if(typeof fn!=='function'){detail.innerHTML='<p>تابع این بخش پیدا نشد؛ صفحه را تازه‌سازی کن و دوباره امتحان کن.</p>';return;}
    try{
-     fn();
-     /* اگر تابع، پنل را نساخت، خطا را واضح نشان بده. */
-     if(!detail.innerHTML.trim() || detail.textContent.includes('در حال باز کردن بخش…')){
-       detail.innerHTML='<p>محتوای این بخش بارگذاری نشد. دوباره روی دکمه بزن.</p>';
-     }
-   }catch(error){
-     detail.innerHTML='<div class="row"><h3>خطا در باز کردن بخش</h3><button class="btn" onclick="closeBox()">بستن</button></div><p>این ابزار نتوانست باز شود. لطفاً دوباره تلاش کن.</p>';
-     console.error('Physics feature failed:',fnName,error);
-   }
+     if(typeof arg==='undefined')fn();else fn(arg);
+     if(!detail.innerHTML.trim()||detail.textContent.includes('در حال باز کردن بخش…'))detail.innerHTML='<p>محتوای این بخش نمایش داده نشد. دوباره تلاش کن.</p>';
+   }catch(e){detail.innerHTML='<p>در باز کردن این بخش خطایی رخ داد. لطفاً دوباره تلاش کن.</p>';console.error('Physics inline feature:',fnName,e);}
    detail.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
-
  window.closeBox=function(){
-   if(activeDetail){
-     activeDetail.innerHTML='';
-     activeDetail.classList.add('hidden');
-     activeDetail=null;
-     if(activeButton)activeButton.setAttribute('aria-expanded','false');
-     activeButton=null;
-     return;
-   }
+   if(activeDetail){activeDetail.innerHTML='';activeDetail.classList.add('hidden');activeDetail=null;if(activeButton)activeButton.setAttribute('aria-expanded','false');activeButton=null;return;}
    if(typeof baseClose==='function')return baseClose();
  };
 })();
@@ -1642,4 +1602,14 @@ window.jumpToPhysicsSection=function(id){
 #physics-expansion-section .physics-feature-details .btn,
 #physics-expansion-section .physics-feature-card>.btn{background:linear-gradient(135deg,#e4edff,#cfddff)!important;color:#3453a2!important;border:1px solid #b5c9f1!important}
 </style>
-</body></html>
+
+<style id="physics-competition-upgrade-inline-layout">
+.physics-inline-list{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%}
+.physics-inline-card{display:block!important;width:100%!important;box-sizing:border-box!important;min-width:0!important;padding:18px!important;background:linear-gradient(145deg,#fff,#edf4ff)!important;color:#344765!important;border:1px solid #c6d7f2!important;border-radius:16px!important;box-shadow:0 5px 16px rgba(48,83,145,.08)!important}
+.physics-inline-card h3{color:#3459ad!important}.physics-inline-card p{color:#526783!important}
+.physics-inline-card>.btn{background:linear-gradient(135deg,#e4edff,#cfddff)!important;color:#3453a2!important;border:1px solid #b5c9f1!important;text-shadow:none!important}
+.physics-inline-card .physics-feature-details{margin-top:14px;padding:15px;background:#f7faff!important;color:#344765!important;border:1px solid #c6d7f2!important;border-radius:13px!important;overflow-wrap:anywhere}
+.physics-inline-card .physics-feature-details .rank,.physics-inline-card .physics-feature-details .lesson,.physics-inline-card .physics-feature-details .formula,.physics-inline-card .physics-feature-details .card{background:#fff!important;color:#344765!important;border:1px solid #c6d7f2!important}
+.physics-inline-card .physics-feature-details .btn,.physics-inline-card .physics-feature-details .option{background:#e5edff!important;color:#3453a2!important;border:1px solid #b5c9f1!important}
+@media(max-width:600px){.physics-inline-card{padding:14px!important}.physics-inline-card .physics-feature-details{padding:11px}}
+</style></body></html>
