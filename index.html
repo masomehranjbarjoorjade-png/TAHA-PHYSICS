@@ -1279,4 +1279,86 @@ header.top .actions button:hover{background:#f1f5ff!important;color:#202020!impo
 }
 </style>
 
+
+<style id="site-wide-no-dark-surfaces">
+/* یکپارچه‌سازی تمام پنل‌های درس، ماجراجویی، فروشگاه و آزمون با تم سفید-آبی */
+#content,#content.topic-details-open,
+[id^="topicDetails"],[id^="topicDetails"].topic-details-open,
+#physicsSettingsPage,#physicsSettingsPage .ps-card{
+  background:linear-gradient(145deg,#fafdff 0%,#e8f2ff 100%)!important;
+  background-image:linear-gradient(145deg,#fafdff 0%,#e8f2ff 100%)!important;
+  color:#263858!important;border-color:#bfd2f1!important;
+  box-shadow:0 9px 24px rgba(48,83,145,.09)!important;
+}
+/* کارت‌ها، مرحله‌ها، درس‌نامه، فرمول و کادرهای توضیح */
+#content .rank,#content .card,#content article,
+#content .lesson,#content .formula,#content .panel,
+#content .game-result,#content .game-question,
+[id^="topicDetails"] .rank,[id^="topicDetails"] .card,
+[id^="topicDetails"] article,[id^="topicDetails"] .lesson,
+[id^="topicDetails"] .formula,[id^="topicDetails"] .panel,
+#physicsSettingsPage .ps-card,#physicsSettingsPage .ps-id,
+#physicsSettingsPage .ps-challenge,#physicsSettingsPage .ps-switch{
+  background:linear-gradient(145deg,#ffffff 0%,#edf4ff 100%)!important;
+  background-image:linear-gradient(145deg,#ffffff 0%,#edf4ff 100%)!important;
+  color:#2d4164!important;border:1px solid #c5d7f3!important;
+  box-shadow:0 5px 15px rgba(48,83,145,.06)!important;
+}
+/* تیتر و نوشته‌ها */
+#content h1,#content h2,#content h3,#content h4,
+[id^="topicDetails"] h1,[id^="topicDetails"] h2,
+[id^="topicDetails"] h3,[id^="topicDetails"] h4,
+#physicsSettingsPage h2,#physicsSettingsPage h3{
+  color:#3459ad!important;
+}
+#content p,#content label,#content .muted,#content .field,
+[id^="topicDetails"] p,[id^="topicDetails"] label,
+[id^="topicDetails"] .muted,#physicsSettingsPage p,
+#physicsSettingsPage label{color:#526783!important}
+/* همه ورودی‌ها و فهرست‌های انتخابی */
+#content input,#content select,#content textarea,
+[id^="topicDetails"] input,[id^="topicDetails"] select,
+[id^="topicDetails"] textarea,
+#physicsSettingsPage input,#physicsSettingsPage select{
+  background:#fff!important;background-image:none!important;
+  color:#263858!important;border:1px solid #bfd2f1!important;
+}
+/* دکمه‌ها: آبی نیلی ملایم، بدون پس‌زمینه مشکی */
+#content button,#content .btn,
+[id^="topicDetails"] button,[id^="topicDetails"] .btn,
+#physicsSettingsPage button,#physicsSettingsPage .btn{
+  background:linear-gradient(135deg,#e4edff 0%,#cfddff 100%)!important;
+  background-image:linear-gradient(135deg,#e4edff 0%,#cfddff 100%)!important;
+  color:#3453a2!important;border:1px solid #b5c9f1!important;
+  text-shadow:none!important;box-shadow:0 3px 10px rgba(54,83,157,.08)!important;
+}
+#content button:disabled,[id^="topicDetails"] button:disabled{
+  background:#e9eff9!important;color:#8291ad!important;border-color:#d0dced!important;
+  opacity:1!important;
+}
+#content .tag,#content .stat,[id^="topicDetails"] .tag{
+  background:#dce9ff!important;color:#3d5cae!important;border:1px solid #bfd1f3!important;
+}
+/* نوار پیشرفت و بازخوردها */
+#content .progress,[id^="topicDetails"] .progress{
+  background:#d6e5fb!important;border:1px solid #c0d3f2!important;
+}
+#content .progress i,[id^="topicDetails"] .progress i{
+  background:linear-gradient(90deg,#9bb8f4,#5d78cf)!important;
+}
+#content #feedback,#content #physics-game-feedback{
+  background:#f7faff!important;color:#405675!important;border:1px solid #c8d8f2!important;
+}
+/* حذف رنگ تیره از کادرهای داخلی دارای استایل inline */
+#content [style*="background:#0"],#content [style*="background: #0"],
+#content [style*="background:#1"],#content [style*="background: #1"],
+#content [style*="background:linear-gradient(135deg,#3"],
+[id^="topicDetails"] [style*="background:#0"],
+[id^="topicDetails"] [style*="background:#1"]{
+  background:linear-gradient(145deg,#ffffff,#eaf2ff)!important;
+  color:#2d4164!important;border-color:#c5d7f3!important;
+}
+#physicsSettingsPage{background:rgba(222,237,255,.97)!important}
+</style>
+
 </body></html>
