@@ -1061,6 +1061,58 @@ input::placeholder{color:#8791a5!important}
 .tag,.stat{background:#edf0fa!important;color:#4d52bd!important}
 </style>
 
+
+<style id="final-account-ui-light-fix">
+/* هدر حساب: برچسب نام کاربری/مهمان و دکمه‌های پروفایل، تنظیمات و خروج */
+header.top .actions .stat,
+header.top .actions #userLabel,
+header.top .actions button,
+header.top .actions .btn{
+  background:#fff!important;
+  background-image:none!important;
+  color:#4d52bd!important;
+  border:1px solid #c8cfe0!important;
+  box-shadow:0 3px 12px rgba(48,57,77,.08)!important;
+  text-shadow:none!important;
+}
+header.top .actions button:hover{background:#eef1fb!important;color:#4149a8!important}
+header.top .actions #userLabel{border-radius:20px!important;padding:7px 12px!important}
+/* پنجره‌هایی که با کلیک روی پروفایل، تنظیمات و سایر گزینه‌ها باز می‌شوند */
+#content,.modal,.modal-content,.popup,.popup-content,.dialog,.dialog-content,
+#box,.box-content,.overlay .box,.topic-details,.topic-detail-inner,
+#physicsSettingsPage,#physicsSettingsPage .ps-card{
+  background:#f7f8fc!important;
+  background-image:none!important;
+  color:#30394d!important;
+  border-color:#cbd2df!important;
+  box-shadow:0 8px 24px rgba(48,57,77,.10)!important;
+}
+#content .rank,#content .switchline,#content .tag,
+#content input,#content select,#content textarea,
+#physicsSettingsPage .ps-id,#physicsSettingsPage .ps-switch,
+#physicsSettingsPage .ps-challenge,
+#physicsSettingsPage input,#physicsSettingsPage select{
+  background:#fff!important;color:#30394d!important;border-color:#cbd2df!important;
+}
+#content h2,#content h3,#physicsSettingsPage h2,#physicsSettingsPage h3{color:#4d52bd!important}
+#content p,#content label,#content .muted,#physicsSettingsPage p,
+#physicsSettingsPage label{color:#566176!important}
+#content .btn,#physicsSettingsPage .ps-row .btn,
+#content button:not(.option):not(.gold){
+  background:#fff!important;color:#4d52bd!important;border:1px solid #c8cfe0!important;
+  text-shadow:none!important;
+}
+#content .btn.gold,#physicsSettingsPage .btn.gold{
+  background:linear-gradient(135deg,#e4e9fb,#cfd8f5)!important;
+  color:#4149a8!important;border:1px solid #bdc8ed!important;
+}
+/* کارت و کادر حساب در پایین صفحه و محتوای بازشونده */
+#app .profile-card,#app .profile-panel,#app .account-card,
+#app .account-panel,.profile-card,.profile-panel,.account-card,.account-panel{
+  background:#f7f8fc!important;color:#30394d!important;border-color:#cbd2df!important;
+}
+</style>
+
 </body></html>');w.document.close();w.focus();w.print()};
  const oldFinish=window.finishQuiz;if(typeof oldFinish==='function')window.finishQuiz=function(){const d=today();state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d))state.studyDays.push(d);state.studyDays=state.studyDays.slice(-90);save();return oldFinish.apply(this,arguments)};
 })();
