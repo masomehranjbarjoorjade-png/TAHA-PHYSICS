@@ -1399,10 +1399,9 @@ footer{color:#b9a77f!important}
     const w=window.open('','_blank');if(!w){alert('برای چاپ، اجازهٔ بازشدن پنجره را فعال کن.');return;}
     w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی پایان دوره</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'
 <style id="physics-inline-lessons-and-galaxy-fix">
-#topics{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%!important}
-#topics>.topic-card{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
-#physics-expansion-section .physics-expansion-list{display:flex!important;flex-direction:column!important}
-#physics-expansion-section .physics-feature-card{width:100%!important}
+/* فقط کارت‌های دنیای پیشرفته عمودی و تمام‌عرض باشند؛ چیدمان هفت درس اصلی دست‌نخورده بماند */
+#physics-expansion-section .physics-expansion-list{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%!important}
+#physics-expansion-section .physics-feature-card{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
 .physics-galaxy-planets{display:flex!important;flex-direction:column!important;gap:13px!important}
 .physics-galaxy-planet{display:block!important;width:100%!important;box-sizing:border-box!important;padding:15px!important;border:1px solid #c6d7f2!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#edf4ff)!important}
 .physics-galaxy-detail,.physics-inline-lesson-detail{margin-top:12px;padding:14px;border:1px solid #c6d7f2;border-radius:12px;background:#f7faff;color:#344765}
@@ -1410,7 +1409,7 @@ footer{color:#b9a77f!important}
 .physics-inline-question{display:block;width:100%;text-align:right;margin:8px 0;padding:12px;border:1px solid #bfd0ef;border-radius:10px;background:#fff;color:#344765}
 .physics-inline-question:disabled{opacity:1}
 .physics-inline-feedback{padding:10px;border-radius:9px;background:#e8f0ff;color:#344765;margin-top:10px}
-@media(max-width:600px){#topics>.topic-card{padding:14px!important}.physics-galaxy-planet{padding:12px!important}}
+@media(max-width:600px){#physics-expansion-section .physics-feature-card{padding:14px!important}.physics-galaxy-planet{padding:12px!important}}
 </style>
 <script id="physics-inline-lesson-galaxy-fix">
 (function(){
