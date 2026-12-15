@@ -1397,7 +1397,105 @@ footer{color:#b9a77f!important}
   window.printPhysicsCertificate=function(){
     const c=$('pCertificatePaper');if(!c)return;
     const w=window.open('','_blank');if(!w){alert('برای چاپ، اجازهٔ بازشدن پنجره را فعال کن.');return;}
-    w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی پایان دوره</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'</body></html>');w.document.close();w.focus();w.print();
+    w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی پایان دوره</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'
+<style id="physics-inline-lessons-and-galaxy-fix">
+#topics{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%!important}
+#topics>.topic-card{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#physics-expansion-section .physics-expansion-list{display:flex!important;flex-direction:column!important}
+#physics-expansion-section .physics-feature-card{width:100%!important}
+.physics-galaxy-planets{display:flex!important;flex-direction:column!important;gap:13px!important}
+.physics-galaxy-planet{display:block!important;width:100%!important;box-sizing:border-box!important;padding:15px!important;border:1px solid #c6d7f2!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#edf4ff)!important}
+.physics-galaxy-detail,.physics-inline-lesson-detail{margin-top:12px;padding:14px;border:1px solid #c6d7f2;border-radius:12px;background:#f7faff;color:#344765}
+.physics-galaxy-detail .formula,.physics-inline-lesson-detail .formula{margin:10px 0;padding:12px;border-radius:10px;background:#e8f0ff;color:#294b9c;font-weight:700}
+.physics-inline-question{display:block;width:100%;text-align:right;margin:8px 0;padding:12px;border:1px solid #bfd0ef;border-radius:10px;background:#fff;color:#344765}
+.physics-inline-question:disabled{opacity:1}
+.physics-inline-feedback{padding:10px;border-radius:9px;background:#e8f0ff;color:#344765;margin-top:10px}
+@media(max-width:600px){#topics>.topic-card{padding:14px!important}.physics-galaxy-planet{padding:12px!important}}
+</style>
+<script id="physics-inline-lesson-galaxy-fix">
+(function(){
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const sessions={};
+ const heatExtra=[
+  {q:'دانش‌آموزی ۲۵۰ گرم آب را از ۲۰ به ۳۰ درجه می‌رساند. تغییر دما چند درجه است؟',a:['۵','۱۰','۲۰','۵۰'],c:1,e:'تغییر دما برابر دمای نهایی منهای دمای اولیه است: ۳۰−۲۰=۱۰ درجه.'},
+  {q:'دو جسم هم‌جرم با دماهای متفاوت در تماس‌اند. پس از مدتی و بدون دخالت بیرونی چه اتفاقی می‌افتد؟',a:['گرما از سرد به گرم می‌رود','دمای هر دو به تعادل نزدیک می‌شود','جرم جسم گرم کم می‌شود','هر دو حتماً به صفر درجه می‌رسند'],c:1,e:'گرما از جسم گرم‌تر به سردتر منتقل می‌شود تا تعادل گرمایی برقرار شود.'},
+  {q:'برای گرم کردن مقدار مساوی آب و روغن به اندازه دمای یکسان، کدام عامل در مقدار گرمای لازم اثر دارد؟',a:['فقط رنگ ظرف','گرمای ویژه ماده','فقط شکل ظرف','نام ماده'],c:1,e:'در رابطه تکمیلی Q=mcΔT، گرمای ویژه ماده مهم است.'},
+  {q:'قاشق فلزی و دسته چوبی آن در یک ظرف غذای داغ قرار دارند. کدام توضیح درست‌تر است؟',a:['چوب رساناتر است','فلز معمولاً گرما را بهتر هدایت می‌کند','گرما فقط در خلأ منتقل می‌شود','هر دو همیشه هم‌دما می‌مانند'],c:1,e:'فلزها معمولاً رسانای گرمایی بهتری از چوب هستند.'},
+  {q:'در یک مسیر، جسمی ۱۸۰ متر را در ۳۰ ثانیه طی می‌کند. تندی متوسط آن چقدر است؟',a:['۳ متر بر ثانیه','۶ متر بر ثانیه','۳۰ متر بر ثانیه','۱۵۰ متر بر ثانیه'],c:1,e:'تندی متوسط=مسافت÷زمان=۱۸۰÷۳۰=۶ متر بر ثانیه؛ این پرسش از فصل حرکت است.'},
+  {q:'طول یک میز ۱٫۲ متر است. این مقدار چند سانتی‌متر است؟',a:['۱۲','۱۲۰','۱۲۰۰','۰٫۱۲'],c:1,e:'هر متر ۱۰۰ سانتی‌متر است؛ پس ۱٫۲×۱۰۰=۱۲۰ سانتی‌متر.'},
+  {q:'توپی پس از برخورد با دیوار مسیرش عوض می‌شود. کدام مفهوم فصل قبل این تغییر را توضیح می‌دهد؟',a:['نیرو می‌تواند جهت حرکت را تغییر دهد','جرم ناپدید می‌شود','دما حتماً صفر می‌شود','نور تولید می‌شود'],c:0,e:'نیرو می‌تواند سرعت یا جهت حرکت جسم را تغییر دهد.'},
+  {q:'در یک چراغ روشن، انرژی الکتریکی به چه شکل‌هایی تبدیل می‌شود؟',a:['نور و گرما','جرم و حجم','فقط صوت','سرما و نیرو'],c:0,e:'این پرسش از فصل انرژی است؛ بخشی از انرژی الکتریکی به نور و بخشی به گرما تبدیل می‌شود.'}
+ ];
+ function makeQuestions(i,mixed){
+   if(mixed && i===4){
+     const old=topics.slice(0,5).flatMap((t,ti)=>(t.qs||[]).map(q=>({q:q[0],a:q[1],c:q[2],e:q[3],source:t.title})));
+     return heatExtra.concat(old).sort(()=>Math.random()-.5).slice(0,12);
+   }
+   return (topics[i].qs||[]).map(q=>({q:q[0],a:q[1],c:q[2],e:q[3],source:topics[i].title})).sort(()=>Math.random()-.5);
+ }
+ function heatFormula(){
+   return '<div class="formula"><b>فرمول تغییر دما:</b> ΔT = T₂ − T₁<br><small>دمای نهایی منهای دمای اولیه</small></div>'+
+   '<div class="formula"><b>رابطه تکمیلی گرمای دریافتی یا ازدست‌رفته:</b> Q = m × c × ΔT<br><small>Q: مقدار گرما، m: جرم، c: گرمای ویژه و ΔT: تغییر دما. این رابطه برای آشنایی بیشتر است.</small></div>'+
+   '<div class="formula"><b>جهت انتقال گرما:</b> از جسم گرم‌تر به جسم سردتر</div>';
+ }
+ function lessonHtml(i,targetId){
+   const t=topics[i],isHeat=i===4;
+   return '<div class="row"><h3>'+esc(t.icon+' '+t.title)+'</h3><button class="btn" onclick="closeInlinePhysicsLesson('+i+')">بستن</button></div>'+
+    '<p class="lesson">'+esc(t.body)+'</p>'+
+    (isHeat?heatFormula():'<div class="formula">'+esc(t.formula)+'</div>')+
+    '<h3>🧠 تمرین و پرسش‌ها</h3>'+
+    (isHeat?'<p>ابتدا فرمول‌ها را مرور کن؛ سپس پرسش‌های چالشی گرما و دما را حل کن. برای کامل‌تر شدن تمرین، سؤال‌هایی از فصل‌های قبلی (اندازه‌گیری، حرکت، نیرو و انرژی) هم می‌آیند؛ از فصل‌های بعدی سؤالی وارد نمی‌شود.</p>':'<p>پس از مرور درس‌نامه و فرمول، پرسش‌های همین فصل را پاسخ بده.</p>')+
+    '<button class="btn gold" onclick="startInlinePhysicsQuiz(\'inlineQuiz-'+i+'\','+i+','+(isHeat?'true':'false')+')">'+(isHeat?'شروع آزمون چالشی ترکیبی':'شروع پرسش‌های فصل')+'</button>'+
+    '<div id="inlineQuiz-'+i+'" class="physics-inline-quiz"></div>';
+ }
+ window.closeInlinePhysicsLesson=function(i){const d=$('topicDetails-'+i);if(d){d.innerHTML='';d.classList.add('hidden');}};
+ window.openTopic=function(i){
+   const t=topics[i],d=$('topicDetails-'+i);if(!t||!d)return;
+   document.querySelectorAll('#topics .topic-details').forEach(x=>{if(x!==d){x.innerHTML='';x.classList.add('hidden')}});
+   d.innerHTML=lessonHtml(i,'inlineQuiz-'+i);d.classList.remove('hidden');
+   d.scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
+ window.showPhysicsGalaxyMap=function(){
+   const target=document.querySelector('#physics-expansion-section .physics-feature-card .physics-feature-details');
+   if(!target)return;
+   target.innerHTML='<div class="row"><h3>🪐 نقشهٔ کهکشانی درس‌ها</h3></div><p>هر سیاره یک فصل است. روی دکمه همان سیاره بزن تا درس‌نامه، فرمول و سؤال‌ها دقیقاً زیر همان سیاره باز شوند.</p><div class="physics-galaxy-planets">'+topics.map((t,i)=>'<article class="physics-galaxy-planet"><div class="row"><h3>'+['🌍','🌕','🔴','🪐','🌡️','🔭','🔊'][i]+' فصل '+(i+1)+' · '+esc(t.title)+'</h3><span class="tag">'+((state.done||[]).includes(i)?'تکمیل‌شده':'در انتظار یادگیری')+'</span></div><p>'+esc(t.desc)+'</p><button class="btn gold" onclick="toggleGalaxyPlanet('+i+')">باز کردن همین فصل</button><div id="galaxyPlanetDetail-'+i+'" class="physics-galaxy-detail hidden"></div></article>').join('')+'</div>';
+   target.classList.remove('hidden');
+ };
+ window.toggleGalaxyPlanet=function(i){
+   const d=$('galaxyPlanetDetail-'+i);if(!d)return;
+   if(!d.classList.contains('hidden')){d.classList.add('hidden');d.innerHTML='';return;}
+   document.querySelectorAll('.physics-galaxy-detail').forEach(x=>{x.classList.add('hidden');x.innerHTML='';});
+   d.innerHTML=lessonHtml(i,'galaxyQuiz-'+i).replace('inlineQuiz-'+i,'galaxyQuiz-'+i);
+   d.classList.remove('hidden');d.scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
+ window.startInlinePhysicsQuiz=function(targetId,topicIndex,mixed){
+   const target=$(targetId);if(!target)return;
+   sessions[targetId]={items:makeQuestions(topicIndex,mixed),index:0,score:0,locked:false,topic:topicIndex};
+   render(targetId);
+ };
+ function render(targetId){
+   const target=$(targetId),s=sessions[targetId];if(!target||!s)return;
+   if(s.index>=s.items.length){
+     target.innerHTML='<div class="physics-inline-feedback"><h3>🏁 پایان تمرین</h3><p>پاسخ درست: '+s.score+' از '+s.items.length+'</p><button class="btn gold" onclick="startInlinePhysicsQuiz(\''+targetId+'\','+s.topic+','+(s.topic===4?'true':'false')+')">تمرین دوباره</button></div>';
+     return;
+   }
+   const q=s.items[s.index];
+   target.innerHTML='<div class="progress"><i style="width:'+Math.round(s.index/s.items.length*100)+'%"></i></div><p>سؤال '+(s.index+1)+' از '+s.items.length+(q.source?' · '+esc(q.source):'')+'</p><h3>'+esc(q.q)+'</h3>'+q.a.map((a,j)=>'<button class="physics-inline-question" onclick="answerInlinePhysics(\''+targetId+'\','+j+')">'+['الف','ب','ج','د'][j]+') '+esc(a)+'</button>').join('')+'<div id="'+targetId+'-feedback" class="physics-inline-feedback hidden"></div><button id="'+targetId+'-next" class="btn gold hidden" onclick="nextInlinePhysics(\''+targetId+'\')">سؤال بعدی</button>';
+ };
+ window.answerInlinePhysics=function(targetId,j){
+   const s=sessions[targetId];if(!s||s.locked)return;s.locked=true;
+   const q=s.items[s.index],ok=j===q.c;if(ok)s.score++;
+   const target=$(targetId);if(!target)return;
+   target.querySelectorAll('.physics-inline-question').forEach((b,k)=>{b.disabled=true;if(k===q.c)b.style.borderColor='#4b9b70';if(k===j&&!ok)b.style.borderColor='#c76b6b';});
+   const f=$(targetId+'-feedback');f.textContent=(ok?'آفرین! پاسخ درست بود. ':'پاسخ درست: '+q.a[q.c]+'. ')+(q.e||'');f.classList.remove('hidden');
+   $(targetId+'-next').classList.remove('hidden');
+ };
+ window.nextInlinePhysics=function(targetId){const s=sessions[targetId];if(!s)return;s.index++;s.locked=false;render(targetId);};
+})();
+</script>
+
+</body></html>');w.document.close();w.focus();w.print();
   };
 })();
 </script>
