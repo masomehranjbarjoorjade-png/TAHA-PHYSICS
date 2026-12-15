@@ -1439,9 +1439,9 @@ footer{color:#b9a77f!important}
    '<div class="formula"><b>رابطه تکمیلی گرمای دریافتی یا ازدست‌رفته:</b> Q = m × c × ΔT<br><small>Q: مقدار گرما، m: جرم، c: گرمای ویژه و ΔT: تغییر دما. این رابطه برای آشنایی بیشتر است.</small></div>'+
    '<div class="formula"><b>جهت انتقال گرما:</b> از جسم گرم‌تر به جسم سردتر</div>';
  }
- function lessonHtml(i,targetId){
+ function lessonHtml(i,targetId,containerId){
    const t=topics[i],isHeat=i===4;
-   return '<div class="row"><h3>'+esc(t.icon+' '+t.title)+'</h3><button class="btn" onclick="closeInlinePhysicsLesson('+i+')">بستن</button></div>'+
+   return '<div class="row"><h3>'+esc(t.icon+' '+t.title)+'</h3><button class="btn" onclick="closeInlinePhysicsContainer(\''+(containerId||('topicDetails-'+i))+'\')">بستن</button></div>'+
     '<p class="lesson">'+esc(t.body)+'</p>'+
     (isHeat?heatFormula():'<div class="formula">'+esc(t.formula)+'</div>')+
     '<h3>🧠 تمرین و پرسش‌ها</h3>'+
@@ -1449,7 +1449,7 @@ footer{color:#b9a77f!important}
     '<button class="btn gold" onclick="startInlinePhysicsQuiz(\'inlineQuiz-'+i+'\','+i+','+(isHeat?'true':'false')+')">'+(isHeat?'شروع آزمون چالشی ترکیبی':'شروع پرسش‌های فصل')+'</button>'+
     '<div id="inlineQuiz-'+i+'" class="physics-inline-quiz"></div>';
  }
- window.closeInlinePhysicsLesson=function(i){const d=$('topicDetails-'+i);if(d){d.innerHTML='';d.classList.add('hidden');}};
+ window.closeInlinePhysicsContainer=function(id){const d=$(id);if(d){d.innerHTML='';d.classList.add('hidden');}};window.closeInlinePhysicsLesson=function(i){window.closeInlinePhysicsContainer('topicDetails-'+i);};
  window.openTopic=function(i){
    const t=topics[i],d=$('topicDetails-'+i);if(!t||!d)return;
    document.querySelectorAll('#topics .topic-details').forEach(x=>{if(x!==d){x.innerHTML='';x.classList.add('hidden')}});
@@ -1466,7 +1466,7 @@ footer{color:#b9a77f!important}
    const d=$('galaxyPlanetDetail-'+i);if(!d)return;
    if(!d.classList.contains('hidden')){d.classList.add('hidden');d.innerHTML='';return;}
    document.querySelectorAll('.physics-galaxy-detail').forEach(x=>{x.classList.add('hidden');x.innerHTML='';});
-   d.innerHTML=lessonHtml(i,'galaxyQuiz-'+i).replace('inlineQuiz-'+i,'galaxyQuiz-'+i);
+   d.innerHTML=lessonHtml(i,'galaxyQuiz-'+i,'galaxyPlanetDetail-'+i);
    d.classList.remove('hidden');d.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
  window.startInlinePhysicsQuiz=function(targetId,topicIndex,mixed){
