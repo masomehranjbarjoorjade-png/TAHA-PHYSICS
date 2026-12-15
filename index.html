@@ -1446,8 +1446,8 @@ footer{color:#b9a77f!important}
     (isHeat?heatFormula():'<div class="formula">'+esc(t.formula)+'</div>')+
     '<h3>🧠 تمرین و پرسش‌ها</h3>'+
     (isHeat?'<p>ابتدا فرمول‌ها را مرور کن؛ سپس پرسش‌های چالشی گرما و دما را حل کن. برای کامل‌تر شدن تمرین، سؤال‌هایی از فصل‌های قبلی (اندازه‌گیری، حرکت، نیرو و انرژی) هم می‌آیند؛ از فصل‌های بعدی سؤالی وارد نمی‌شود.</p>':'<p>پس از مرور درس‌نامه و فرمول، پرسش‌های همین فصل را پاسخ بده.</p>')+
-    '<button class="btn gold" onclick="startInlinePhysicsQuiz(\'inlineQuiz-'+i+'\','+i+','+(isHeat?'true':'false')+')">'+(isHeat?'شروع آزمون چالشی ترکیبی':'شروع پرسش‌های فصل')+'</button>'+
-    '<div id="inlineQuiz-'+i+'" class="physics-inline-quiz"></div>';
+    '<button class="btn gold" onclick="startInlinePhysicsQuiz(\''+targetId+'\','+i+','+(isHeat?'true':'false')+')">'+(isHeat?'شروع آزمون چالشی ترکیبی':'شروع پرسش‌های فصل')+'</button>'+
+    '<div id="'+targetId+'" class="physics-inline-quiz"></div>';
  }
  window.closeInlinePhysicsContainer=function(id){const d=$(id);if(d){d.innerHTML='';d.classList.add('hidden');}};window.closeInlinePhysicsLesson=function(i){window.closeInlinePhysicsContainer('topicDetails-'+i);};
  window.openTopic=function(i){
