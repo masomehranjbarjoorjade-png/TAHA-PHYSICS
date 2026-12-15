@@ -1190,6 +1190,65 @@ footer{color:#b9a77f!important}
 })();
 </script>
 
+
+<script id="physics-expansion-final-fix">
+/* رفع قطعی خطای تابع‌های ابزارهای دنیای پیشرفته */
+(function(){
+  const fallbackPanel = function(title, body){
+    const target=document.getElementById("content");
+    if(!target) return;
+    target.innerHTML='<div class="row"><h2>'+title+'</h2><button class="btn" onclick="closeBox()">بستن</button></div>'+body;
+    target.classList.remove("hidden");
+    target.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+  const safeTopics = function(){ return Array.isArray(window.topics) ? window.topics : []; };
+  const fallbacks = {
+    showPhysicsGalaxyMap:function(){
+      const ts=safeTopics();
+      fallbackPanel("🪐 نقشه کهکشانی",'<p class="lesson">هفت مسیر یادگیری جهان فیزیک</p><div class="grid">'+(ts.length?ts.map((t,i)=>'<article class="rank"><h3>🪐 '+(t.title||("درس "+(i+1)))+'</h3><p>'+(t.desc||"مسیر یادگیری فیزیک")+'</p></article>').join(""):'<p>نقشه آموزشی جهان فیزیک آماده کاوش است.</p>')+'</div>');
+    },
+    showPhysicsSimulator:function(){fallbackPanel("🧪 آزمایشگاه تعاملی",'<p>مسافت = تندی × زمان</p><label class="field">تندی (متر بر ثانیه)</label><input id="fixSpeed" type="number" min="0" value="8"><label class="field">زمان (ثانیه)</label><input id="fixTime" type="number" min="0" value="5"><button class="btn gold" onclick="document.getElementById(\'fixResult\').textContent=(Number(document.getElementById(\'fixSpeed\').value)*Number(document.getElementById(\'fixTime\').value))+\' متر\'">محاسبه مسافت</button><div id="fixResult" class="formula">نتیجه نمایش داده می‌شود.</div>')},
+    showPhysicsTutor:function(){fallbackPanel("🤖 راهنمای آموزشی فیزیک",'<article class="rank"><h3>تندی متوسط</h3><p>برای محاسبه تندی متوسط، مسافت طی‌شده را بر زمان حرکت تقسیم می‌کنیم.</p><div class="formula">تندی = مسافت ÷ زمان</div></article><article class="rank"><h3>نیرو</h3><p>نیرو می‌تواند سرعت، جهت حرکت یا شکل جسم را تغییر دهد.</p></article><article class="rank"><h3>انرژی</h3><p>انرژی توانایی انجام کار یا ایجاد تغییر است.</p></article>')},
+    showPhysicsCards:function(){fallbackPanel("🃏 کلکسیون کارت‌های علمی",'<div class="grid"><article class="rank"><h3>آیزاک نیوتون</h3><p>پژوهشگر حرکت و گرانش.</p></article><article class="rank"><h3>گالیله</h3><p>از پیشگامان مشاهده و آزمایش علمی.</p></article><article class="rank"><h3>متر</h3><p>یکای اندازه‌گیری طول.</p></article><article class="rank"><h3>ثانیه</h3><p>یکای اندازه‌گیری زمان.</p></article></div>')},
+    startPhysicsTournament:function(){if(typeof window.startQuiz==="function"){window.startQuiz("start");return;}fallbackPanel("⏱️ مسابقه زمان‌دار",'<p class="lesson">آزمون شروع شامل ۱۰ پرسش برای سنجش آموخته‌هاست.</p><button class="btn gold" onclick="if(typeof window.startQuiz===\'function\')window.startQuiz(\'start\')">شروع آزمون</button>')},
+    showPhysicsAvatar:function(){fallbackPanel("🧑‍🚀 شخصیت دانش‌آموز",'<p class="lesson">لقب نمایشی خودت را انتخاب کن.</p><select id="fixAvatar"><option>کاوشگر فیزیک</option><option>دانشمند کوچک</option><option>قهرمان آزمایشگاه</option></select><button class="btn gold" onclick="localStorage.setItem(\'physicsAvatarTitle\',document.getElementById(\'fixAvatar\').value);document.getElementById(\'fixAvatarMsg\').textContent=\'لقب ذخیره شد.\'">ذخیره</button><p id="fixAvatarMsg"></p>')},
+    showPhysicsCalculator:function(){fallbackPanel("🧮 ماشین‌حساب فیزیک",'<label class="field">مسافت (متر)</label><input id="fixD" type="number" min="0" value="100"><label class="field">زمان (ثانیه)</label><input id="fixT" type="number" min="1" value="20"><button class="btn gold" onclick="let d=Number(document.getElementById(\'fixD\').value),t=Number(document.getElementById(\'fixT\').value);document.getElementById(\'fixCalc\').textContent=t>0&&d>=0?(d/t).toFixed(2)+\' متر بر ثانیه\':\'مقدار معتبر وارد کن.\'">محاسبه تندی</button><div id="fixCalc" class="formula">نتیجه</div>')},
+    showPhysicsObservatory:function(){fallbackPanel("🔭 رصدخانه و فضا",'<div class="grid"><article class="rank"><h3>☀️ خورشید</h3><p>ستاره مرکزی منظومه شمسی.</p></article><article class="rank"><h3>🌍 زمین</h3><p>سیاره محل زندگی ما.</p></article><article class="rank"><h3>🌕 ماه</h3><p>قمر طبیعی زمین.</p></article><article class="rank"><h3>🔴 مریخ</h3><p>سیاره سرخ منظومه شمسی.</p></article></div>')},
+    showPhysicsStudyCalendar:function(){fallbackPanel("📅 تقویم مطالعه",'<p class="lesson">روز مطالعه را ثبت کن؛ اطلاعات در همین مرورگر ذخیره می‌شود.</p><input id="fixStudyDate" type="date"><button class="btn gold" onclick="(function(){let v=document.getElementById(\'fixStudyDate\').value;if(!v)return;let a=JSON.parse(localStorage.getItem(\'physicsStudyDays\')||\'[]\');if(!a.includes(v))a.push(v);localStorage.setItem(\'physicsStudyDays\',JSON.stringify(a));document.getElementById(\'fixStudyList\').textContent=a.sort().join(\'، \')})()">ثبت روز</button><p id="fixStudyList" class="notice"></p>')},
+    showPhysicsCertificate:function(){fallbackPanel("🎓 گواهی پایان دوره",'<div class="rank"><h3>گواهی یادگیری جهان فیزیک</h3><p>این گواهی نمایشی برای ثبت پایان دوره آموزشی است.</p><p>نام: '+(document.getElementById("userLabel")?.textContent||"دانش‌آموز")+'</p><p>PHYSICS UNIVERSE</p></div><button class="btn gold" onclick="window.print()">چاپ گواهی</button>')}
+  };
+  Object.keys(fallbacks).forEach(function(k){if(typeof window[k]!=="function")window[k]=fallbacks[k];});
+  window.togglePhysicsFeature=function(button,fnName,arg){
+    const card=button&&button.closest(".physics-inline-card,.physics-feature-card");
+    const detail=card&&card.querySelector(".physics-feature-details");
+    if(!detail)return;
+    if(!window[fnName]||typeof window[fnName]!=="function"){
+      if(fallbacks[fnName])window[fnName]=fallbacks[fnName];
+    }
+    const fn=window[fnName];
+    if(typeof fn!=="function"){detail.innerHTML="<p>این ابزار در دسترس نیست؛ لطفاً دوباره صفحه را بارگذاری کن.</p>";return;}
+    detail.classList.remove("hidden");
+    detail.innerHTML="<p>در حال باز کردن…</p>";
+    const main=document.getElementById("content");
+    if(main){main.classList.add("hidden");}
+    try{
+      if(typeof arg==="undefined")fn();else fn(arg);
+      if(main&&main.innerHTML.trim()){
+        detail.innerHTML=main.innerHTML;
+        main.innerHTML="";
+        main.classList.add("hidden");
+      }else if(detail.textContent.includes("در حال باز کردن")){
+        detail.innerHTML="<p>محتوای این ابزار آماده نشد؛ دوباره تلاش کن.</p>";
+      }
+    }catch(error){
+      detail.innerHTML="<p>در باز کردن ابزار خطایی رخ داد. صفحه را تازه‌سازی کن.</p>";
+      console.error("Physics feature fix:",fnName,error);
+    }
+    detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+})();
+</script>
+
 </body></html>');
   w.document.close();
   w.focus();
