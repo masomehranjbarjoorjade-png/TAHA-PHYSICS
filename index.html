@@ -1249,6 +1249,159 @@ footer{color:#b9a77f!important}
 })();
 </script>
 
+
+<script id="physics-universe-functional-subsections-v3">
+(function(){
+  let activeDetail=null, activeButton=null, sessionTimer=null;
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const topicList=()=>Array.isArray(topics)?topics:[];
+  const doneList=()=>Array.isArray(state.done)?state.done:[];
+  const showInCard=(html)=>{if(activeDetail){activeDetail.innerHTML=html;activeDetail.classList.remove('hidden');activeDetail.scrollIntoView({behavior:'smooth',block:'nearest'});}else if(typeof window.openBox==='function'){window.openBox(html);}};
+  const closeCard=()=>{if(activeDetail){activeDetail.innerHTML='';activeDetail.classList.add('hidden');if(activeButton)activeButton.setAttribute('aria-expanded','false');activeDetail=null;activeButton=null;}};
+  window.closePhysicsFeature=closeCard;
+  window.togglePhysicsFeature=function(button,fnName,arg){
+    const card=button&&button.closest('.physics-inline-card,.physics-feature-card');
+    const detail=card&&card.querySelector('.physics-feature-details');if(!detail)return;
+    if(activeDetail===detail&&!detail.classList.contains('hidden')){closeCard();return;}
+    closeCard();activeDetail=detail;activeButton=button;button.setAttribute('aria-expanded','true');detail.classList.remove('hidden');detail.innerHTML='<p class="notice">در حال باز کردن بخش…</p>';
+    try{
+      const fn=window[fnName];
+      if(typeof fn!=='function'){detail.innerHTML='<p class="notice">این ابزار هنوز بارگذاری نشده است. صفحه را یک‌بار تازه‌سازی کن.</p>';return;}
+      fn.apply(window,typeof arg==='undefined'?[]:[arg]);
+      if(detail.textContent.includes('در حال باز کردن بخش…'))detail.innerHTML='<p class="notice">محتوای این ابزار آماده نشد. دوباره تلاش کن.</p>';
+    }catch(e){detail.innerHTML='<p class="notice">در باز کردن ابزار خطایی رخ داد.</p>';console.error('Physics tool:',fnName,e);}
+    detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  window.openBox=function(html){
+    if(activeDetail){activeDetail.innerHTML=html;activeDetail.classList.remove('hidden');activeDetail.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+    const target=$('content');if(target){target.innerHTML=html;target.classList.remove('hidden');target.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  };
+  window.closeBox=function(){if(activeDetail){closeCard();return;}const target=$('content');if(target)target.classList.add('hidden');};
+  window.showPhysicsGalaxyMap=function(){
+    const ts=topicList(),progress=state.adventureProgress||[];
+    showInCard('<div class="row"><h3>🪐 نقشهٔ سفر کهکشانی</h3><button class="btn" onclick="closeBox()">بستن</button></div><p class="lesson">هر درس یک سیاره است. برای سفر به سیاره، وارد درس شو و مراحل ماجراجویی آن را کامل کن.</p><div class="grid">'+ts.map((t,i)=>'<article class="rank"><div class="icon">'+['🌍','🌕','🔴','🪐','☀️','🌌','🔵'][i%7]+'</div><h3>'+esc(t.title)+'</h3><p>'+esc(t.desc||'مسیر آموزشی')+'</p><p>پیشرفت ماجراجویی: '+(progress[i]||0)+' از ۱۵ مرحله</p><div class="progress"><i style="width:'+Math.min(100,(progress[i]||0)/15*100)+'%"></i></div><button class="btn gold" onclick="closeBox();showTopicAdventure('+i+')">🚀 سفر به این سیاره</button></article>').join('')+'</div>');
+  };
+  window.showPhysicsSimulator=function(){
+    showInCard('<div class="row"><h3>🧪 آزمایشگاه تعاملی حرکت</h3><button class="btn" onclick="closeBox()">بستن</button></div><p class="lesson">با تغییر تندی و زمان، مسافت را زنده محاسبه کن.</p><label class="field">تندی (متر بر ثانیه)</label><input id="pSimV" type="range" min="0" max="50" value="8" oninput="updatePhysicsSimulator()"><p>تندی: <b id="pSimVText">۸</b></p><label class="field">زمان (ثانیه)</label><input id="pSimT" type="range" min="0" max="60" value="5" oninput="updatePhysicsSimulator()"><p>زمان: <b id="pSimTText">۵</b></p><div class="formula">مسافت = تندی × زمان</div><div class="rank"><h3>نتیجه</h3><div class="formula" id="pSimResult">۴۰ متر</div><div class="progress"><i id="pSimBar" style="width:13%"></i></div></div>');
+    window.updatePhysicsSimulator();
+  };
+  window.updatePhysicsSimulator=function(){const v=$('pSimV'),t=$('pSimT');if(!v||!t)return;const d=Number(v.value)*Number(t.value);$('pSimVText').textContent=v.value;$('pSimTText').textContent=t.value;$('pSimResult').textContent=d+' متر';$('pSimBar').style.width=Math.min(100,d/30)+'%';};
+  window.showPhysicsTutor=function(){
+    const ts=topicList();
+    showInCard('<div class="row"><h3>🤖 راهنمای هوشمند درس</h3><button class="btn" onclick="closeBox()">بستن</button></div><p class="notice">راهنمای آموزشی آفلاین است و بر اساس درس‌نامه‌های همین سایت پاسخ می‌دهد.</p><label class="field">درس موردنظر</label><select id="pTutorSelect">'+ts.map((t,i)=>'<option value="'+i+'">'+esc(t.title)+'</option>').join('')+'</select><button class="btn gold" onclick="explainPhysicsTopic()">نمایش راهنما</button><div id="pTutorAnswer" class="rank">یک درس انتخاب کن.</div>');
+  };
+  window.explainPhysicsTopic=function(){const t=topicList()[Number($('pTutorSelect').value)];if(!t)return;$('pTutorAnswer').innerHTML='<h3>'+esc(t.icon+' '+t.title)+'</h3><p class="lesson">'+esc(t.body)+'</p><div class="formula">'+esc(t.formula)+'</div><p>برای یادگیری بهتر، درس‌نامه را بخوان و نمونه‌سؤال‌های همین درس را حل کن.</p>';};
+  window.showPhysicsCards=function(){
+    const ts=topicList(),done=doneList();
+    const cards=[['🧑‍🔬','دانشمند کنجکاو','با گرفتن اولین امتیاز',state.xp>0],['📚','شروع یادگیری','با تکمیل اولین درس',done.length>=1],['🪐','جهان‌گرد علمی','با تکمیل سه درس',done.length>=3],['🏅','استاد هفت درس','با تکمیل همه درس‌ها',done.length>=7],['⏱️','قهرمان مسابقه','با پایان مسابقه زمان‌دار',(state.tournaments||0)>0],...ts.map((t,i)=>[['🔭','🧲','⚡','🌡️','📏','🔊','🌈'][i%7],t.title,'با تکمیل این درس',done.includes(i)])];
+    showInCard('<div class="row"><h3>🃏 کلکسیون کارت‌های علمی</h3><button class="btn" onclick="closeBox()">بستن</button></div><p>کارت‌ها با پیشرفت واقعی در حساب دانش‌آموز باز می‌شوند.</p><div class="grid">'+cards.map(c=>'<article class="rank" style="text-align:center"><div style="font-size:38px">'+c[0]+'</div><h3>'+esc(c[1])+'</h3><p>'+esc(c[2])+'</p><span class="tag">'+(c[3]?'✅ باز شده':'🔒 هنوز قفل است')+'</span></article>').join('')+'</div>');
+  };
+  let tournament=null,tournamentTimer=null;
+  function tournamentRender(){
+    if(!tournament)return;
+    if(tournament.index>=tournament.items.length){tournamentFinish();return;}
+    const q=tournament.items[tournament.index];
+    showInCard('<div class="row"><h3>⏱️ مسابقه زمان‌دار</h3><span class="tag">زمان: <b id="pTourTime">'+tournament.seconds+'</b> ثانیه</span></div><div class="progress"><i style="width:'+tournament.index*10+'%"></i></div><p>سؤال '+(tournament.index+1)+' از ۱۰</p><h3>'+esc(q.q)+'</h3>'+q.a.map((x,i)=>'<button class="option" onclick="answerPhysicsTournament('+i+')">'+esc(x)+'</button>').join('')+'<p id="pTourFeedback" class="notice"></p>');
+  }
+  function tournamentFinish(){
+    if(tournamentTimer)clearInterval(tournamentTimer);if(!tournament)return;
+    const score=tournament.score,points=score*5;
+    state.xp=(state.xp||0)+points;state.coins=(state.coins||0)+Math.floor(points/2);state.tournaments=(state.tournaments||0)+1;
+    save();tournament=null;
+    showInCard('<div class="game-result"><h3>🏁 نتیجهٔ مسابقه</h3><p>پاسخ درست: '+score+' از ۱۰</p><p>امتیاز دریافتی: '+points+' ⭐</p><button class="btn gold" onclick="startPhysicsTournament()">مسابقهٔ دوباره</button><button class="btn" onclick="closeBox()">بستن</button></div>');
+  }
+  window.startPhysicsTournament=function(){
+    const pool=topicList().flatMap((t,ti)=>(t.qs||[]).map(q=>({q:q[0],a:q[1],c:q[2],topic:ti})));
+    if(pool.length<10){showInCard('<p>سؤال کافی برای مسابقه وجود ندارد.</p>');return;}
+    tournament={items:pool.sort(()=>Math.random()-.5).slice(0,10),index:0,score:0,seconds:90,locked:false};
+    if(tournamentTimer)clearInterval(tournamentTimer);tournamentRender();
+    tournamentTimer=setInterval(()=>{if(!tournament)return;tournament.seconds--;const el=$('pTourTime');if(el)el.textContent=tournament.seconds;if(tournament.seconds<=0)tournamentFinish();},1000);
+  };
+  window.answerPhysicsTournament=function(i){
+    if(!tournament||tournament.locked)return;tournament.locked=true;
+    const q=tournament.items[tournament.index],ok=i===q.c;if(ok)tournament.score++;
+    const out=$('pTourFeedback');if(out)out.textContent=ok?'آفرین! پاسخ درست بود.':'پاسخ درست: '+q.a[q.c];
+    document.querySelectorAll('.physics-feature-details .option').forEach(b=>b.disabled=true);
+    setTimeout(()=>{if(!tournament)return;tournament.index++;tournament.locked=false;tournamentRender();},650);
+  };
+  const avatars=['🧑‍🚀','👩‍🔬','🧑‍🔬','🧑‍🏫','🦊','🐼','🤖','🦉'];
+  window.showPhysicsAvatar=function(){
+    const selected=state.avatar||avatars[0];
+    showInCard('<div class="row"><h3>🧑‍🚀 شخصیت دانش‌آموز</h3><button class="btn" onclick="closeBox()">بستن</button></div><div class="rank" style="text-align:center"><div id="pAvatarPreview" style="font-size:64px">'+selected+'</div><b>'+esc(profile||'دانش‌آموز')+'</b></div><p>آواتار را انتخاب کن:</p><div class="grid">'+avatars.map(a=>'<button class="option" style="font-size:28px" onclick="previewPhysicsAvatar(\\''+a+'\\')">'+a+'</button>').join('')+'</div><label class="field">لقب</label><select id="pAvatarTitle"><option>کاوشگر فیزیک</option><option>دانش‌پژوه</option><option>قهرمان آزمایشگاه</option><option>فضانورد کوچک</option><option>استاد فرمول‌ها</option></select><button class="btn gold" onclick="savePhysicsAvatar()">ذخیره شخصیت</button><p id="pAvatarMessage" class="notice"></p>');
+    if(state.avatarTitle)$('pAvatarTitle').value=state.avatarTitle;
+  };
+  window.previewPhysicsAvatar=function(a){state.avatarDraft=a;if($('pAvatarPreview'))$('pAvatarPreview').textContent=a;};
+  window.savePhysicsAvatar=function(){state.avatar=state.avatarDraft||state.avatar||avatars[0];state.avatarTitle=$('pAvatarTitle').value;delete state.avatarDraft;save();$('pAvatarMessage').textContent='شخصیت ذخیره شد.';};
+  const formulaDefs={
+    speed:{name:'تندی متوسط',formula:'v = s ÷ t',fields:[['s','مسافت','متر'],['t','زمان','ثانیه']],calc:(x)=>x.s/x.t,unit:'متر بر ثانیه',zero:1},
+    distance:{name:'مسافت',formula:'s = v × t',fields:[['v','تندی','متر بر ثانیه'],['t','زمان','ثانیه']],calc:x=>x.v*x.t,unit:'متر'},
+    time:{name:'زمان',formula:'t = s ÷ v',fields:[['s','مسافت','متر'],['v','تندی','متر بر ثانیه']],calc:x=>x.s/x.v,unit:'ثانیه',zero:1},
+    density:{name:'چگالی',formula:'ρ = m ÷ V',fields:[['m','جرم','کیلوگرم'],['V','حجم','متر مکعب']],calc:x=>x.m/x.V,unit:'کیلوگرم بر متر مکعب',zero:1},
+    force:{name:'نیروی خالص',formula:'F = m × a',fields:[['m','جرم','کیلوگرم'],['a','شتاب','متر بر مجذور ثانیه']],calc:x=>x.m*x.a,unit:'نیوتون'},
+    weight:{name:'وزن تقریبی روی زمین',formula:'W = m × g  (g ≈ 9.8)',fields:[['m','جرم','کیلوگرم']],calc:x=>x.m*9.8,unit:'نیوتون'},
+    work:{name:'کار مکانیکی در راستای نیرو',formula:'W = F × d',fields:[['F','نیرو','نیوتون'],['d','جابه‌جایی','متر']],calc:x=>x.F*x.d,unit:'ژول'},
+    power:{name:'توان متوسط',formula:'P = W ÷ t',fields:[['W','کار','ژول'],['t','زمان','ثانیه']],calc:x=>x.W/x.t,unit:'وات',zero:1}
+  };
+  window.showPhysicsCalculator=function(){
+    showInCard('<div class="row"><h3>🧮 ماشین‌حساب فرمول‌های فیزیک</h3><button class="btn" onclick="closeBox()">بستن</button></div><p class="lesson">فرمول را انتخاب کن، مقدار هر نماد را وارد کن و محاسبه را بزن.</p><label class="field">انتخاب فرمول</label><select id="pFormula" onchange="renderPhysicsFormula()">'+Object.keys(formulaDefs).map(k=>'<option value="'+k+'">'+formulaDefs[k].name+'</option>').join('')+'</select><div id="pFormulaArea"></div>');
+    window.renderPhysicsFormula();
+  };
+  window.renderPhysicsFormula=function(){
+    const k=$('pFormula').value,d=formulaDefs[k];
+    $('pFormulaArea').innerHTML='<div class="formula">'+d.formula+'</div>'+d.fields.map(f=>'<label class="field">'+f[1]+' ('+f[2]+')</label><input id="pVal_'+f[0]+'" type="number" step="any" placeholder="مقدار '+f[0]+' را وارد کن">').join('')+'<button class="btn gold" onclick="calculatePhysicsFormula()">محاسبه</button><div id="pFormulaResult" class="rank" aria-live="polite">نتیجه اینجا نمایش داده می‌شود.</div>';
+  };
+  window.calculatePhysicsFormula=function(){
+    const d=formulaDefs[$('pFormula').value],x={};
+    for(const f of d.fields){const el=$('pVal_'+f[0]);if(!el||el.value.trim()===''){$('pFormulaResult').textContent='لطفاً همه مقدارها را وارد کن.';return;}x[f[0]]=Number(el.value);if(!Number.isFinite(x[f[0]])||x[f[0]]<0){$('pFormulaResult').textContent='فقط عدد معتبر و صفر یا مثبت وارد کن.';return;}}
+    if(d.zero&&x[d.fields[d.zero][0]]===0){$('pFormulaResult').textContent='مقدار مخرج نمی‌تواند صفر باشد.';return;}
+    const ans=d.calc(x);$('pFormulaResult').innerHTML='<b>نتیجه: '+Number(ans.toFixed(5))+' '+d.unit+'</b><p class="muted">فرمول استفاده‌شده: '+d.formula+'</p>';
+  };
+  const astronomy=[
+    ['☀️','خورشید','ستارهٔ مرکز منظومهٔ شمسی است و نور و گرمای زمین را تأمین می‌کند.','دمای سطحی حدود ۵۵۰۰ درجهٔ سلسیوس'],
+    ['☿️','عطارد','نزدیک‌ترین سیاره به خورشید و کوچک‌ترین سیارهٔ منظومهٔ شمسی است.','سال عطارد حدود ۸۸ روز زمینی است.'],
+    ['♀️','زهره','جو بسیار ضخیم دارد و دمای سطح آن بسیار بالاست.','زهره قمر طبیعی ندارد.'],
+    ['🌍','زمین','تنها سیارهٔ شناخته‌شده با حیات است و یک قمر طبیعی دارد.','حدود ۷۱ درصد سطح زمین با آب پوشیده شده است.'],
+    ['🔴','مریخ','به‌دلیل رنگ سرخ خاکش سیارهٔ سرخ نامیده می‌شود.','دو قمر کوچک به نام فوبوس و دیموس دارد.'],
+    ['🟠','مشتری','بزرگ‌ترین سیارهٔ منظومهٔ شمسی است.','لکهٔ سرخ بزرگ آن توفانی عظیم است.'],
+    ['🪐','زحل','به حلقه‌های گسترده و درخشانش مشهور است.','چگالی متوسط زحل از آب کمتر است.'],
+    ['🔵','اورانوس','غول یخی است و محور چرخشش بسیار کج است.','رنگ آبی‌ـ‌سبز آن به وجود متان در جو مربوط است.'],
+    ['🔷','نپتون','دورترین سیارهٔ منظومهٔ شمسی از خورشید است.','بادهای بسیار پرسرعتی در جو آن می‌وزند.'],
+    ['🌕','ماه','قمر طبیعی زمین است و نور خورشید را بازتاب می‌دهد.','چرخهٔ فازهای ماه حدود ۲۹٫۵ روز طول می‌کشد.']
+  ];
+  window.showPhysicsObservatory=function(){
+    showInCard('<div class="row"><h3>🔭 رصدخانه و فضا</h3><button class="btn" onclick="closeBox()">بستن</button></div><p class="lesson">یک جرم آسمانی را انتخاب کن تا شناسنامه و اطلاعات علمی آن را ببینی.</p><div class="grid">'+astronomy.map((b,i)=>'<button class="rank" onclick="showAstronomyFact('+i+')"><div style="font-size:32px">'+b[0]+'</div><b>'+b[1]+'</b></button>').join('')+'</div><div id="pAstroFact" class="rank">برای شروع یکی از جرم‌های آسمانی را انتخاب کن.</div>');
+  };
+  window.showAstronomyFact=function(i){const b=astronomy[i];if(!$('pAstroFact'))return;$('pAstroFact').innerHTML='<h3>'+b[0]+' '+b[1]+'</h3><p>'+b[2]+'</p><p class="formula">'+b[3]+'</p>';};
+  function recordTime(){
+    if(!profile||document.visibilityState==='hidden')return;
+    state.studySecondsByDay=state.studySecondsByDay||{};
+    const d=dayKey();state.studySecondsByDay[d]=(state.studySecondsByDay[d]||0)+15;
+    state.studyDays=state.studyDays||[];if(!state.studyDays.includes(d))state.studyDays.push(d);
+    save();
+  }
+  if(!sessionTimer)sessionTimer=setInterval(recordTime,15000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&profile)recordTime();});
+  window.showPhysicsStudyCalendar=function(){
+    state.studySecondsByDay=state.studySecondsByDay||{};state.studyDays=state.studyDays||[];
+    const d=dayKey(),seconds=state.studySecondsByDay[d]||0;
+    const fmt=n=>Math.floor(n/3600)+' ساعت و '+Math.floor(n%3600/60)+' دقیقه';
+    const days=Object.keys(state.studySecondsByDay).sort().reverse();
+    showInCard('<div class="row"><h3>📅 تقویم مطالعه و زمان حضور</h3><button class="btn" onclick="closeBox()">بستن</button></div><div class="rank"><h3>⏱️ زمان ثبت‌شدهٔ امروز</h3><div class="formula" id="pTodayTime">'+fmt(seconds)+'</div><p class="muted">زمان فقط وقتی حساب می‌شود که وارد حساب باشی و این صفحه در مرورگر باز و فعال باشد؛ زمان تقریبی است.</p></div><h3>گزارش روزهای گذشته</h3><div class="grid">'+(days.length?days.map(k=>'<article class="rank"><b>'+k+'</b><p>'+fmt(state.studySecondsByDay[k]||0)+'</p></article>').join(''):'<p>هنوز زمانی ثبت نشده است.</p>')+'</div>');
+  };
+  window.showPhysicsCertificate=function(){
+    const ts=topicList(),done=doneList(),count=ts.filter((t,i)=>done.includes(i)).length,ready=ts.length>0&&count===ts.length;
+    showInCard('<div class="row"><h3>🎓 گواهی پایان دوره</h3><button class="btn" onclick="closeBox()">بستن</button></div><div class="rank"><h3>پیشرفت کلی دوره</h3><p>'+count+' درس از '+ts.length+' درس تکمیل شده است.</p><div class="progress"><i style="width:'+(ts.length?count/ts.length*100:0)+'%"></i></div><p>'+(ready?'🎉 همهٔ درس‌ها تکمیل شده‌اند!':'برای دریافت گواهی باید تمام درس‌ها را تکمیل کنی.')+'</p></div><h3>وضعیت تک‌تک درس‌ها</h3><div class="grid">'+ts.map((t,i)=>'<article class="rank"><h3>'+(i+1)+'. '+esc(t.title)+'</h3><p>'+(done.includes(i)?'✅ تکمیل شده':'⬜ تکمیل نشده')+'</p>'+(done.includes(i)?'':'<button class="btn gold" onclick="closeBox();openTopic('+i+')">رفتن به درس</button>')+'</article>').join('')+'</div>'+(ready?'<div id="pCertificatePaper" class="rank" style="background:#fff8df!important;color:#252525!important;text-align:center;padding:25px;border:6px double #b98a2d"><div style="font-size:40px">⚛️</div><h2>گواهی پایان دورهٔ فیزیک</h2><p>این گواهی به پاس تکمیل همهٔ درس‌های دورهٔ جهان فیزیک تقدیم می‌شود به:</p><h2>'+esc(profile||'دانش‌آموز')+'</h2><p>PHYSICS UNIVERSE</p><p>تاریخ: '+dayKey()+'</p></div><button class="btn gold" onclick="printPhysicsCertificate()">🖨️ چاپ یا ذخیرهٔ گواهی</button>':'<p class="notice">وقتی همهٔ درس‌ها تکمیل شوند، گواهی در همین بخش نمایش داده می‌شود.</p>'));
+  };
+  window.printPhysicsCertificate=function(){
+    const c=$('pCertificatePaper');if(!c)return;
+    const w=window.open('','_blank');if(!w){alert('برای چاپ، اجازهٔ بازشدن پنجره را فعال کن.');return;}
+    w.document.write('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>گواهی پایان دوره</title><body style="font-family:Tahoma,Arial;padding:30px">'+c.outerHTML+'</body></html>');w.document.close();w.focus();w.print();
+  };
+})();
+</script>
+
 </body></html>');
   w.document.close();
   w.focus();
