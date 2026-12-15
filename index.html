@@ -1143,6 +1143,53 @@ footer{color:#b9a77f!important}
 }
 </style>
 
+
+<script id="physics-advanced-world-restore">
+/* بازیابی ابزارهای دنیای پیشرفته؛ بدون حذف یا تغییر بخش‌های قبلی */
+(function(){
+  function panel(title,body){
+    if(typeof window.openBox==="function"){
+      window.openBox('<div class="row"><div><h2>'+title+'</h2></div><button class="btn" onclick="closeBox()">بستن</button></div>'+body);
+    }else{
+      const target=document.getElementById("content");
+      if(target){target.innerHTML='<h2>'+title+'</h2>'+body;target.classList.remove("hidden");}
+    }
+  }
+  window.showPhysicsGalaxyMap=function(){
+    const items=(window.topics||[]).map((t,i)=>'<article class="rank"><h3>🪐 '+(t.title||("درس "+(i+1)))+'</h3><p>'+(t.desc||"مسیر یادگیری این درس")+'</p><span class="tag">سیاره '+(i+1)+'</span></article>').join("");
+    panel("🪐 نقشه کهکشانی",'<p class="lesson">در این نقشه، هفت سیاره آموزشی را به‌ترتیب کاوش کن.</p><div class="grid">'+(items||'<p>درس‌ها پس از ورود کامل بارگذاری می‌شوند.</p>')+'</div>');
+  };
+  window.showPhysicsSimulator=function(){
+    panel("🧪 آزمایشگاه تعاملی",'<p class="lesson">رابطه مسافت، زمان و تندی را با تغییر مقدارها بررسی کن.</p><label class="field">مسافت (متر)</label><input id="simDistance" type="number" min="0" value="100"><label class="field">زمان (ثانیه)</label><input id="simTime" type="number" min="1" value="20"><button class="btn gold" onclick="(function(){let d=Number(document.getElementById(\'simDistance\').value),t=Number(document.getElementById(\'simTime\').value);document.getElementById(\'simResult\').textContent=t>0&&d>=0?\'تندی متوسط: \'+(d/t).toFixed(2)+\' متر بر ثانیه\':\'مقدارهای معتبر وارد کن.\';})()">محاسبه</button><h3 id="simResult" class="formula">نتیجه اینجا نمایش داده می‌شود.</h3>');
+  };
+  window.showPhysicsTutor=function(){
+    panel("🤖 راهنمای هوشمند درس",'<p class="lesson">موضوعی را انتخاب کن و توضیح کوتاه آن را بخوان.</p><div class="rank"><h3>تندی متوسط</h3><p>تندی متوسط از تقسیم مسافت طی‌شده بر زمان حرکت به دست می‌آید.</p><div class="formula">v = d ÷ t</div></div><div class="rank"><h3>چگالی</h3><p>چگالی برابر جرم تقسیم بر حجم است.</p><div class="formula">ρ = m ÷ V</div></div><div class="rank"><h3>نیرو</h3><p>نیرو می‌تواند حرکت یا شکل جسم را تغییر دهد. یکای نیرو نیوتون است.</p></div>');
+  };
+  window.showPhysicsCards=function(){
+    panel("🃏 کلکسیون کارت‌های علمی",'<div class="grid"><article class="rank"><h3>آیزاک نیوتون</h3><p>دانشمند برجسته در مطالعه حرکت و گرانش.</p></article><article class="rank"><h3>گالیله</h3><p>از پیشگامان مشاهده و آزمایش در فیزیک.</p></article><article class="rank"><h3>متر</h3><p>یکای اصلی طول در دستگاه SI.</p></article><article class="rank"><h3>ثانیه</h3><p>یکای اصلی زمان در دستگاه SI.</p></article></div>');
+  };
+  window.startPhysicsTournament=function(){
+    if(typeof window.startQuiz==="function"){window.startQuiz("start");return;}
+    panel("⏱️ مسابقه زمان‌دار",'<p class="lesson">بخش آزمون در حال حاضر در دسترس نیست؛ از آزمون شروع استفاده کن.</p>');
+  };
+  window.showPhysicsAvatar=function(){
+    panel("🧑‍🚀 شخصیت دانش‌آموز",'<p class="lesson">یک لقب نمایشی برای پروفایلت انتخاب کن.</p><select id="physicsAvatarTitle"><option>کاوشگر فیزیک</option><option>دانشمند کوچک</option><option>قهرمان آزمایشگاه</option><option>استاد فرمول‌ها</option></select><button class="btn gold" onclick="(function(){let v=document.getElementById(\'physicsAvatarTitle\').value;try{localStorage.setItem(\'physicsAvatarTitle\',v)}catch(e){};let x=document.getElementById(\'physicsAvatarSaved\');x.textContent=\'لقب انتخاب‌شده: \'+v})()">ذخیره لقب</button><p id="physicsAvatarSaved" class="notice"></p>');
+  };
+  window.showPhysicsCalculator=function(){
+    panel("🧮 ماشین‌حساب فیزیک",'<p class="lesson">دو مقدار را وارد کن تا تندی متوسط را حساب کنیم.</p><label class="field">مسافت (متر)</label><input id="calcD" type="number" min="0" value="120"><label class="field">زمان (ثانیه)</label><input id="calcT" type="number" min="1" value="30"><button class="btn gold" onclick="(function(){let d=Number(document.getElementById(\'calcD\').value),t=Number(document.getElementById(\'calcT\').value);document.getElementById(\'calcOut\').textContent=t>0&&d>=0?(d/t).toFixed(2)+\' متر بر ثانیه\':\'لطفاً مقدار معتبر وارد کن.\'})()">محاسبه تندی</button><div id="calcOut" class="formula">نتیجه</div>');
+  };
+  window.showPhysicsObservatory=function(){
+    panel("🔭 رصدخانه و فضا",'<div class="grid"><article class="rank"><h3>خورشید</h3><p>ستاره مرکزی منظومه شمسی است.</p></article><article class="rank"><h3>زمین</h3><p>سیاره‌ای که روی آن زندگی می‌کنیم.</p></article><article class="rank"><h3>ماه</h3><p>قمر طبیعی زمین است.</p></article><article class="rank"><h3>مریخ</h3><p>به سیاره سرخ معروف است.</p></article></div>');
+  };
+  window.showPhysicsStudyCalendar=function(){
+    panel("📅 تقویم مطالعه",'<p class="lesson">روز مطالعه را ثبت کن. این یادداشت فقط در همین مرورگر ذخیره می‌شود.</p><input id="physicsStudyDate" type="date"><button class="btn gold" onclick="(function(){let v=document.getElementById(\'physicsStudyDate\').value;if(!v)return;let a=[];try{a=JSON.parse(localStorage.getItem(\'physicsStudyDays\')||\'[]\')}catch(e){};if(!a.includes(v))a.push(v);localStorage.setItem(\'physicsStudyDays\',JSON.stringify(a));document.getElementById(\'physicsStudySaved\').textContent=\'روزهای ثبت‌شده: \'+a.sort().join(\'، \')})()">ثبت روز مطالعه</button><p id="physicsStudySaved" class="notice"></p>');
+  };
+  window.showPhysicsCertificate=function(){
+    panel("🎓 گواهی پایان دوره",'<p class="lesson">برای دریافت گواهی، هفت درس را مطالعه و تمرین‌هایشان را کامل کن. این گواهی نمایشی و آموزشی است.</p><div class="rank"><h3>گواهی یادگیری جهان فیزیک</h3><p>نام دانش‌آموز: '+(document.getElementById("userLabel")?.textContent||"دانش‌آموز")+'</p><p>دوره: آشنایی با فیزیک پایه هفتم</p></div><button class="btn" onclick="window.print()">چاپ گواهی</button>');
+  };
+})();
+</script>
+
 </body></html>');
   w.document.close();
   w.focus();
